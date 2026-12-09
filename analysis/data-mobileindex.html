@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>모바일인덱스 매출 순위 분석 · 장성웅</title>
+<meta name="description" content="모바일인덱스 매출 실시간 순위 네 시점을 비교해 직접 플레이하며 분석할 게임을 고른 기록.">
+<meta property="og:title" content="모바일인덱스 매출 순위 분석 · 장성웅">
+<meta property="og:description" content="모바일인덱스 매출 실시간 순위 네 시점을 비교해 직접 플레이하며 분석할 게임을 고른 기록.">
+<meta property="og:type" content="article">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@700&display=swap" rel="stylesheet">
+<style>
+/* == SHARED v1 == */
+
+:root {
+  color-scheme: light;
+  --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.9375rem; --text-md: 1.0625rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 3vw + 1rem, 3.5rem); --text-display: clamp(2.5rem, 4vw + 1rem, 4.5rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --text-contact: clamp(1.25rem, 2.5vw + 0.5rem, 2.441rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --nav-h: 64px; --control-h: 48px; --control-min: 44px; --measure: 65ch;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300;
+  --color-paper: oklch(84% 0.024 82); --color-paper-2: oklch(79.5% 0.028 80); --color-paper-3: oklch(89.5% 0.018 84);
+  --color-ink: oklch(18% 0.008 60); --color-ink-2: oklch(27% 0.01 60); --color-muted: oklch(39% 0.014 62);
+  --color-rule: oklch(18% 0.008 60); --color-rule-soft: oklch(79.5% 0.028 80);
+  --color-accent: oklch(46% 0.2 264); --color-accent-2-deep: oklch(50% 0.19 31); --color-accent-3: oklch(85% 0.165 92);
+  --color-accent-ink: oklch(96% 0.012 82); --color-focus: oklch(46% 0.2 264);
+  --color-band-ink: oklch(18% 0.008 60); --color-band-text: oklch(84% 0.024 82); --color-band-muted: oklch(79.5% 0.028 80); --color-band-focus: oklch(84% 0.024 82);
+  --color-status-released: oklch(50% 0.19 31); --color-status-released-ink: oklch(96% 0.012 82);
+  --color-status-dev: oklch(85% 0.165 92); --color-status-dev-ink: oklch(18% 0.008 60);
+  --font-display: "Jost", "Pretendard", "Apple SD Gothic Neo", sans-serif; --font-body: "Pretendard", "Apple SD Gothic Neo", system-ui, sans-serif;
+  --font-code: ui-monospace, "SF Mono", Menlo, monospace;   --weight-body: 400; --weight-strong: 700; --display-weight: 700; --tracking-display: -0.005em;
+  --radius-card: 0; --radius-pill: 0; --rule-bar: 2px; --rule-box: 3px;
+  --shadow-card: none;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scrollbar-color: var(--color-muted) var(--color-paper); scroll-padding-top: calc(var(--nav-h) + var(--space-lg)); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-weight: var(--weight-body); font-size: var(--text-md); line-height: 1.6; word-break: keep-all; -webkit-font-smoothing: antialiased; caret-color: var(--color-accent); }
+::selection { background: var(--color-accent-3); color: var(--color-ink); }
+:focus-visible { outline: var(--rule-bar) solid var(--color-focus); outline-offset: var(--rule-bar); }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight); font-synthesis: none; letter-spacing: var(--tracking-display); line-height: 1.1; text-transform: uppercase; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h1 { max-width: 20ch; font-size: var(--text-display); }
+h2 { max-width: 30ch; font-size: var(--text-section); }
+h3 { max-width: 40ch; font-size: var(--text-title); line-height: 1.2; }
+h4, h5, h6 { margin: 0; font-size: var(--text-md); font-weight: var(--weight-strong); }
+p { margin: 0; text-wrap: pretty; }
+p:not([class]) { max-width: var(--measure); }
+.lead { font-size: var(--text-lead); line-height: 1.5; max-width: 52ch; }
+.muted { color: var(--color-muted); }
+strong, b { font-weight: var(--weight-strong); }
+ul, ol, dl, dd, figure, blockquote { margin: 0; }
+ul, ol { padding: 0; }
+img, video, canvas { max-width: 100%; height: auto; display: block; }
+svg { display: block; }
+[hidden] { display: none !important; }
+button, input, select, textarea { font: inherit; color: inherit; }
+code { font-family: var(--font-code); font-size: 0.9em; overflow-wrap: break-word; }
+.num { font-variant-numeric: tabular-nums; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: var(--space-md); top: var(--space-xs); z-index: var(--z-sticky-nav); padding: var(--space-sm) var(--space-md); background: var(--color-ink); color: var(--color-paper); transform: translateY(-200%); }
+.skip:focus-visible { transform: none; }
+
+.container { width: 100%; max-width: var(--container); margin-left: auto; margin-right: auto; padding-left: var(--gutter); padding-right: var(--gutter); }
+.g12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap-columns); }
+.c-4 { grid-column: span 4; } .c-5 { grid-column: span 5; } .c-6 { grid-column: span 6; } .c-7 { grid-column: span 7; } .c-8 { grid-column: span 8; } .c-12 { grid-column: 1 / -1; }
+.section { padding-top: var(--section-gap-s); padding-bottom: var(--section-gap-s); }
+.ruled { border-block: var(--rule-box) solid var(--color-rule); }
+
+a { color: inherit; text-decoration-line: underline; text-decoration-thickness: var(--rule-bar); text-decoration-color: var(--color-accent); text-underline-offset: 0.22em; }
+a:hover { text-decoration-thickness: var(--rule-box); }
+a:active { color: var(--color-ink-2); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: var(--control-h); padding: var(--space-sm) var(--space-lg); border: var(--rule-bar) solid var(--color-ink); border-radius: 0; background: transparent; color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-sm); font-weight: var(--weight-strong); line-height: 1.2; text-decoration: none; white-space: nowrap; cursor: pointer; }
+.btn:hover { background: var(--color-paper-3); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; transform: none; }
+.btn--primary { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
+.btn--primary:hover { background: var(--color-ink-2); border-color: var(--color-ink-2); }
+.actions { display: flex; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; gap: var(--space-sm); }
+
+.nav { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper); border-bottom: var(--rule-bar) solid var(--color-rule); }
+.nav__in { display: flex; align-items: center; gap: var(--space-lg); min-height: var(--nav-h); }
+.nav__brand { font-family: var(--font-display); font-size: var(--text-lg); font-weight: var(--display-weight); text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; min-height: var(--control-min); }
+.nav__links { display: flex; align-items: center; gap: var(--space-lg); margin: 0 0 0 auto; list-style: none; }
+.nav__links a, .nav__menu a { display: inline-flex; align-items: center; min-height: var(--control-min); font-size: var(--text-sm); font-weight: var(--weight-strong); text-decoration-color: transparent; white-space: nowrap; }
+.nav__links a:hover, .nav__menu a:hover, .nav a[aria-current="page"] { text-decoration-color: var(--color-accent); }
+.nav__cta { flex-shrink: 0; }
+.nav__menu { display: none; }
+.nav__menu > summary { display: inline-flex; align-items: center; min-height: var(--control-min); padding: 0 var(--space-md); border: var(--rule-bar) solid var(--color-ink); font-size: var(--text-sm); font-weight: var(--weight-strong); list-style: none; cursor: pointer; white-space: nowrap; }
+.nav__menu > summary::-webkit-details-marker { display: none; }
+.nav__menu > summary:hover { background: var(--color-paper-3); }
+.nav__menu > summary:active { transform: translateY(1px); }
+.nav__menu[open] > summary { background: var(--color-ink); color: var(--color-paper); }
+.nav__menu ul { position: absolute; left: 0; right: 0; top: 100%; display: grid; gap: var(--space-2xs); padding: var(--space-sm) var(--gutter) var(--space-lg); list-style: none; background: var(--color-paper); border-bottom: var(--rule-box) solid var(--color-rule); }
+.nav__menu a { min-height: var(--control-h); font-size: var(--text-md); }
+.nav__menu:not([open]) > ul { display: none; }
+
+.table-scroll { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; border-block: var(--rule-box) solid var(--color-rule); font-variant-numeric: tabular-nums; }
+.table caption { caption-side: bottom; padding: var(--space-sm) 0 0; text-align: left; font-size: var(--text-sm); color: var(--color-muted); }
+.table th, .table td { padding: var(--space-sm) var(--space-md); text-align: left; vertical-align: top; }
+.table thead th { border-bottom: var(--rule-bar) solid var(--color-rule); font-size: var(--text-sm); font-weight: var(--weight-strong); }
+.table tbody th { font-size: var(--text-sm); font-weight: var(--weight-strong); }
+.table tbody tr + tr > * { border-top: var(--rule-bar) solid var(--color-rule-soft); }
+.table tfoot > tr > * { border-top: var(--rule-bar) solid var(--color-rule); font-weight: var(--weight-strong); }
+.table .num, .table td.num { text-align: right; }
+
+.chip { display: inline-flex; align-items: center; padding: var(--space-xs) var(--space-sm); border: var(--rule-bar) solid var(--color-ink); background: transparent; color: var(--color-ink); font-size: var(--text-sm); font-weight: var(--weight-strong); line-height: 1.2; white-space: nowrap; }
+.chip--released { background: var(--color-status-released); color: var(--color-status-released-ink); }
+.chip--dev { background: var(--color-status-dev); color: var(--color-status-dev-ink); }
+
+.band { padding-top: var(--section-gap-s); padding-bottom: var(--section-gap-s); }
+.band--paper { background: var(--color-paper-2); }
+.band--ink { background: var(--color-band-ink); color: var(--color-band-text); }
+.band--ink .muted, .band--ink .table caption { color: var(--color-band-muted); }
+.band--ink a { text-decoration-color: var(--color-band-text); }
+.band--ink a:active { color: var(--color-band-muted); }
+.band--ink :focus-visible { outline-color: var(--color-band-focus); }
+.band--ink ::selection { background: var(--color-accent-3); color: var(--color-ink); }
+.band--ink .btn { border-color: var(--color-band-text); color: var(--color-band-text); }
+.band--ink .btn:hover { background: var(--color-ink-2); }
+.band--ink .btn--primary { background: var(--color-band-text); border-color: var(--color-band-text); color: var(--color-band-ink); }
+.band--ink .btn--primary:hover { background: var(--color-paper-3); border-color: var(--color-paper-3); }
+.band--ink .table, .band--ink .table thead th, .band--ink .table tfoot > tr > * { border-color: var(--color-band-text); }
+
+.contact__grid { row-gap: var(--space-xl); }
+.contact__grid h2 { margin-bottom: var(--space-md); }
+.contact__lines { display: grid; gap: var(--space-md); }
+.contact__lines dt { font-size: var(--text-sm); color: var(--color-band-muted); }
+.contact__big { font-family: var(--font-display); font-size: var(--text-contact); font-weight: var(--display-weight); line-height: 1.15; overflow-wrap: break-word; min-width: 0; }
+.contact__more { display: grid; gap: var(--space-2xs); list-style: none; }
+.contact__more a { display: inline-flex; align-items: center; min-height: var(--control-min); }
+
+.colophon { padding-top: var(--space-lg); padding-bottom: var(--space-xl); }
+.colophon__line { display: flex; flex-wrap: wrap; column-gap: var(--space-lg); row-gap: var(--space-2xs); max-width: none; font-size: var(--text-sm); color: var(--color-muted); }
+
+.plate { min-width: 0; border: var(--rule-bar) solid var(--color-rule); background: var(--color-paper-3); }
+.plate > img, .plate > canvas { width: 100%; height: auto; aspect-ratio: var(--plate-ratio, auto); object-fit: cover; }
+.plate > figcaption { padding: var(--space-sm) var(--space-md); border-top: var(--rule-bar) solid var(--color-rule); font-size: var(--text-sm); color: var(--color-muted); }
+.plate-grid { --plate-ratio: 16 / 10; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--rule-box); padding: var(--rule-box); background: var(--color-rule); }
+.plate-grid > .plate { border: 0; }
+
+h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule-box); margin-top: var(--space-sm); background: currentColor; transform-origin: left center; }
+.js h2.rule-in::after { transform: scaleX(0); transition: transform 0.9s var(--ease-out) 0.15s; }
+.js h2.rule-in.is-in::after { transform: scaleX(1); }
+.js .rise { opacity: 0; transform: translateY(20px); transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out); transition-delay: var(--rise-delay, 0ms); }
+.js .rise.is-in { opacity: 1; transform: none; }
+.plate { transition: transform 0.35s var(--ease-out); }
+@media (hover: hover) { .plate:hover { transform: translateY(-4px); } }
+
+@media (max-width: 60rem) {
+  :root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; }
+  .g12 > * { grid-column: 1 / -1; }
+  .nav__links { display: none; }
+  .nav__menu { display: block; }
+  .nav__cta { margin-left: auto; padding-left: var(--space-md); padding-right: var(--space-md); }
+  .table--stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .table--stack, .table--stack tbody, .table--stack tfoot, .table--stack tr, .table--stack th, .table--stack td { display: block; width: 100%; }
+  .table--stack tbody tr + tr > * { border-top: 0; }
+  .table--stack tr + tr { border-top: var(--rule-bar) solid var(--color-rule); }
+  .table--stack tbody th { padding-top: var(--space-md); font-size: var(--text-md); }
+  .table--stack caption { display: block; }
+  .table--stack td { display: grid; grid-template-columns: minmax(0, 8rem) minmax(0, 1fr); justify-items: start; align-items: start; gap: var(--space-md); padding-top: var(--space-xs); padding-bottom: var(--space-xs); }
+  .table--stack td::before { content: attr(data-label); font-size: var(--text-sm); font-weight: var(--weight-strong); color: var(--color-muted); }
+  .band--ink .table--stack td::before { color: var(--color-band-muted); }
+  .table--stack .num, .table--stack td.num { text-align: left; }
+}
+@media (max-width: 40rem) {
+  :root { --gutter: 16px; --section-gap-s: 56px; --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 16px; }
+  .plate-grid--fold { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *:not(.keep-motion), *:not(.keep-motion)::before, *:not(.keep-motion)::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .btn:active, .nav__menu > summary:active { transform: none; }
+  .js .rise, .js h2.rule-in::after, .plate:hover { opacity: 1; transform: none; }
+}
+/* == /SHARED == */
+.an-head { padding-top: var(--space-xl); padding-bottom: var(--space-2xl); border-bottom: var(--rule-box) solid var(--color-rule); }
+.an-head__in { display: grid; gap: var(--space-lg); justify-items: start; }
+.an-head h1 { max-width: 22ch; font-size: var(--text-display-s); }
+.an-back { display: inline-flex; align-items: center; min-height: var(--control-min); font-size: var(--text-sm); font-weight: var(--weight-strong); }
+.an-meta { display: flex; flex-wrap: wrap; column-gap: var(--space-lg); row-gap: var(--space-2xs); font-size: var(--text-sm); color: var(--color-muted); }
+.an-toc { display: flex; flex-wrap: wrap; column-gap: var(--space-lg); row-gap: var(--space-2xs); list-style: none; font-size: var(--text-sm); font-weight: var(--weight-strong); }
+.an-toc a { display: inline-flex; align-items: center; min-height: var(--control-min); }
+.an-doc { padding-top: var(--space-2xl); padding-bottom: var(--section-gap-s); }
+.an-doc__in { display: grid; gap: var(--space-3xl); max-width: 64rem; }
+.an-sec { display: grid; gap: var(--space-lg); min-width: 0; align-content: start; }
+.an-sec > * { min-width: 0; }
+.an-sec h2 { font-size: var(--text-2xl); max-width: none; }
+.an-sec h3 { padding-top: var(--space-md); }
+.an-part { display: grid; gap: var(--space-md); padding-top: var(--space-xl); border-top: var(--rule-box) solid var(--color-rule); }
+.an-part h2 { font-size: var(--text-section); max-width: 24ch; }
+.an-list { display: grid; gap: var(--space-xs); padding-left: var(--space-lg); max-width: var(--measure); }
+.an-list > li { padding-left: var(--space-2xs); }
+.an-box { display: grid; gap: var(--space-sm); padding: var(--space-lg); border: var(--rule-box) solid var(--color-rule); max-width: 52rem; }
+.an-box p { max-width: none; }
+.an-note { font-size: var(--text-sm); color: var(--color-muted); }
+.an-flag { font-size: var(--text-sm); font-weight: var(--weight-strong); color: var(--color-muted); }
+.an-cite { font-size: var(--text-xs); white-space: nowrap; }
+@media (min-width: 60.0625rem) {
+  .an-wide { min-width: 40rem; }
+  .an-xwide { min-width: 52rem; }
+}
+.an-src { display: grid; gap: var(--space-sm); list-style: none; font-size: var(--text-sm); max-width: none; }
+.an-src a { overflow-wrap: anywhere; }
+.an-src b { display: inline-block; min-width: 3em; }
+.an-chart { display: grid; gap: var(--space-sm); min-width: 0; }
+.an-chart svg { width: 100%; height: auto; font-family: var(--font-body); }
+.an-chart > svg { max-width: 42rem; }
+.an-chart figcaption { font-size: var(--text-sm); color: var(--color-muted); max-width: var(--measure); }
+.an-chart h3 { padding-top: 0; font-size: var(--text-lg); }
+.an-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl); }
+.an-legend { display: flex; flex-wrap: wrap; column-gap: var(--space-lg); row-gap: var(--space-xs); list-style: none; font-size: var(--text-sm); }
+.an-legend li { display: inline-flex; align-items: center; gap: var(--space-xs); }
+.an-legend svg { width: 36px; height: 12px; }
+.ch-grid { stroke: var(--color-rule-soft); stroke-width: 2; }
+.ch-axis { fill: var(--color-muted); font-size: 12px; }
+.ch-lab { fill: var(--color-ink); font-size: 12px; font-weight: var(--weight-strong); }
+.ch-mark { stroke: var(--color-muted); stroke-width: 2; stroke-dasharray: 3 3; }
+.ch-marklab { fill: var(--color-muted); font-size: 11px; }
+.ch-s { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.ch-s--a { stroke: var(--color-ink); stroke-width: 3; }
+.ch-s--b { stroke: var(--color-ink); stroke-width: 2; stroke-dasharray: 7 4; }
+.ch-s--c { stroke: var(--color-muted); stroke-width: 2; stroke-dasharray: 1 5; }
+.ch-s--d { stroke: var(--color-muted); stroke-width: 2; stroke-dasharray: 12 5; }
+.ch-dash { stroke-dasharray: 7 5; }
+.ch-p--a { fill: var(--color-ink); }
+.ch-p--b { fill: var(--color-paper); stroke: var(--color-ink); stroke-width: 2; }
+.ch-p--c { fill: var(--color-paper); stroke: var(--color-muted); stroke-width: 2; }
+.ch-p--d { fill: var(--color-muted); }
+.an-fig { margin: 0; }
+@media (max-width: 60rem) {
+  .an-charts { grid-template-columns: minmax(0, 1fr); }
+  .an-stack-top td { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#top">본문으로 건너뛰기</a>
+<nav id="nav" class="nav" aria-label="주 메뉴">
+  <div class="nav__in container">
+    <a class="nav__brand" href="../index.html">장성웅</a>
+    <ul class="nav__links">
+      <li><a href="../index.html">포트폴리오</a></li>
+      <li><a href="../works.html">전체 목록</a></li>
+    </ul>
+    <a class="btn btn--primary nav__cta" href="../resume.pdf" target="_blank" rel="noopener">이력서 PDF</a>
+    <details class="nav__menu">
+      <summary>메뉴</summary>
+      <ul>
+        <li><a href="../index.html">포트폴리오</a></li>
+        <li><a href="../works.html">전체 목록</a></li>
+      </ul>
+    </details>
+  </div>
+</nav>
+<main id="top">
+  <header class="an-head">
+    <div class="container an-head__in">
+      <a class="an-back" href="../works.html">← 전체 목록</a>
+      <h1>모바일인덱스 매출 순위 분석</h1>
+      <p class="an-meta"><span>1차 <time datetime="2026-10-01">2026-10-01</time></span><span>2차 <time datetime="2026-10-29">2026-10-29</time></span><span>작성 장성웅</span></p>
+    </div>
+  </header>
+  <div class="an-doc">
+    <div class="container">
+      <div class="an-doc__in">
+        <section class="an-sec" aria-labelledby="intro-h">
+          <h2 id="intro-h" class="visually-hidden">개요</h2>
+          <p class="lead">국내 모바일게임 매출 실시간 순위를 9/3, 9/17, 10/1, 10/29 네 시점에서 모아, 직접 플레이하며 분석할 게임을 골랐다. 10/1 1차 분석에서는 운빨존많겜을 1순위로 정했고, 10/29 2차 선정에서는 순위표 8개를 다시 비교해 가십하버를 골랐다.</p>
+          <ul class="an-toc">
+            <li><a href="#part1">1차 분석 (10/1)</a></li>
+            <li><a href="#part2">2차 선정 (10/29)</a></li>
+          </ul>
+        </section>
+
+        <div class="an-part" id="part1">
+          <p class="an-meta"><span>1차 분석</span><span><time datetime="2026-10-01">2026-10-01</time></span></p>
+          <h2>모바일인덱스 매출 실시간 순위 분석</h2>
+          <ul class="an-list">
+            <li>자료: 모바일인덱스 국내 모바일게임 매출 실시간 순위 (구글플레이 / 앱스토어 각 TOP45~46)</li>
+            <li>시점: 9/17(오전), 10/1 두 날을 중심으로 보고, 9/3 자료가 있어서 비교용으로 같이 썼다</li>
+          </ul>
+        </div>
+
+        <section class="an-sec" aria-labelledby="p1-con">
+          <h2 id="p1-con">결론</h2>
+          <div class="an-box">
+            <p><strong>제일 먼저 플레이할 게임은 운빨존많겜이다. 그다음은 이클립스: 더 어웨이크닝과 제우스: 오만의 신을 같이 해서 비교한다.</strong></p>
+          </div>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="플레이 순서 표">
+            <table class="table table--stack an-stack-top an-xwide">
+              <thead><tr><th scope="col">순서</th><th scope="col">게임</th><th scope="col">고른 이유</th><th scope="col">플레이하면서 볼 것</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">1</th><td data-label="게임"><span>운빨존많겜 (111%)</span></td><td data-label="고른 이유"><span>앱스토어 7→5→7위로 세 번 다 TOP10. 같은 기간 MMORPG 신작이 두 개 들어왔는데도 밀리지 않았다. 2인 협동 게임이라 내가 만들고 있는 코옵 프로젝트와 바로 연결된다</span></td><td data-label="플레이하면서 볼 것"><span>매칭 대기, 한 판 길이, 합성 규칙을 설명 없이 알려주는 방식, 패배 직후 화면에 뭘 띄우는지</span></td></tr>
+                <tr><th scope="row">2</th><td data-label="게임"><span>이클립스: 더 어웨이크닝 vs 제우스: 오만의 신</span></td><td data-label="고른 이유"><span>2주 차이로 나온 MMORPG 신작 두 개. 제우스(8/26 출시)는 구글 1→2→1위로 빠지지 않았고, 이클립스(9/10 출시)는 9/17 양 스토어 1위 → 10/1 구글 2위, 앱스토어 9위. 하나만 보면 비교할 기준이 없어서 둘을 같이 본다</span></td><td data-label="플레이하면서 볼 것"><span>첫 1~2시간 동선, 첫 결제 팝업이 뜨는 시점, 멤버십·자동 진행 모드 차이, 일일 숙제량</span></td></tr>
+                <tr><th scope="row">3</th><td data-label="게임"><span>메이플 키우기</span></td><td data-label="고른 이유"><span>출시 11개월째인데 구글 7→6→8위, 앱스토어 4→4→5위. MMORPG 신작이 두 개나 들어와도 밀리지 않았다. 위 게임들이 "움직인 게임"이라면 이건 비교 기준으로 삼을 "안 움직인 게임"</span></td><td data-label="플레이하면서 볼 것"><span>방치 보상 루프, 업데이트 주기, 원작 IP를 어디에 쓰는지</span></td></tr>
+                <tr><th scope="row">예비</th><td data-label="게임"><span>트릭컬 리바이브</span></td><td data-label="고른 이유"><span>3주년 이벤트(600뽑기)로 구글 36위 → 6위. 운영으로 올린 사례라 흥미롭지만 구글에서만 일어났고 이벤트 후 자료가 한 번뿐이다. 이벤트 기간 안에 한 번만 짧게 해본다</span></td><td data-label="플레이하면서 볼 것"><span>무료 뽑기를 어떤 순서로 주는지, 소진 직후 나오는 상품</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>이번 주에 할 것</h3>
+          <ol class="an-list">
+            <li>운빨존많겜을 오늘부터 매일 30분씩 플레이하고, 같은 계열 협타디(협동 타워 디펜스)도 같이 깔아서 매칭·보상·과금 화면을 나란히 캡처한다</li>
+            <li>이클립스와 제우스를 같은 날 각각 1시간씩 하고 "첫 결제 유도 시점 / 숙제량 / 자동 진행"을 표 하나로 비교한다</li>
+            <li>메이플 키우기는 이틀 정도 방치 루프만 확인한다</li>
+            <li>순위는 매일 같은 시각(오전 9시)에 양 스토어를 캡처해서 시트에 쌓는다. 지금 자료로는 2주 사이에 무슨 일이 있었는지 모른다. 최소한 10/15에 한 번 더 찍으면 이클립스·트릭컬·명조가 계속 그 자리에 있는지는 확인된다</li>
+          </ol>
+        </section>
+
+        <section class="an-sec" aria-labelledby="p1-data">
+          <h2 id="p1-data">데이터에서 보이는 것</h2>
+          <h3>안 움직이는 상위권은 4개뿐</h3>
+          <p>세 번 모두, 양 스토어 모두 TOP10에 있었던 게임은 아래 4개다.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="안정 상위권 표">
+            <table class="table table--stack an-wide">
+              <thead><tr><th scope="col">게임</th><th scope="col">장르</th><th scope="col">구글 (9/3→9/17→10/1)</th><th scope="col">앱스토어</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">제우스: 오만의 신</th><td data-label="장르"><span>MMORPG</span></td><td data-label="구글 (9/3→9/17→10/1)"><span>1 → 2 → 1</span></td><td data-label="앱스토어"><span>2 → 2 → 4</span></td></tr>
+                <tr><th scope="row">리니지M</th><td data-label="장르"><span>MMORPG</span></td><td data-label="구글 (9/3→9/17→10/1)"><span>2 → 3 → 5</span></td><td data-label="앱스토어"><span>1 → 3 → 2</span></td></tr>
+                <tr><th scope="row">WOS: 화이트아웃 서바이벌</th><td data-label="장르"><span>서바이벌 SLG</span></td><td data-label="구글 (9/3→9/17→10/1)"><span>4 → 4 → 4</span></td><td data-label="앱스토어"><span>6 → 7 → 8</span></td></tr>
+                <tr><th scope="row">메이플 키우기</th><td data-label="장르"><span>방치형</span></td><td data-label="구글 (9/3→9/17→10/1)"><span>7 → 6 → 8</span></td><td data-label="앱스토어"><span>4 → 4 → 5</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>한쪽 스토어만 보면 7개씩 된다. 구글은 킹샷·SOL: enchant·로블록스, 앱스토어는 컴투스프로야구V26·운빨존많겜·FC 온라인 M이 더 붙는다.</p>
+          <p>MMORPG 2개, SLG 1개, 방치형 1개. 상위권은 결국 "오래 붙잡아 두고 꾸준히 결제하게 만드는" 장르라는 게 숫자로도 보인다.</p>
+          <p>단, 제우스는 8/26 출시라 9/3 자료가 출시 8일째다. 오래된 게임이 아니라 이클립스보다 2주 먼저 나온 신작이다. 진짜 오래 버틴 쪽은 리니지M(2017), WOS, 메이플 키우기(2025-11)다.</p>
+
+          <h3>순위를 크게 움직인 건 신작, 이벤트, 업데이트</h3>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="순위 변동 표">
+            <table class="table table--stack an-wide">
+              <thead><tr><th scope="col">게임</th><th scope="col">변화</th><th scope="col">이유 (기사 확인)</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">이클립스: 더 어웨이크닝</th><td data-label="변화"><span>9/3 없음 → 9/17 양대 1위 → 10/1 구글 2·앱 9</span></td><td data-label="이유 (기사 확인)"><span>9/10 출시. 출시 효과 후 앱스토어에서 빠르게 빠짐. 하락 원인은 확인 못 함</span></td></tr>
+                <tr><th scope="row">명조: 워더링 웨이브</th><td data-label="변화"><span>앱스토어 35 → 순위 밖 → 1</span></td><td data-label="이유 (기사 확인)"><span>9/30 3.7 업데이트 직후. 구글은 22위 그대로</span></td></tr>
+                <tr><th scope="row">트릭컬 리바이브</th><td data-label="변화"><span>구글 36 → 순위 밖 → 6</span></td><td data-label="이유 (기사 확인)"><span>9/24 3주년 업데이트, 600뽑기</span></td></tr>
+                <tr><th scope="row">후더덕 서바이벌</th><td data-label="변화"><span>10/1 신규 구글 19·앱 28</span></td><td data-label="이유 (기사 확인)"><span>9/18 출시, 사전예약 777뽑기. 앱 이름에 "777뽑기 증정"을 붙임</span></td></tr>
+                <tr><th scope="row">SD건담 지 제네레이션 이터널</th><td data-label="변화"><span>10/1 앱스토어 13 신규</span></td><td data-label="이유 (기사 확인)"><span>1.5주년 이벤트</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>반대로 크게 떨어진 건 마비노기 모바일(구글 17→41, 앱 16→34), Pokémon GO(앱 14→33), 쿠키런 키우기(앱 8→25)다. 떨어진 이유는 이번 자료만으로는 모른다.</p>
+          <p>이벤트로 올라온 게임이 얼마나 버티는지는 다음 스냅샷을 봐야 안다. 트릭컬은 9/3에도 36위였다가 9/17엔 아예 순위 밖이었다. 이벤트 효과가 빠지면 다시 내려갈 가능성이 크다.</p>
+
+          <h3>구글과 앱스토어는 다른 시장처럼 움직인다</h3>
+          <ul class="an-list">
+            <li>컴투스프로야구V26: 구글 25~30위, 앱스토어 3~8위. 세 번 다 20계단 넘게 차이</li>
+            <li>SOL: enchant, 승리의 여신: 니케: 구글이 훨씬 높음 (니케는 구글 15, 앱 45)</li>
+            <li>앱스토어 쪽이 훨씬 많이 바뀐다. 2주 사이 새로 들어온 게임이 구글 7~9개, 앱스토어 16개</li>
+            <li>10/1 앱스토어에는 서브컬처 게임이 8개로 늘었다 (명조, 붕괴: 스타레일, 젠레스 존 제로, 몬길, 이환, 니케 등). 대부분 23위 아래</li>
+            <li>스포츠(야구·FC)와 포커/섯다류도 앱스토어에서 더 높다</li>
+          </ul>
+          <p>앱스토어 쪽이 순위 모수가 작아서 잘 튀는 건지, 이용자 성향이 다른 건지는 순위만으로는 구분이 안 된다. 그래도 게임을 고를 때 한쪽 스토어 순위만 보고 판단하면 틀릴 수 있다는 건 확실하다.</p>
+
+          <h3>배급사</h3>
+          <ul class="an-list">
+            <li>넥슨이 제일 많이 들어가 있다 (6개 표 합쳐서 28번. 메이플 키우기, FC 온라인 M, FC 모바일, 마비노기 모바일, 메이플스토리M)</li>
+            <li>Century Games는 매번 정확히 3개(WOS, 킹샷, 테이스티 트레블). 서바이벌 SLG + 머지 조합</li>
+            <li>서바이벌 SLG가 구글에만 9개 정도 깔려 있고 대부분 싱가포르/홍콩 법인 배급</li>
+            <li>111%(운빨존많겜)와 계열사 슈퍼매직(협타디)은 6개 표 전부에 들어가 있다. 작은 회사가 협동 디펜스 하나로 계속 버티고 있다는 게 내 입장에서는 제일 눈에 띄었다</li>
+          </ul>
+
+          <h3>장르</h3>
+          <ul class="an-list">
+            <li>구글 상위는 MMORPG(매번 10~11개)와 머지/매치3 퍼즐(9~12개)이 제일 많다</li>
+            <li>머지 게임(가십하버, 테이스티 트레블, 씨사이드 익스케이프, 할리우드 머지 등)은 1위는 못 해도 10~40위대에 넓게 깔려서 꾸준히 번다</li>
+            <li>방치형 "키우기"는 9/17 앱스토어 하위권에 여러 개 있었는데 10/1에는 대부분 빠졌다. IP가 붙은 메이플 키우기, 쿠키런 키우기만 남았다</li>
+            <li>2D 플랫포머는 46위 안에 하나도 없다</li>
+          </ul>
+        </section>
+
+        <section class="an-sec" aria-labelledby="p1-check">
+          <h2 id="p1-check">반론과 검토</h2>
+          <p>처음에는 이클립스를 1순위로 생각했다. 순위 변화가 제일 극적이었기 때문이다. 그런데 일부러 반대 입장에서 따져보니 바뀐 게 꽤 있었다.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="반론과 검토 표">
+            <table class="table table--stack an-stack-top an-xwide">
+              <thead><tr><th scope="col">반론</th><th scope="col">따져본 결과</th><th scope="col">반영</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">이클립스가 "빠지고 있다"는 건 자료 두 개로 하는 말이다</th><td data-label="따져본 결과"><span>맞다. 9/3엔 출시 전이라 자료가 9/17, 10/1 두 개뿐이고, 구글은 1→2위로 한 칸이다. 앱스토어 9위도 이클립스 위의 8개 중 7개가 9/17에도 2~9위였던 게임이라 "떨어졌다"기보다 "원래 상위권이 돌아왔다"일 수 있다</span></td><td data-label="반영"><span>"하락 곡선" 같은 말은 안 쓰고 "앱스토어에서 내려간 게 보인다" 정도로만 씀</span></td></tr>
+                <tr><th scope="row">신작을 볼 거면 제우스가 자료가 더 많다</th><td data-label="따져본 결과"><span>맞다. 제우스도 8/26 출시 신작이고 자료가 세 개 다 있다. 같은 장르 신작 둘이 2주 차이로 나왔는데 하나만 보면 비교가 안 된다</span></td><td data-label="반영"><span>이클립스 단독 → 이클립스 vs 제우스 비교로 변경</span></td></tr>
+                <tr><th scope="row">움직인 게임만 고르면 기준이 없다</th><td data-label="따져본 결과"><span>맞다. 안정 상위권 4개 중 리니지M은 몇 시간 해서 볼 게 적고, WOS는 몇 주는 해야 구조가 보인다. 메이플 키우기는 방치형이라 짧게 해도 루프가 보인다</span></td><td data-label="반영"><span>메이플 키우기를 3순위로 추가</span></td></tr>
+                <tr><th scope="row">트릭컬은 근거가 약하다</th><td data-label="따져본 결과"><span>일부 맞다. 앱스토어는 세 번 다 순위 밖이고, 이벤트 후 자료는 10/1 하나다. 이벤트가 끝나면 볼 것도 사라진다</span></td><td data-label="반영"><span>3순위 → 예비</span></td></tr>
+                <tr><th scope="row">이클립스는 내가 할 수 있는 개발 규모와 너무 멀다</th><td data-label="따져본 결과"><span>맞다. 내가 해온 건 Unity 소규모 팀의 2D 플랫포머, 2~4인 협동 게임이다. 대형 MMORPG에서 설계를 가져올 건 거의 없다. 운빨존많겜은 협동 매칭, 짧은 판, 작은 회사라 바로 연결되고 순위도 제일 안정적이다</span></td><td data-label="반영"><span>운빨존많겜을 1순위로</span></td></tr>
+                <tr><th scope="row">명조가 앱스토어 1위인데 왜 안 보나</th><td data-label="따져본 결과"><span>앱스토어 1위는 10/1 한 번뿐이고 9/17엔 순위 밖, 구글은 22위 그대로다. 업데이트 다음 날 찍힌 거라 일시적일 가능성이 크다</span></td><td data-label="반영"><span>넣지 않음. 다음 순위만 확인</span></td></tr>
+                <tr><th scope="row">후더덕 서바이벌이 장르상 SoulSync(로그라이크)와 더 가깝다</th><td data-label="따져본 결과"><span>장르는 가깝지만 출시 9/18이라 자료가 하나다</span></td><td data-label="반영"><span>넣지 않음. 다음에도 양 스토어에 있으면 다시 검토</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="an-sec" aria-labelledby="p1-more">
+          <h2 id="p1-more">이 자료로 더 해볼 수 있는 분석</h2>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="추가 분석 표">
+            <table class="table table--stack an-wide">
+              <thead><tr><th scope="col">분석</th><th scope="col">지금 자료에서 보이는 근거</th><th scope="col">더 필요한 자료</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">신작 출시 후 하락 곡선</th><td data-label="지금 자료에서 보이는 근거"><span>이클립스 1위 → 2주 뒤 앱 9위</span></td><td data-label="더 필요한 자료"><span>일 단위 순위, 다른 신작(후더덕, 몬길) 비교</span></td></tr>
+                <tr><th scope="row">이벤트 효과 지속 기간</th><td data-label="지금 자료에서 보이는 근거"><span>트릭컬, 명조, SD건담 급등</span></td><td data-label="더 필요한 자료"><span>이벤트 일정, 종료 후 2~4주 순위</span></td></tr>
+                <tr><th scope="row">스토어별 이용자 성향</th><td data-label="지금 자료에서 보이는 근거"><span>컴프야, 니케, 서브컬처 편차</span></td><td data-label="더 필요한 자료"><span>스토어별 추정 매출, 이용자 연령·성별</span></td></tr>
+                <tr><th scope="row">IP 붙은 방치형만 살아남는가</th><td data-label="지금 자료에서 보이는 근거"><span>메이플·쿠키런 키우기만 유지</span></td><td data-label="더 필요한 자료"><span>다운로드 순위, 광고 매출</span></td></tr>
+                <tr><th scope="row">해외 배급 SLG 비중</th><td data-label="지금 자료에서 보이는 근거"><span>구글 서바이벌 SLG 9종</span></td><td data-label="더 필요한 자료"><span>개발사 국적, 광고 집행량</span></td></tr>
+                <tr><th scope="row">오래된 IP의 매출 유지</th><td data-label="지금 자료에서 보이는 근거"><span>리니지M(2017) 계속 TOP5</span></td><td data-label="더 필요한 자료"><span>MAU, 결제 유저 비율</span></td></tr>
+                <tr><th scope="row">코옵 게임의 위치</th><td data-label="지금 자료에서 보이는 근거"><span>운빨존많겜·협타디 6번 다 진입</span></td><td data-label="더 필요한 자료"><span>매칭 대기, 동접, 리뷰 불만 키워드</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="an-sec" aria-labelledby="p1-todo">
+          <h2 id="p1-todo">해야 할 일</h2>
+          <h3>이번 주</h3>
+          <ul class="an-list">
+            <li>운빨존많겜, 협타디 설치 후 매일 30분 플레이 + 일지</li>
+            <li>이클립스, 제우스 각 1시간씩 플레이해서 비교표 작성</li>
+            <li>메이플 키우기 이틀 방치 루프 확인, 트릭컬은 이벤트 끝나기 전에 한 번만</li>
+            <li>플레이 일지 양식: 날짜 / 플레이 시간 / 진행도 / 처음 본 시스템 / 결제 유도가 나온 시점과 상품 / 그만두고 싶었던 순간 / 우리 프로젝트에 가져올 것 1개</li>
+          </ul>
+          <h3>2주 안</h3>
+          <ul class="an-list">
+            <li>매일 오전 9시 양 스토어 순위 캡처 → 시트에 날짜·스토어·순위·게임·배급사로 누적 (게임 이름 표기 통일: 꿈의 정원 = Gardenscapes, FC 온라인 M = EA SPORTS FC Online M 등)</li>
+            <li>이클립스가 계속 떨어지는지, 트릭컬이 이벤트 끝나고 버티는지 확인</li>
+            <li>플레이하는 게임의 구글플레이 1~2점 리뷰 50개씩 읽고 "매칭", "과금", "버그", "같이" 키워드 개수 세기</li>
+            <li>팀 프로젝트(Unity 2~4인 코옵)에 적용할 점 1장 정리: 매칭 대기 처리, 혼자 남았을 때 처리, 협동 보상 방식</li>
+          </ul>
+          <h3>계속</h3>
+          <ul class="an-list">
+            <li>순위 캡처는 최소 한 달. 4주치 모이면 "고정형 / 이벤트형 / 신작 하락형"으로 다시 분류</li>
+            <li>신작 나오면 첫 주는 꼭 플레이</li>
+          </ul>
+        </section>
+
+        <section class="an-sec" aria-labelledby="p1-lim">
+          <h2 id="p1-lim">자료의 한계</h2>
+          <ul class="an-list">
+            <li>매출 순위지 매출액이 아니다. 1위와 2위가 2배 차이인지 1.1배 차이인지 모른다</li>
+            <li>실시간 스냅샷이라 찍은 시각에 따라 순위가 바뀐다. 2주 간격이라 그 사이 변화는 안 보인다</li>
+            <li>웹결제, 광고 매출은 순위에 안 잡힌다</li>
+            <li>손으로 옮겨 적은 자료라 오류가 있다. 9/17 메모에는 뱀피르가 37위인데 표에는 27위, 같은 게임 배급사 표기가 날짜마다 다른 경우(후더덕, 라스트 어사일럼, Pokémon GO)가 있었다</li>
+            <li>장르 분류는 내가 직접 붙인 것이라 기준에 따라 숫자가 조금 달라질 수 있다</li>
+          </ul>
+        </section>
+
+        <div class="an-part" id="part2">
+          <p class="an-meta"><span>2차 선정</span><span><time datetime="2026-10-29">2026-10-29</time></span></p>
+          <h2>분석할 게임 선정: 가십하버: 합성 &amp; 스토리 게임</h2>
+          <ul class="an-list">
+            <li>자료: 모바일인덱스 국내 모바일게임 실시간 순위 수기 정리본 3개 (9/3 표와 9/17 오전 스냅샷, 10/1, 10/29)</li>
+            <li>4시점 × 2스토어 = 순위표 8개 (9/3 각 TOP45, 9/17·10/1 각 TOP46, 10/29 각 TOP47)</li>
+            <li>표기: G = Google Play, A = App Store, - = 그 표에 없음</li>
+            <li>순위표에 없는 내용(출시일, 매출액, 업데이트·이벤트, 실제 게임 방식)은 <span class="an-flag">[자료 외]</span>로 표시했고 선정 근거로 쓰지 않았다</li>
+            <li>이전 과제(<a href="#part1">10/1 1차 분석</a>)에서는 운빨존많겜을 1순위로 했다</li>
+          </ul>
+        </div>
+
+        <section class="an-sec" aria-labelledby="p2-con">
+          <h2 id="p2-con">결론</h2>
+          <div class="an-box">
+            <p><strong>분석할 게임은 가십하버: 합성 &amp; 스토리 게임(Microfun Limited)이다.</strong></p>
+          </div>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="선정 결과 표">
+            <table class="table table--stack an-stack-top an-wide">
+              <thead><tr><th scope="col">구분</th><th scope="col">게임</th><th scope="col">한 줄 이유</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">선정</th><td data-label="게임"><span>가십하버: 합성 &amp; 스토리 게임</span></td><td data-label="한 줄 이유"><span>순위표 8개 모두 TOP12. 10/29 G5 · A3으로 4시점 중 가장 높다. 이름에 "합성"·"머지"가 들어간 게임이 10/29에 구글 5종, 앱스토어 7종인데 8개 표 모두에서 가십하버가 그중 1위다</span></td></tr>
+                <tr><th scope="row">대안</th><td data-label="게임"><span>협타디: 협동 타워 디펜스</span></td><td data-label="한 줄 이유"><span>순위표 8개에 모두 있고 10/29 G17 · A15로 올랐다. 이름에 "협동"이 들어간 게임은 이것 하나뿐이라 내 코옵 프로젝트와 가장 가깝다. 다만 순위만 보면 모든 항목에서 가십하버보다 낮다</span></td></tr>
+                <tr><th scope="row">관찰</th><td data-label="게임"><span>도깨비의세계</span></td><td data-label="한 줄 이유"><span>10/29 G1 · A2로 처음 등장했다. 자료가 한 시점뿐이라 다음 스냅샷을 보고 다시 판단한다</span></td></tr>
+                <tr><th scope="row">기준선</th><td data-label="게임"><span>운빨존많겜</span></td><td data-label="한 줄 이유"><span>8개 표에서 순위가 가장 덜 움직였다(G10~15 · A5~7). 이전 과제의 주 대상이라 비교용으로만 쓴다</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="an-sec" aria-labelledby="p2-raw">
+          <h2 id="p2-raw">후보 순위 원자료</h2>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="후보 순위 원자료 표">
+            <table class="table table--stack an-xwide">
+              <thead><tr><th scope="col">게임</th><th scope="col">9/3 G/A</th><th scope="col">9/17 G/A</th><th scope="col">10/1 G/A</th><th scope="col">10/29 G/A</th><th scope="col" class="num">8개 표 평균</th><th scope="col" class="num">등장</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">가십하버</th><td data-label="9/3 G/A"><span>10 / 11</span></td><td data-label="9/17 G/A"><span>9 / 6</span></td><td data-label="10/1 G/A"><span>11 / 12</span></td><td data-label="10/29 G/A"><span><strong>5 / 3</strong></span></td><td data-label="8개 표 평균" class="num"><span><strong>8.4위</strong></span></td><td data-label="등장" class="num"><span>8개 중 8</span></td></tr>
+                <tr><th scope="row">운빨존많겜</th><td data-label="9/3 G/A"><span>15 / 7</span></td><td data-label="9/17 G/A"><span>11 / 5</span></td><td data-label="10/1 G/A"><span>10 / 7</span></td><td data-label="10/29 G/A"><span>11 / 6</span></td><td data-label="8개 표 평균" class="num"><span>9.0위</span></td><td data-label="등장" class="num"><span>8개 중 8</span></td></tr>
+                <tr><th scope="row">협타디</th><td data-label="9/3 G/A"><span>32 / 29</span></td><td data-label="9/17 G/A"><span>17 / 22</span></td><td data-label="10/1 G/A"><span>30 / 26</span></td><td data-label="10/29 G/A"><span>17 / 15</span></td><td data-label="8개 표 평균" class="num"><span>23.5위</span></td><td data-label="등장" class="num"><span>8개 중 8</span></td></tr>
+                <tr><th scope="row">도깨비의세계</th><td data-label="9/3 G/A"><span>- / -</span></td><td data-label="9/17 G/A"><span>- / -</span></td><td data-label="10/1 G/A"><span>- / -</span></td><td data-label="10/29 G/A"><span>1 / 2</span></td><td data-label="8개 표 평균" class="num"><span>(1.5위)</span></td><td data-label="등장" class="num"><span>8개 중 2</span></td></tr>
+                <tr><th scope="row">탑 로드</th><td data-label="9/3 G/A"><span>- / -</span></td><td data-label="9/17 G/A"><span>35 / 24</span></td><td data-label="10/1 G/A"><span>29 / 27</span></td><td data-label="10/29 G/A"><span>15 / 14</span></td><td data-label="8개 표 평균" class="num"><span>(25.0위)</span></td><td data-label="등장" class="num"><span>8개 중 6</span></td></tr>
+                <tr><th scope="row">이클립스: 더 어웨이크닝</th><td data-label="9/3 G/A"><span>- / -</span></td><td data-label="9/17 G/A"><span>1 / 1</span></td><td data-label="10/1 G/A"><span>2 / 9</span></td><td data-label="10/29 G/A"><span>10 / 10</span></td><td data-label="8개 표 평균" class="num"><span>(5.5위)</span></td><td data-label="등장" class="num"><span>8개 중 6</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="an-note">괄호 안 평균은 등장한 표만으로 계산해서 다른 게임과 바로 비교할 수 없다.</p>
+          <figure class="an-chart an-fig">
+            <ul class="an-legend" aria-hidden="true">
+<li><svg viewBox="0 0 36 12"><line class="ch-s ch-s--a" x1="2" x2="34" y1="6" y2="6"/><circle class="ch-p--a" cx="18" cy="6" r="4"/></svg>가십하버</li>
+<li><svg viewBox="0 0 36 12"><line class="ch-s ch-s--b" x1="2" x2="34" y1="6" y2="6"/><circle class="ch-p--b" cx="18" cy="6" r="4"/></svg>운빨존많겜</li>
+<li><svg viewBox="0 0 36 12"><line class="ch-s ch-s--d" x1="2" x2="34" y1="6" y2="6"/><circle class="ch-p--d" cx="18" cy="6" r="4"/></svg>이클립스</li>
+<li><svg viewBox="0 0 36 12"><line class="ch-s ch-s--c" x1="2" x2="34" y1="6" y2="6"/><circle class="ch-p--c" cx="18" cy="6" r="4"/></svg>협타디</li>
+</ul>
+            <div class="an-charts">
+              <div class="an-chart">
+                <h3>Google Play</h3>
+                <svg viewBox="0 0 420 270" role="img" aria-label="구글플레이 매출 순위 변화. 가십하버 9/3 10위, 9/17 9위, 10/1 11위, 10/29 5위. 운빨존많겜 9/3 15위, 9/17 11위, 10/1 10위, 10/29 11위. 이클립스 9/17 1위, 10/1 2위, 10/29 10위. 협타디 9/3 32위, 9/17 17위, 10/1 30위, 10/29 17위">
+<line class="ch-grid" x1="34" x2="324" y1="22.0" y2="22.0"/>
+<text class="ch-axis" x="26" y="26.0" text-anchor="end">1</text>
+<line class="ch-grid" x1="34" x2="324" y1="78.6" y2="78.6"/>
+<text class="ch-axis" x="26" y="82.6" text-anchor="end">10</text>
+<line class="ch-grid" x1="34" x2="324" y1="141.6" y2="141.6"/>
+<text class="ch-axis" x="26" y="145.6" text-anchor="end">20</text>
+<line class="ch-grid" x1="34" x2="324" y1="204.5" y2="204.5"/>
+<text class="ch-axis" x="26" y="208.5" text-anchor="end">30</text>
+<text class="ch-axis" x="34.0" y="260" text-anchor="middle">9/3</text>
+<text class="ch-axis" x="106.5" y="260" text-anchor="middle">9/17</text>
+<text class="ch-axis" x="179.0" y="260" text-anchor="middle">10/1</text>
+<text class="ch-axis" x="324.0" y="260" text-anchor="middle">10/29</text>
+<polyline class="ch-s ch-s--a" points="34.0,78.6 106.5,72.4 179.0,84.9 324.0,47.2"/>
+<circle class="ch-p--a" cx="34.0" cy="78.6" r="4.5"><title>가십하버 9/3: 10위</title></circle>
+<circle class="ch-p--a" cx="106.5" cy="72.4" r="4.5"><title>가십하버 9/17: 9위</title></circle>
+<circle class="ch-p--a" cx="179.0" cy="84.9" r="4.5"><title>가십하버 10/1: 11위</title></circle>
+<circle class="ch-p--a" cx="324.0" cy="47.2" r="4.5"><title>가십하버 10/29: 5위</title></circle>
+<polyline class="ch-s ch-s--b" points="34.0,110.1 106.5,84.9 179.0,78.6 324.0,84.9"/>
+<circle class="ch-p--b" cx="34.0" cy="110.1" r="4.5"><title>운빨존많겜 9/3: 15위</title></circle>
+<circle class="ch-p--b" cx="106.5" cy="84.9" r="4.5"><title>운빨존많겜 9/17: 11위</title></circle>
+<circle class="ch-p--b" cx="179.0" cy="78.6" r="4.5"><title>운빨존많겜 10/1: 10위</title></circle>
+<circle class="ch-p--b" cx="324.0" cy="84.9" r="4.5"><title>운빨존많겜 10/29: 11위</title></circle>
+<polyline class="ch-s ch-s--d" points="106.5,22.0 179.0,28.3 324.0,78.6"/>
+<circle class="ch-p--d" cx="106.5" cy="22.0" r="4.5"><title>이클립스 9/17: 1위</title></circle>
+<circle class="ch-p--d" cx="179.0" cy="28.3" r="4.5"><title>이클립스 10/1: 2위</title></circle>
+<circle class="ch-p--d" cx="324.0" cy="78.6" r="4.5"><title>이클립스 10/29: 10위</title></circle>
+<polyline class="ch-s ch-s--c" points="34.0,217.1 106.5,122.7 179.0,204.5 324.0,122.7"/>
+<circle class="ch-p--c" cx="34.0" cy="217.1" r="4.5"><title>협타디 9/3: 32위</title></circle>
+<circle class="ch-p--c" cx="106.5" cy="122.7" r="4.5"><title>협타디 9/17: 17위</title></circle>
+<circle class="ch-p--c" cx="179.0" cy="204.5" r="4.5"><title>협타디 10/1: 30위</title></circle>
+<circle class="ch-p--c" cx="324.0" cy="122.7" r="4.5"><title>협타디 10/29: 17위</title></circle>
+<text class="ch-lab" x="333.0" y="51.2">가십하버 5위</text>
+<text class="ch-lab" x="333.0" y="82.6">이클립스 10위</text>
+<text class="ch-lab" x="333.0" y="96.6">운빨존많겜 11위</text>
+<text class="ch-lab" x="333.0" y="126.7">협타디 17위</text>
+</svg>
+              </div>
+              <div class="an-chart">
+                <h3>App Store</h3>
+                <svg viewBox="0 0 420 270" role="img" aria-label="앱스토어 매출 순위 변화. 가십하버 9/3 11위, 9/17 6위, 10/1 12위, 10/29 3위. 운빨존많겜 9/3 7위, 9/17 5위, 10/1 7위, 10/29 6위. 이클립스 9/17 1위, 10/1 9위, 10/29 10위. 협타디 9/3 29위, 9/17 22위, 10/1 26위, 10/29 15위">
+<line class="ch-grid" x1="34" x2="324" y1="22.0" y2="22.0"/>
+<text class="ch-axis" x="26" y="26.0" text-anchor="end">1</text>
+<line class="ch-grid" x1="34" x2="324" y1="78.6" y2="78.6"/>
+<text class="ch-axis" x="26" y="82.6" text-anchor="end">10</text>
+<line class="ch-grid" x1="34" x2="324" y1="141.6" y2="141.6"/>
+<text class="ch-axis" x="26" y="145.6" text-anchor="end">20</text>
+<line class="ch-grid" x1="34" x2="324" y1="204.5" y2="204.5"/>
+<text class="ch-axis" x="26" y="208.5" text-anchor="end">30</text>
+<text class="ch-axis" x="34.0" y="260" text-anchor="middle">9/3</text>
+<text class="ch-axis" x="106.5" y="260" text-anchor="middle">9/17</text>
+<text class="ch-axis" x="179.0" y="260" text-anchor="middle">10/1</text>
+<text class="ch-axis" x="324.0" y="260" text-anchor="middle">10/29</text>
+<polyline class="ch-s ch-s--a" points="34.0,84.9 106.5,53.5 179.0,91.2 324.0,34.6"/>
+<circle class="ch-p--a" cx="34.0" cy="84.9" r="4.5"><title>가십하버 9/3: 11위</title></circle>
+<circle class="ch-p--a" cx="106.5" cy="53.5" r="4.5"><title>가십하버 9/17: 6위</title></circle>
+<circle class="ch-p--a" cx="179.0" cy="91.2" r="4.5"><title>가십하버 10/1: 12위</title></circle>
+<circle class="ch-p--a" cx="324.0" cy="34.6" r="4.5"><title>가십하버 10/29: 3위</title></circle>
+<polyline class="ch-s ch-s--b" points="34.0,59.8 106.5,47.2 179.0,59.8 324.0,53.5"/>
+<circle class="ch-p--b" cx="34.0" cy="59.8" r="4.5"><title>운빨존많겜 9/3: 7위</title></circle>
+<circle class="ch-p--b" cx="106.5" cy="47.2" r="4.5"><title>운빨존많겜 9/17: 5위</title></circle>
+<circle class="ch-p--b" cx="179.0" cy="59.8" r="4.5"><title>운빨존많겜 10/1: 7위</title></circle>
+<circle class="ch-p--b" cx="324.0" cy="53.5" r="4.5"><title>운빨존많겜 10/29: 6위</title></circle>
+<polyline class="ch-s ch-s--d" points="106.5,22.0 179.0,72.4 324.0,78.6"/>
+<circle class="ch-p--d" cx="106.5" cy="22.0" r="4.5"><title>이클립스 9/17: 1위</title></circle>
+<circle class="ch-p--d" cx="179.0" cy="72.4" r="4.5"><title>이클립스 10/1: 9위</title></circle>
+<circle class="ch-p--d" cx="324.0" cy="78.6" r="4.5"><title>이클립스 10/29: 10위</title></circle>
+<polyline class="ch-s ch-s--c" points="34.0,198.2 106.5,154.2 179.0,179.4 324.0,110.1"/>
+<circle class="ch-p--c" cx="34.0" cy="198.2" r="4.5"><title>협타디 9/3: 29위</title></circle>
+<circle class="ch-p--c" cx="106.5" cy="154.2" r="4.5"><title>협타디 9/17: 22위</title></circle>
+<circle class="ch-p--c" cx="179.0" cy="179.4" r="4.5"><title>협타디 10/1: 26위</title></circle>
+<circle class="ch-p--c" cx="324.0" cy="110.1" r="4.5"><title>협타디 10/29: 15위</title></circle>
+<text class="ch-lab" x="333.0" y="38.6">가십하버 3위</text>
+<text class="ch-lab" x="333.0" y="57.5">운빨존많겜 6위</text>
+<text class="ch-lab" x="333.0" y="82.6">이클립스 10위</text>
+<text class="ch-lab" x="333.0" y="114.1">협타디 15위</text>
+</svg>
+              </div>
+            </div>
+            <figcaption>위 표의 네 게임을 그린 것이다. 순위는 숫자가 작을수록 높아서 위쪽이 상위다. 가로축은 날짜 간격대로 놓았다(9/3→10/1은 2주씩, 10/1→10/29는 4주). 이클립스는 9/3에 출시 전이라 점이 없다.</figcaption>
+          </figure>
+        </section>
+
+        <section class="an-sec" aria-labelledby="p2-why">
+          <h2 id="p2-why">선정 이유</h2>
+          <h3>순위로 비교하면 가십하버가 모든 항목에서 앞선다</h3>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="항목별 비교 표">
+            <table class="table table--stack an-xwide">
+              <thead><tr><th scope="col">항목</th><th scope="col">가십하버</th><th scope="col">협타디</th><th scope="col">운빨존많겜 (기준선)</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">10/29 순위</th><td data-label="가십하버"><span><strong>G5 · A3</strong></span></td><td data-label="협타디"><span>G17 · A15</span></td><td data-label="운빨존많겜 (기준선)"><span>G11 · A6</span></td></tr>
+                <tr><th scope="row">8개 표 평균</th><td data-label="가십하버"><span><strong>8.4위</strong></span></td><td data-label="협타디"><span>23.5위</span></td><td data-label="운빨존많겜 (기준선)"><span>9.0위</span></td></tr>
+                <tr><th scope="row">순위 범위 (변동 폭)</th><td data-label="가십하버"><span>G5~11 (6칸) · A3~12 (9칸)</span></td><td data-label="협타디"><span>G17~32 (15칸) · A15~29 (14칸)</span></td><td data-label="운빨존많겜 (기준선)"><span>G10~15 (5칸) · A5~7 (2칸)</span></td></tr>
+                <tr><th scope="row">10/1 → 10/29</th><td data-label="가십하버"><span>G11→5 · A12→3 (양쪽 상승)</span></td><td data-label="협타디"><span>G30→17 · A26→15 (양쪽 상승)</span></td><td data-label="운빨존많겜 (기준선)"><span>G10→11 · A7→6 (보합)</span></td></tr>
+                <tr><th scope="row">10/29를 빼고 9/3~10/1 세 시점만 보면</th><td data-label="가십하버"><span>6개 표 모두 TOP12</span></td><td data-label="협타디"><span>G32→17→30 · A29→22→26 (상승세가 안 보임)</span></td><td data-label="운빨존많겜 (기준선)"><span>6개 표 모두 G15 · A7 이내</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="an-list">
+            <li>10/29 캡처에는 순위 종류가 적혀 있지 않다. 10/29 표가 매출 순위가 아닐 수도 있다는 뜻이다. 그런데 10/29를 빼도 가십하버는 6개 표 모두 TOP12다. 결론이 이 날짜 하나에 달려 있지 않다.</li>
+            <li>협타디의 "양 스토어가 같이 오르고 내린다"는 특징은 가십하버에도 똑같이 있다. 9/17에 같이 올랐고(G10→9 · A11→6), 10/1에 같이 내렸고(G9→11 · A6→12), 10/29에 같이 올랐다(G11→5 · A12→3). 협타디만의 근거가 아니다.</li>
+          </ul>
+
+          <h3>한 게임을 보면 장르 하나를 볼 수 있다</h3>
+          <p>이름에 "합성"이나 "머지"가 들어간 게임은 8개 표 모두에 여러 개씩 있다.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="합성·머지 게임 표">
+            <table class="table table--stack an-stack-top an-wide">
+              <thead><tr><th scope="col">10/29</th><th scope="col">이름에 합성·머지가 들어간 게임</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Google Play (5종)</th><td data-label="이름에 합성·머지가 들어간 게임"><span>가십하버 5 · 테이스티 트레블 19 · 씨사이드 익스케이프 23 · 할리우드 머지 36 · 미스터리 타운 40</span></td></tr>
+                <tr><th scope="row">App Store (7종)</th><td data-label="이름에 합성·머지가 들어간 게임"><span>가십하버 3 · 테이스티 트레블 13 · 씨사이드 익스케이프 17 · 할리우드 머지 22 · 핫레스토랑: 머지&amp;쿠킹 29 · 머지 쿠킹 테마 레스토랑 39 · 미스터리 타운 45</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="an-list">
+            <li>8개 표 모두에서 이 게임들 중 가장 높은 순위는 가십하버다.</li>
+            <li>같은 배급사(Microfun)의 씨사이드 익스케이프·핫레스토랑도 같은 계열이다. 10/29 메모에도 "Microfun 합성·스토리 장르 강세"라고 적혀 있다.</li>
+            <li>반대로 이름에 "협동"이 들어간 게임은 8개 표를 통틀어 협타디 하나뿐이다. 내 경험과 가깝다는 점에서는 장점이지만, 매출 순위 분석에서는 같은 장르의 비교 대상이 없다는 단점이기도 하다.</li>
+          </ul>
+
+          <h3>이전 과제와 겹치지 않는다</h3>
+          <ul class="an-list">
+            <li>이전 과제는 운빨존많겜이 1순위였고, 협타디는 "같이 깔아서 매칭·보상·과금 화면을 나란히 캡처"하는 보조 대상이었다. 협타디를 고르면 이전에 보던 영역을 순위만 낮춰서 다시 보는 셈이다.</li>
+            <li>가십하버는 이전 과제에서 다루지 않았다. 이번에 운빨존많겜(코옵·디펜스 쪽)과 가십하버(합성·스토리 쪽)를 나란히 두면, 상위권에 오래 머무는 게임 두 종류를 비교할 수 있다.</li>
+          </ul>
+
+          <h3>개발 경험과 멀다는 점은 감수한다</h3>
+          <ul class="an-list">
+            <li>내 프로젝트는 Unity 코옵 로그라이크(SoulSync), 2~4인 코옵 3D 액션(Digestor), 2D 플랫포머(쥐독한 등반)다. 합성·스토리 장르는 만들어 본 적이 없다.</li>
+            <li>그래도 이번에 플레이하며 확인하려는 질문은 대부분 장르와 상관없다(아래 확인할 것 참고). 이벤트 시점에 무엇이 바뀌는지, 첫 결제는 언제 유도하는지, 매일 다시 들어오게 하는 장치가 무엇인지 같은 것들이다. 만들어 본 적 없는 장르라서 배울 것도 더 많다.</li>
+          </ul>
+        </section>
+
+        <section class="an-sec" aria-labelledby="p2-q">
+          <h2 id="p2-q">가십하버 플레이 분석에서 확인할 것</h2>
+          <p>아래는 순위표에서 나온 질문이다. 답은 플레이해서 확인한다. 지금은 모두 확인 전이다.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="확인할 질문 표">
+            <table class="table table--stack an-wide">
+              <thead><tr><th scope="col">질문</th><th scope="col">순위 근거</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">10/1 → 10/29 사이 게임 안에서 보이는 변화(이벤트·신규 스토리·상품)가 있나</th><td data-label="순위 근거"><span>G11→5 · A12→3</span></td></tr>
+                <tr><th scope="row">9/17 → 10/1 하락 구간과 10/29 상승 구간에 운영에서 무엇이 달랐나</th><td data-label="순위 근거"><span>G9→11 · A6→12, 이후 G5 · A3</span></td></tr>
+                <tr><th scope="row">첫 결제 유도는 언제, 어떤 상품으로 나오나</th><td data-label="순위 근거"><span>매출 순위 상위 유지</span></td></tr>
+                <tr><th scope="row">매일 접속하게 만드는 장치(스토리 진행, 에너지, 일일 보상)는 무엇인가</th><td data-label="순위 근거"><span>8개 표 모두 TOP12</span></td></tr>
+                <tr><th scope="row">같은 장르의 테이스티 트레블·씨사이드 익스케이프와 무엇이 다른가</th><td data-label="순위 근거"><span>8개 표 모두 이 장르 1위</span></td></tr>
+                <tr><th scope="row">앱스토어 순위가 구글보다 높은 이유가 화면에서 보이나</th><td data-label="순위 근거"><span>10/29 A3 vs G5, 9/17 A6 vs G9</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="an-sec" aria-labelledby="p2-alt">
+          <h2 id="p2-alt">대안: 협타디를 고른다면</h2>
+          <p>순위 비교로 정하면 가십하버다. 협타디를 고르는 경우는 "내 코옵 프로젝트에 바로 쓸 것을 찾는다"를 순위보다 우선할 때뿐이다. 그때는 문서에 아래 내용을 그대로 적는다.</p>
+          <ul class="an-list">
+            <li>순위로는 가십하버가 모든 항목에서 앞선다. 협타디는 경험과 가깝다는 이유로 일부러 고른 것이다.</li>
+            <li>이름에서 알 수 있는 장르는 "협동 타워 디펜스"다. 나는 타워 디펜스를 만들어 본 적이 없다. 실시간 온라인 협동인지도 이름만으로는 알 수 없다 <span class="an-flag">[자료 외]</span>.</li>
+            <li>구글 32→17→30→17의 오르내림은 순위가 높지 않은 중간권의 변동일 수 있다. 실시간 스냅샷은 9/17만 "오전"으로 시각이 적혀 있다.</li>
+          </ul>
+        </section>
+
+        <section class="an-sec" aria-labelledby="p2-fix">
+          <h2 id="p2-fix">검토하며 고친 점</h2>
+          <p>처음 초안은 7개 기준에 가중치를 준 점수표였고, 결과는 협타디 45점, 가십하버 43점이었다. 다만 "개발 경험 연결"에 ×3 가중치를 줬을 때만 그렇고, ×2로 낮추면 40 대 41로 가십하버가 이긴다는 점도 초안에 적혀 있었다.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="검토 표">
+            <table class="table table--stack an-stack-top an-wide">
+              <thead><tr><th scope="col">검토</th><th scope="col">결과</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">수치 대조</th><td data-label="결과"><span>후보 6종 × 8개 표의 순위 48칸과 점수 합계·민감도 값을 모두 원자료와 대조했다. 수치 오류는 0건이었다. 규칙 위반이 1건 있었다. 운빨존많겜·이클립스의 경험 점수를 이름이 아니라 이전 과제 내용으로 매겼다. 그 밖에 표기 문제 4건("8/8 등장"을 8월 8일로 읽을 수 있음, 간격을 2주로 잘못 씀 등)이 있었다</span></td></tr>
+                <tr><th scope="row">반대 입장에서 따져 보기</th><td data-label="결과"><span>반론 16건(치명 2 · 중요 10 · 경미 4)이 나왔다. 핵심은 두 가지다. ① 협타디가 앞선 2점은 경험 점수 한 칸(3점)보다 작다. ② 근거로 든 "양 스토어가 같이 움직임"은 가십하버도 똑같다. 그래서 가십하버로 바꾸는 쪽이 맞다고 봤다</span></td></tr>
+                <tr><th scope="row">최종 판단</th><td data-label="결과"><span>반론을 받아들였다. 점수표는 가중치를 어떻게 주느냐에 따라 1위가 바뀌므로 버렸다. 대신 순위 자료만으로 확인할 수 있는 항목과 장르 대표성으로 비교했다. 그 결과 가십하버가 모든 항목에서 같거나 앞섰다. 협타디는 경험 연결을 우선할 때의 대안으로 남겼다</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="an-sec" aria-labelledby="p2-lim">
+          <h2 id="p2-lim">자료 한계</h2>
+          <ul class="an-list">
+            <li>매출 순위이지 매출액이 아니다. 순위 사이 매출 차이는 알 수 없다.</li>
+            <li>스냅샷 간격이 9/3→9/17→10/1은 2주, 10/1→10/29는 4주로 다르다. 그 사이에 무슨 일이 있었는지는 보이지 않는다.</li>
+            <li>10/29 캡처에는 순위 종류가 적혀 있지 않다. 이전 자료와 같은 매출 순위로 보고 비교했다.</li>
+            <li>수기 정리 과정에서 생긴 불일치:
+              <ul class="an-list">
+                <li>9/3 앱스토어 표에 리니지M이 1위와 17위에 두 번 나온다. 메모는 17위를 같은 이름의 다른 앱 "리니지M(12)"로 설명한다.</li>
+                <li>9/17 메모는 "구글 37위 뱀피르"라고 적었지만 9/17 구글 표의 뱀피르는 27위다.</li>
+                <li>10/29 메모는 핫레스토랑을 "신규"라고 적었지만 9/3 A38, 9/17 G45 · A28에 이미 있었다.</li>
+              </ul>
+            </li>
+            <li>장르는 앱 이름에 적힌 것만 근거로 썼다.</li>
+          </ul>
+        </section>
+
+        <section class="an-sec" aria-labelledby="p2-next">
+          <h2 id="p2-next">다음에 할 것</h2>
+          <ol class="an-list">
+            <li>가십하버를 이번 주에 매일 30분씩 플레이하면서 위 질문을 캡처와 함께 채운다.</li>
+            <li>같은 장르 비교용으로 테이스티 트레블을 하루 정도 플레이한다.</li>
+            <li>2주 뒤(11/12)에 순위를 다시 캡처한다. 가십하버가 TOP10에 남아 있는지, 도깨비의세계가 이클립스(9/17 양 스토어 1위 → 10/29 G10 · A10)처럼 떨어지는지 확인한다.</li>
+          </ol>
+        </section>
+
+      </div>
+    </div>
+  </div>
+</main>
+<footer id="contact">
+  <section class="band band--ink" aria-labelledby="contact-h">
+    <div class="container g12 contact__grid">
+      <div class="c-6">
+        <h2 id="contact-h">연락처</h2>
+        <p class="lead">게임 개발 작업에 관해 연락 주세요.</p>
+      </div>
+      <dl class="contact__lines c-6">
+        <div>
+          <dt>이메일</dt>
+          <dd><a class="contact__big" href="mailto:j03j03j03@naver.com">j03j03j03@naver.com</a></dd>
+        </div>
+        <div>
+          <dt>전화</dt>
+          <dd><a class="contact__big" href="tel:01086163731">010-8616-3731</a></dd>
+        </div>
+      </dl>
+      <div class="actions c-6">
+        <a class="btn btn--primary" href="mailto:j03j03j03@naver.com">메일 보내기</a>
+        <a class="btn" href="../index.html">포트폴리오로 돌아가기</a>
+      </div>
+    </div>
+  </section>
+  <div class="colophon container">
+    <p class="colophon__line">
+      <span>© 2026 장성웅</span>
+      <span>Game Developer, Unity &amp; C#</span>
+      <span>마지막 업데이트: <time datetime="2026-12-09">2026-12-09</time></span>
+    </p>
+  </div>
+</footer>
+<script>
+  (function () {
+    var root = document.documentElement;
+    if (!root.classList.contains("js") || !("IntersectionObserver" in window)) return;
+    document.querySelectorAll("main h2, footer h2").forEach(function (h) { h.classList.add("rule-in"); });
+    var items = document.querySelectorAll("main .plate, main .table, main .an-chart, main .lead");
+    items.forEach(function (el) {
+      el.classList.add("rise");
+      var sibs = Array.prototype.filter.call(el.parentNode.children, function (c) { return c.classList.contains("rise"); });
+      el.style.setProperty("--rise-delay", Math.min(sibs.indexOf(el), 4) * 60 + "ms");
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("is-in");
+        io.unobserve(e.target);
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    document.querySelectorAll(".rise, h2.rule-in").forEach(function (el) { io.observe(el); });
+  })();
+</script>
+<script>
+  document.querySelectorAll(".nav__menu a").forEach(function (a) {
+    a.addEventListener("click", function () { a.closest("details").open = false; });
+  });
+</script>
+</body>
+</html>

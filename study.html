@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>공부 기록 · 장성웅</title>
+<meta name="description" content="게임을 만들면서 막혔던 점과 그때 공부한 내용을 주제별로 정리한 기록.">
+<meta property="og:title" content="공부 기록 · 장성웅">
+<meta property="og:description" content="게임을 만들면서 막혔던 점과 그때 공부한 내용을 주제별로 정리한 기록.">
+<meta property="og:type" content="article">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@700&display=swap" rel="stylesheet">
+<style>
+/* == SHARED v1 == */
+/* 공통 블록 */
+:root {
+  color-scheme: light;
+  --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.9375rem; --text-md: 1.0625rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 3vw + 1rem, 3.5rem); --text-display: clamp(2.5rem, 4vw + 1rem, 4.5rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --text-contact: clamp(1.25rem, 2.5vw + 0.5rem, 2.441rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --nav-h: 64px; --control-h: 48px; --control-min: 44px; --measure: 65ch;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300;
+  --color-paper: oklch(84% 0.024 82); --color-paper-2: oklch(79.5% 0.028 80); --color-paper-3: oklch(89.5% 0.018 84);
+  --color-ink: oklch(18% 0.008 60); --color-ink-2: oklch(27% 0.01 60); --color-muted: oklch(39% 0.014 62);
+  --color-rule: oklch(18% 0.008 60); --color-rule-soft: oklch(79.5% 0.028 80);
+  --color-accent: oklch(46% 0.2 264); --color-accent-2-deep: oklch(50% 0.19 31); --color-accent-3: oklch(85% 0.165 92);
+  --color-accent-ink: oklch(96% 0.012 82); --color-focus: oklch(46% 0.2 264);
+  --color-band-ink: oklch(18% 0.008 60); --color-band-text: oklch(84% 0.024 82); --color-band-muted: oklch(79.5% 0.028 80); --color-band-focus: oklch(84% 0.024 82);
+  --color-status-released: oklch(50% 0.19 31); --color-status-released-ink: oklch(96% 0.012 82);
+  --color-status-dev: oklch(85% 0.165 92); --color-status-dev-ink: oklch(18% 0.008 60);
+  --font-display: "Jost", "Pretendard", "Apple SD Gothic Neo", sans-serif; --font-body: "Pretendard", "Apple SD Gothic Neo", system-ui, sans-serif;
+  --font-code: ui-monospace, "SF Mono", Menlo, monospace;   --weight-body: 400; --weight-strong: 700; --display-weight: 700; --tracking-display: -0.005em;
+  --radius-card: 0; --radius-pill: 0; --rule-bar: 2px; --rule-box: 3px;
+  --shadow-card: none;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scrollbar-color: var(--color-muted) var(--color-paper); scroll-padding-top: calc(var(--nav-h) + var(--space-lg)); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-weight: var(--weight-body); font-size: var(--text-md); line-height: 1.6; word-break: keep-all; -webkit-font-smoothing: antialiased; caret-color: var(--color-accent); }
+::selection { background: var(--color-accent-3); color: var(--color-ink); }
+:focus-visible { outline: var(--rule-bar) solid var(--color-focus); outline-offset: var(--rule-bar); }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight); font-synthesis: none; letter-spacing: var(--tracking-display); line-height: 1.1; text-transform: uppercase; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h1 { max-width: 20ch; font-size: var(--text-display); }
+h2 { max-width: 30ch; font-size: var(--text-section); }
+h3 { max-width: 40ch; font-size: var(--text-title); line-height: 1.2; }
+h4, h5, h6 { margin: 0; font-size: var(--text-md); font-weight: var(--weight-strong); }
+p { margin: 0; text-wrap: pretty; }
+p:not([class]) { max-width: var(--measure); }
+.lead { font-size: var(--text-lead); line-height: 1.5; max-width: 52ch; }
+.muted { color: var(--color-muted); }
+strong, b { font-weight: var(--weight-strong); }
+ul, ol, dl, dd, figure, blockquote { margin: 0; }
+ul, ol { padding: 0; }
+img, video, canvas { max-width: 100%; height: auto; display: block; }
+svg { display: block; }
+[hidden] { display: none !important; }
+button, input, select, textarea { font: inherit; color: inherit; }
+code { font-family: var(--font-code); font-size: 0.9em; overflow-wrap: break-word; }
+.num { font-variant-numeric: tabular-nums; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: var(--space-md); top: var(--space-xs); z-index: var(--z-sticky-nav); padding: var(--space-sm) var(--space-md); background: var(--color-ink); color: var(--color-paper); transform: translateY(-200%); }
+.skip:focus-visible { transform: none; }
+
+/* 칸: 컨테이너, 12열, 구역 */
+.container { width: 100%; max-width: var(--container); margin-left: auto; margin-right: auto; padding-left: var(--gutter); padding-right: var(--gutter); }
+.g12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap-columns); }
+.c-4 { grid-column: span 4; } .c-5 { grid-column: span 5; } .c-6 { grid-column: span 6; } .c-7 { grid-column: span 7; } .c-8 { grid-column: span 8; } .c-12 { grid-column: 1 / -1; }
+.section { padding-top: var(--section-gap-s); padding-bottom: var(--section-gap-s); }
+.ruled { border-block: var(--rule-box) solid var(--color-rule); }
+
+/* 링크 */
+a { color: inherit; text-decoration-line: underline; text-decoration-thickness: var(--rule-bar); text-decoration-color: var(--color-accent); text-underline-offset: 0.22em; }
+a:hover { text-decoration-thickness: var(--rule-box); }
+a:active { color: var(--color-ink-2); }
+
+/* 버튼: 사각, 48px */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: var(--control-h); padding: var(--space-sm) var(--space-lg); border: var(--rule-bar) solid var(--color-ink); border-radius: 0; background: transparent; color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-sm); font-weight: var(--weight-strong); line-height: 1.2; text-decoration: none; white-space: nowrap; cursor: pointer; }
+.btn:hover { background: var(--color-paper-3); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; transform: none; }
+.btn--primary { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
+.btn--primary:hover { background: var(--color-ink-2); border-color: var(--color-ink-2); }
+.actions { display: flex; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; gap: var(--space-sm); }
+
+/* 내비: 유일한 sticky. 60rem 미만은 <details> 메뉴 (JS 없이 동작) */
+.nav { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper); border-bottom: var(--rule-bar) solid var(--color-rule); }
+.nav__in { display: flex; align-items: center; gap: var(--space-lg); min-height: var(--nav-h); }
+.nav__brand { font-family: var(--font-display); font-size: var(--text-lg); font-weight: var(--display-weight); text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; min-height: var(--control-min); }
+.nav__links { display: flex; align-items: center; gap: var(--space-lg); margin: 0 0 0 auto; list-style: none; }
+.nav__links a, .nav__menu a { display: inline-flex; align-items: center; min-height: var(--control-min); font-size: var(--text-sm); font-weight: var(--weight-strong); text-decoration-color: transparent; white-space: nowrap; }
+.nav__links a:hover, .nav__menu a:hover, .nav a[aria-current="page"] { text-decoration-color: var(--color-accent); }
+.nav__cta { flex-shrink: 0; }
+.nav__menu { display: none; }
+.nav__menu > summary { display: inline-flex; align-items: center; min-height: var(--control-min); padding: 0 var(--space-md); border: var(--rule-bar) solid var(--color-ink); font-size: var(--text-sm); font-weight: var(--weight-strong); list-style: none; cursor: pointer; white-space: nowrap; }
+.nav__menu > summary::-webkit-details-marker { display: none; }
+.nav__menu > summary:hover { background: var(--color-paper-3); }
+.nav__menu > summary:active { transform: translateY(1px); }
+.nav__menu[open] > summary { background: var(--color-ink); color: var(--color-paper); }
+.nav__menu ul { position: absolute; left: 0; right: 0; top: 100%; display: grid; gap: var(--space-2xs); padding: var(--space-sm) var(--gutter) var(--space-lg); list-style: none; background: var(--color-paper); border-bottom: var(--rule-box) solid var(--color-rule); }
+.nav__menu a { min-height: var(--control-h); font-size: var(--text-md); }
+.nav__menu:not([open]) > ul { display: none; }
+
+/* 데이터 표: 진짜 <table>. 60rem 미만은 .table--stack 이 칸을 쌓고 data-label 을 보인다 */
+.table-scroll { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; border-block: var(--rule-box) solid var(--color-rule); font-variant-numeric: tabular-nums; }
+.table caption { caption-side: bottom; padding: var(--space-sm) 0 0; text-align: left; font-size: var(--text-sm); color: var(--color-muted); }
+.table th, .table td { padding: var(--space-sm) var(--space-md); text-align: left; vertical-align: top; }
+.table thead th { border-bottom: var(--rule-bar) solid var(--color-rule); font-size: var(--text-sm); font-weight: var(--weight-strong); }
+.table tbody th { font-size: var(--text-sm); font-weight: var(--weight-strong); }
+.table tbody tr + tr > * { border-top: var(--rule-bar) solid var(--color-rule-soft); }
+.table tfoot > tr > * { border-top: var(--rule-bar) solid var(--color-rule); font-weight: var(--weight-strong); }
+.table .num, .table td.num { text-align: right; }
+
+/* 상태 칩: 원색은 출시 상태 축 하나. 글자 병기 필수 */
+.chip { display: inline-flex; align-items: center; padding: var(--space-xs) var(--space-sm); border: var(--rule-bar) solid var(--color-ink); background: transparent; color: var(--color-ink); font-size: var(--text-sm); font-weight: var(--weight-strong); line-height: 1.2; white-space: nowrap; }
+.chip--released { background: var(--color-status-released); color: var(--color-status-released-ink); }
+.chip--dev { background: var(--color-status-dev); color: var(--color-status-dev-ink); }
+
+/* 띠: 페이지당 2개까지 */
+.band { padding-top: var(--section-gap-s); padding-bottom: var(--section-gap-s); }
+.band--paper { background: var(--color-paper-2); }
+.band--ink { background: var(--color-band-ink); color: var(--color-band-text); }
+.band--ink .muted, .band--ink .table caption { color: var(--color-band-muted); }
+.band--ink a { text-decoration-color: var(--color-band-text); }
+.band--ink a:active { color: var(--color-band-muted); }
+.band--ink :focus-visible { outline-color: var(--color-band-focus); }
+.band--ink ::selection { background: var(--color-accent-3); color: var(--color-ink); }
+.band--ink .btn { border-color: var(--color-band-text); color: var(--color-band-text); }
+.band--ink .btn:hover { background: var(--color-ink-2); }
+.band--ink .btn--primary { background: var(--color-band-text); border-color: var(--color-band-text); color: var(--color-band-ink); }
+.band--ink .btn--primary:hover { background: var(--color-paper-3); border-color: var(--color-paper-3); }
+.band--ink .table, .band--ink .table thead th, .band--ink .table tfoot > tr > * { border-color: var(--color-band-text); }
+
+/* 연락처 띠 */
+.contact__grid { row-gap: var(--space-xl); }
+.contact__grid h2 { margin-bottom: var(--space-md); }
+.contact__lines { display: grid; gap: var(--space-md); }
+.contact__lines dt { font-size: var(--text-sm); color: var(--color-band-muted); }
+.contact__big { font-family: var(--font-display); font-size: var(--text-contact); font-weight: var(--display-weight); line-height: 1.15; overflow-wrap: break-word; min-width: 0; }
+.contact__more { display: grid; gap: var(--space-2xs); list-style: none; }
+.contact__more a { display: inline-flex; align-items: center; min-height: var(--control-min); }
+
+/* 판권 */
+.colophon { padding-top: var(--space-lg); padding-bottom: var(--space-xl); }
+.colophon__line { display: flex; flex-wrap: wrap; column-gap: var(--space-lg); row-gap: var(--space-2xs); max-width: none; font-size: var(--text-sm); color: var(--color-muted); }
+
+/* 그림 칸 */
+.plate { min-width: 0; border: var(--rule-bar) solid var(--color-rule); background: var(--color-paper-3); }
+.plate > img, .plate > canvas { width: 100%; height: auto; aspect-ratio: var(--plate-ratio, auto); object-fit: cover; }
+.plate > figcaption { padding: var(--space-sm) var(--space-md); border-top: var(--rule-bar) solid var(--color-rule); font-size: var(--text-sm); color: var(--color-muted); }
+.plate-grid { --plate-ratio: 16 / 10; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--rule-box); padding: var(--rule-box); background: var(--color-rule); }
+.plate-grid > .plate { border: 0; }
+
+/* 모션: html.js 일 때만 숨겼다가 화면에 들어오면 드러낸다. 스크립트가 없거나 움직임 줄이기면 처음부터 보인다. transform·opacity 만 쓴다 */
+h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule-box); margin-top: var(--space-sm); background: currentColor; transform-origin: left center; }
+.js h2.rule-in::after { transform: scaleX(0); transition: transform 0.9s var(--ease-out) 0.15s; }
+.js h2.rule-in.is-in::after { transform: scaleX(1); }
+.js .rise { opacity: 0; transform: translateY(20px); transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out); transition-delay: var(--rise-delay, 0ms); }
+.js .rise.is-in { opacity: 1; transform: none; }
+.plate { transition: transform 0.35s var(--ease-out); }
+@media (hover: hover) { .plate:hover { transform: translateY(-4px); } }
+
+@media (max-width: 60rem) {
+  :root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; }
+  .g12 > * { grid-column: 1 / -1; }
+  .nav__links { display: none; }
+  .nav__menu { display: block; }
+  .nav__cta { margin-left: auto; padding-left: var(--space-md); padding-right: var(--space-md); }
+  .table--stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .table--stack, .table--stack tbody, .table--stack tfoot, .table--stack tr, .table--stack th, .table--stack td { display: block; width: 100%; }
+  .table--stack tbody tr + tr > * { border-top: 0; }
+  .table--stack tr + tr { border-top: var(--rule-bar) solid var(--color-rule); }
+  .table--stack tbody th { padding-top: var(--space-md); font-size: var(--text-md); }
+  .table--stack caption { display: block; }
+  .table--stack td { display: grid; grid-template-columns: minmax(0, 8rem) minmax(0, 1fr); justify-items: start; align-items: start; gap: var(--space-md); padding-top: var(--space-xs); padding-bottom: var(--space-xs); }
+  .table--stack td::before { content: attr(data-label); font-size: var(--text-sm); font-weight: var(--weight-strong); color: var(--color-muted); }
+  .band--ink .table--stack td::before { color: var(--color-band-muted); }
+  .table--stack .num, .table--stack td.num { text-align: left; }
+}
+@media (max-width: 40rem) {
+  :root { --gutter: 16px; --section-gap-s: 56px; --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 16px; }
+  .plate-grid--fold { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *:not(.keep-motion), *:not(.keep-motion)::before, *:not(.keep-motion)::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .btn:active, .nav__menu > summary:active { transform: none; }
+  .js .rise, .js h2.rule-in::after, .plate:hover { opacity: 1; transform: none; }
+}
+/* == /SHARED == */
+.st-hero { padding-top: var(--space-xl); padding-bottom: var(--space-2xl); border-bottom: var(--rule-box) solid var(--color-rule); }
+.st-hero__text { display: grid; gap: var(--space-lg); }
+.st-back { display: inline-flex; align-items: center; min-height: var(--control-min); font-size: var(--text-sm); font-weight: var(--weight-strong); }
+
+.st-summary { padding-top: var(--space-2xl); padding-bottom: var(--space-2xl); }
+.st-summary__grid { align-items: start; row-gap: var(--space-xl); }
+.st-summary__date { white-space: nowrap; }
+.st-date { white-space: nowrap; }
+.table td.st-summary__date { text-align: left; }
+
+.st-log { padding-top: var(--space-2xl); }
+.st-log__head { margin-bottom: var(--space-xl); }
+.st-list { list-style: none; border-block: var(--rule-box) solid var(--color-rule); }
+.st-entry { align-items: start; row-gap: var(--space-lg); padding-top: var(--space-xl); padding-bottom: var(--space-xl); }
+.st-list > li + li { border-top: var(--rule-bar) solid var(--color-rule); }
+.st-meta { display: grid; gap: var(--space-md); align-content: start; min-width: 0; }
+.st-meta dl { display: grid; gap: var(--space-sm); }
+.st-meta dt { font-size: var(--text-sm); font-weight: var(--weight-strong); color: var(--color-muted); }
+.st-meta dd { font-size: var(--text-sm); }
+.st-meta code { font-size: var(--text-sm); }
+.st-body { display: grid; gap: var(--space-lg); min-width: 0; }
+.st-block { display: grid; gap: var(--space-sm); }
+.st-fixes { display: grid; gap: var(--space-md); list-style: none; }
+.st-fix { display: grid; gap: var(--space-xs); padding-left: var(--space-md); border-left: var(--rule-bar) solid var(--color-rule); }
+.st-fix p { max-width: var(--measure); }
+.st-fix strong { margin-right: var(--space-xs); }
+
+@media (max-width: 40rem) {
+  .st-summary__date { white-space: normal; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#top">본문으로 건너뛰기</a>
+<nav id="nav" class="nav" aria-label="주 메뉴">
+  <div class="nav__in container">
+    <a class="nav__brand" href="plety.html">장성웅</a>
+    <ul class="nav__links">
+      <li><a href="plety.html">포트폴리오</a></li>
+    </ul>
+    <a class="btn btn--primary nav__cta" href="resume.pdf" target="_blank" rel="noopener">이력서 PDF</a>
+    <details class="nav__menu">
+      <summary>메뉴</summary>
+      <ul>
+        <li><a href="plety.html">포트폴리오</a></li>
+      </ul>
+    </details>
+  </div>
+</nav>
+
+<main id="top">
+
+  <section class="st-hero" aria-labelledby="hero-h">
+    <div class="container g12">
+      <div class="c-8 st-hero__text">
+        <a class="st-back" href="works.html">← 전체 목록</a>
+        <h1 id="hero-h">공부 기록</h1>
+        <p class="lead">게임을 만들다 막힌 곳에서 찾아보고 공부한 내용을 주제별로 적었다. SoulSync, 쥐독한 등반, Digestor 세 프로젝트에서 나온 기록이다.</p>
+        <p>기간은 각 저장소의 git 커밋 날짜를 기준으로 적었다. 코드 글꼴로 적은 이름은 그 시점 저장소 코드에 있던 이름 그대로다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="summary" class="st-summary" aria-labelledby="summary-h">
+    <div class="container g12 st-summary__grid">
+      <h2 id="summary-h" class="c-12">한눈에 보기</h2>
+      <div class="c-12 table-scroll">
+        <table class="table table--stack">
+          <caption>주제별 기간과 적용한 프로젝트. 날짜는 처음과 마지막 관련 커밋 기준.</caption>
+          <thead>
+            <tr><th scope="col">주제</th><th scope="col">기간</th><th scope="col">적용한 프로젝트</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row"><a href="#net-authority">서버 권한과 네트워크 동기화</a></th><td data-label="기간" class="num st-summary__date"><span><span class="st-date">2026-03-03</span> ~ <span class="st-date">2026-03-16</span></span></td><td data-label="적용한 프로젝트">SoulSync</td></tr>
+            <tr><th scope="row"><a href="#relay">Relay 접속과 재접속</a></th><td data-label="기간" class="num st-summary__date"><span><span class="st-date">2026-03-03</span> ~ <span class="st-date">2026-10-05</span></span></td><td data-label="적용한 프로젝트">SoulSync, Digestor</td></tr>
+            <tr><th scope="row"><a href="#trap-fsm">상태 머신으로 만든 함정</a></th><td data-label="기간" class="num st-summary__date"><span><span class="st-date">2026-03-08</span> ~ <span class="st-date">2026-06-10</span></span></td><td data-label="적용한 프로젝트">쥐독한 등반</td></tr>
+            <tr><th scope="row"><a href="#jump-feel">점프 조작감과 물리 공식</a></th><td data-label="기간" class="num st-summary__date"><span><span class="st-date">2026-03-10</span> ~ <span class="st-date">2026-06-10</span></span></td><td data-label="적용한 프로젝트">쥐독한 등반</td></tr>
+            <tr><th scope="row"><a href="#scene-merge">씬 파일 병합 충돌</a></th><td data-label="기간" class="num st-summary__date"><span><span class="st-date">2026-04-06</span> ~ <span class="st-date">2026-06-14</span></span></td><td data-label="적용한 프로젝트">쥐독한 등반</td></tr>
+            <tr><th scope="row"><a href="#stove">Stove SDK 연동과 PC 빌드</a></th><td data-label="기간" class="num st-summary__date"><span><span class="st-date">2026-05-17</span> ~ <span class="st-date">2026-10-22</span></span></td><td data-label="적용한 프로젝트">쥐독한 등반, Digestor</td></tr>
+            <tr><th scope="row"><a href="#test-guard">테스트 작성과 서버 입력 검증</a></th><td data-label="기간" class="num st-summary__date"><span><span class="st-date">2026-07-10</span> ~ <span class="st-date">2026-10-18</span></span></td><td data-label="적용한 프로젝트">SoulSync, Digestor</td></tr>
+            <tr><th scope="row"><a href="#build-render">에디터와 빌드가 다를 때 (URP, 연출)</a></th><td data-label="기간" class="num st-summary__date"><span><span class="st-date">2026-08-06</span> ~ <span class="st-date">2026-11-10</span></span></td><td data-label="적용한 프로젝트">Digestor</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="log" class="st-log" aria-labelledby="log-h">
+    <div class="container">
+      <h2 id="log-h" class="st-log__head">주제별 기록</h2>
+      <ol class="st-list">
+
+        <li id="net-authority" class="g12 st-entry">
+          <div class="c-4 st-meta">
+            <h3>서버 권한과 네트워크 동기화</h3>
+            <dl>
+              <div><dt>기간</dt><dd class="num"><span class="st-date">2026-03-03</span> ~ <span class="st-date">2026-03-16</span></dd></div>
+              <div><dt>적용한 프로젝트</dt><dd>SoulSync</dd></div>
+              <div><dt>코드</dt><dd><code>PlayerHealth</code>, <code>SubmitDamageServerRpc</code></dd></div>
+            </dl>
+          </div>
+          <div class="c-8 st-body">
+            <div class="st-block">
+              <h4>무엇을 공부했나</h4>
+              <p>Netcode for GameObjects로 2인 협동 게임을 만들면서 서버 권한 구조를 익혔다. 클라이언트는 ServerRpc로 요청만 보낸다. 체력 같은 값은 서버가 NetworkVariable에 쓴다. 데미지 숫자 같은 연출은 ClientRpc로 모두에게 보낸다. 값을 바꾸는 곳이 서버 한 곳이어야 두 사람 화면이 같아진다.</p>
+            </div>
+            <div class="st-block">
+              <h4>막혔던 점과 해결</h4>
+              <ul class="st-fixes">
+                <li class="st-fix">
+                  <p><strong>막힘</strong>몬스터를 때리면 데미지 숫자가 두 번 떴다. 무기 쪽에서 ClientRpc로 숫자를 띄우고 있었는데 몬스터 쪽도 서버 처리 뒤에 ClientRpc로 한 번 더 띄웠다.</p>
+                  <p><strong>해결</strong>무기 쪽 호출을 지우고 몬스터의 <code>SubmitDamageServerRpc</code> 한 곳에서만 띄우게 했다. 치명타 여부는 글자 종류 값으로 같이 넘겼다. (2026-03-13)</p>
+                </li>
+                <li class="st-fix">
+                  <p><strong>막힘</strong>부활할 때마다 부활 시간이 20%씩 늘어나게 했다. 그런데 부활 시간이 일반 변수라서 서버에서 늘려도 다른 쪽 부활 게이지는 처음 값인 5초를 기준으로 찼다.</p>
+                  <p><strong>해결</strong><code>reviveTimeRequired</code>를 <code>NetworkVariable&lt;float&gt;</code>로 바꿔서 서버 값이 그대로 전달되게 했다. (2026-03-13)</p>
+                </li>
+                <li class="st-fix">
+                  <p><strong>막힘</strong>로비에서 직업을 골라도 방장은 검, 참가자는 활로 고정됐다. 플레이어 오브젝트는 로비에 들어올 때 스폰된다. 그때는 직업을 고르기 전이라 기본값으로 정해지고 그대로 끝났다.</p>
+                  <p><strong>해결</strong><code>MainGameManager</code>의 직업 값이 바뀌는 이벤트(<code>OnValueChanged</code>)를 구독해 로비에서 직업을 고르는 순간 무기에 다시 반영되게 했다. (2026-03-15 ~ 2026-03-16)</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </li>
+
+        <li id="relay" class="g12 st-entry">
+          <div class="c-4 st-meta">
+            <h3>Relay 접속과 재접속</h3>
+            <dl>
+              <div><dt>기간</dt><dd class="num"><span class="st-date">2026-03-03</span> ~ <span class="st-date">2026-10-05</span></dd></div>
+              <div><dt>적용한 프로젝트</dt><dd>SoulSync, Digestor</dd></div>
+              <div><dt>코드</dt><dd><code>RelayManager</code>, <code>ConnectionPayload</code>, <code>MenuBootstrap</code></dd></div>
+            </dl>
+          </div>
+          <div class="c-8 st-body">
+            <div class="st-block">
+              <h4>무엇을 공부했나</h4>
+              <p>SoulSync에서 Unity Relay로 접속하는 순서를 처음 짰다. 서비스를 초기화하고 익명으로 로그인한 뒤, 호스트는 <code>CreateAllocationAsync</code>로 자리를 받고 <code>GetJoinCodeAsync</code>로 참가 코드를 만든다. 그 정보를 <code>UnityTransport</code>에 넣고 호스트를 시작한다. 참가자는 코드로 <code>JoinAllocationAsync</code>를 부른 다음 클라이언트를 시작한다. SoulSync는 2인용이라 자리를 1개만 받았다.</p>
+              <p>Digestor에서는 같은 흐름에 끊겼을 때 다시 붙는 처리와 버전 확인을 더했다.</p>
+            </div>
+            <div class="st-block">
+              <h4>막혔던 점과 해결</h4>
+              <ul class="st-fixes">
+                <li class="st-fix">
+                  <p><strong>막힘</strong>Relay 응답을 await하는 동안 씬이 바뀌면 NetworkManager가 이미 사라져서 그다음 코드가 오류를 냈다.</p>
+                  <p><strong>해결</strong>SoulSync에서는 await 뒤에 NetworkManager가 있는지 먼저 확인하게 했다(2026-03-24). Digestor에서 같은 문제가 다시 나왔을 때는 참가할 때마다 세대 번호(<code>_joinEpoch</code>)를 올리고 await가 끝났을 때 번호가 그대로인 경우에만 접속을 시작하게 했다. 방을 나간 뒤 늦게 끝난 할당이 메뉴에서 접속해 버리는 문제도 이걸로 막았다. (2026-09-19, 2026-10-05)</p>
+                </li>
+                <li class="st-fix">
+                  <p><strong>막힘</strong>자동 재연결이 실제로는 한 번도 다시 시도하지 않았다. NGO 클라이언트는 끊김 콜백을 부른 뒤에 Shutdown을 처리한다. 그래서 콜백 안에서 시작한 재시도가 아직 남아 있는 옛 세션을 보고 첫 시도에서 성공했다고 끝냈다.</p>
+                  <p><strong>해결</strong>옛 세션이 완전히 내려갈 때까지 기다린 다음 시도하도록 재연결 순서를 다시 짰다. (2026-09-19)</p>
+                </li>
+                <li class="st-fix">
+                  <p><strong>막힘</strong>서로 다른 커밋으로 만든 빌드끼리 접속하면 <code>OverflowException</code>이 났다. 양쪽의 NetworkVariable 구성이 달라서 데이터가 어긋났다.</p>
+                  <p><strong>해결</strong>접속 요청에 게임 버전을 담고(<code>ConnectionPayload</code>), 호스트가 <code>Application.version</code>이 정확히 같을 때만 받게 했다. 동기화 구조를 바꾸면 버전을 꼭 올린다는 규칙도 문서에 적었다. (2026-10-05)</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </li>
+
+        <li id="trap-fsm" class="g12 st-entry">
+          <div class="c-4 st-meta">
+            <h3>상태 머신으로 만든 함정</h3>
+            <dl>
+              <div><dt>기간</dt><dd class="num"><span class="st-date">2026-03-08</span> ~ <span class="st-date">2026-06-10</span></dd></div>
+              <div><dt>적용한 프로젝트</dt><dd>쥐독한 등반(Rat-errible Climb)</dd></div>
+              <div><dt>코드</dt><dd><code>TrapBase</code>, <code>ActivationRoutine</code>, <code>TrapDefinition</code></dd></div>
+            </dl>
+          </div>
+          <div class="c-8 st-body">
+            <div class="st-block">
+              <h4>무엇을 공부했나</h4>
+              <p>모든 함정을 경고(Warning), 활성(Hazard), 쿨다운 순서로 도는 상태 머신 하나로 묶었다. <code>TrapBase</code>의 코루틴 <code>ActivationRoutine()</code>이 상태를 차례로 넘긴다. 이미 돌고 있을 때는 다시 발동하지 않는다. 경고 시간, 활성 시간, 넉백 같은 값은 <code>TrapDefinition</code> 구조체로 빼서 인스펙터에서 고칠 수 있게 했다. 새 함정은 <code>TrapBase</code>를 상속하고 <code>OnHazardStateChanged()</code> 같은 훅만 바꾸면 된다.</p>
+              <p>기획 쪽에서는 함정을 예고형과 기습형으로 나눴다. 기습형이라도 한 번 당하면 다음에는 기억해서 피할 수 있어야 한다는 기준을 설계 문서에 적었다. 함정만 따로 놓고 확인하는 테스트 씬도 만들었다(2026-03-29).</p>
+            </div>
+            <div class="st-block">
+              <h4>막혔던 점과 해결</h4>
+              <ul class="st-fixes">
+                <li class="st-fix">
+                  <p><strong>막힘</strong><code>OnTriggerEnter2D</code>만 보면 함정이 켜지는 타이밍과 엇갈려서 맞아야 할 때 안 맞는 경우가 있었다.</p>
+                  <p><strong>해결</strong><code>OnTriggerStay2D</code>에서도 접촉을 확인하게 했다. 그 대신 함정이 한 번 켜져 있는 동안 같은 플레이어를 여러 번 때리지 않도록 맞은 대상을 기록(<code>hitTargetsThisActivation</code>)해 두었다.</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </li>
+
+        <li id="jump-feel" class="g12 st-entry">
+          <div class="c-4 st-meta">
+            <h3>점프 조작감과 물리 공식</h3>
+            <dl>
+              <div><dt>기간</dt><dd class="num"><span class="st-date">2026-03-10</span> ~ <span class="st-date">2026-06-10</span></dd></div>
+              <div><dt>적용한 프로젝트</dt><dd>쥐독한 등반</dd></div>
+              <div><dt>코드</dt><dd><code>RatPlayerController</code>, <code>SwingObstacle</code></dd></div>
+            </dl>
+          </div>
+          <div class="c-8 st-body">
+            <div class="st-block">
+              <h4>무엇을 공부했나</h4>
+              <p>점프 높이를 타일 단위(최소 3.2타일, 최대 3.8타일)로 정하고 그 높이에 필요한 처음 속도를 v = √(2gh)로 거꾸로 계산했다. 착지 직전에 누른 점프 키를 0.05초 동안 보관했다가 착지하는 순간 쓰는 입력 버퍼(<code>jumpInputBufferTime</code>)도 넣었다(2026-03-10).</p>
+              <p>그네 장애물은 진자 식 α = −(g / L) × sin θ로 각가속도를 계산했다(2026-05-09). 6월 10일에는 좌우를 번갈아 눌러 흔들림을 키우는 방식으로 바꿨다.</p>
+            </div>
+            <div class="st-block">
+              <h4>막혔던 점과 해결</h4>
+              <ul class="st-fixes">
+                <li class="st-fix">
+                  <p><strong>막힘</strong>바닥 판정이 벽 옆을 스칠 때도 착지로 잡혔다. 타일 경계를 지날 때는 한 프레임씩 접촉이 끊겨 착지 상태가 깜빡였다.</p>
+                  <p><strong>해결</strong>충돌 법선의 y 값이 0.5보다 큰 면만 바닥으로 인정했다(2026-03-21). 접촉을 한 프레임 잃는 것은 무시하도록 유예 프레임(<code>groundedLostFrames</code>)을 두었다(2026-05-12).</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </li>
+
+        <li id="scene-merge" class="g12 st-entry">
+          <div class="c-4 st-meta">
+            <h3>씬 파일 병합 충돌</h3>
+            <dl>
+              <div><dt>기간</dt><dd class="num"><span class="st-date">2026-04-06</span> ~ <span class="st-date">2026-06-14</span></dd></div>
+              <div><dt>적용한 프로젝트</dt><dd>쥐독한 등반(3인 팀)</dd></div>
+            </dl>
+          </div>
+          <div class="c-8 st-body">
+            <div class="st-block">
+              <h4>무엇을 공부했나</h4>
+              <p>팀원과 브랜치를 나눠 작업하고 main에 합쳤다. 맵 작업과 기능 작업이 같은 씬 파일을 건드려서 합칠 때마다 씬 충돌이 났다.</p>
+            </div>
+            <div class="st-block">
+              <h4>막혔던 점과 해결</h4>
+              <ul class="st-fixes">
+                <li class="st-fix">
+                  <p><strong>막힘</strong>처음에는 충돌이 나면 한쪽 버전을 통째로 골랐다(2026-04-06에는 상대 버전, 2026-05-26에는 원격 버전). 이렇게 하면 고르지 않은 쪽에서 바꾼 내용은 빠진다.</p>
+                  <p><strong>해결</strong>2026-06-14 챕터 2 씬 충돌은 Unity의 UnityYAMLMerge로 양쪽 변경을 합쳐서 해결했다. 같은 날 자동으로 생기는 파일을 .gitignore에 넣어 추적에서 뺐다.</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </li>
+
+        <li id="stove" class="g12 st-entry">
+          <div class="c-4 st-meta">
+            <h3>Stove SDK 연동과 PC 빌드</h3>
+            <dl>
+              <div><dt>기간</dt><dd class="num"><span class="st-date">2026-05-17</span> ~ <span class="st-date">2026-10-22</span></dd></div>
+              <div><dt>적용한 프로젝트</dt><dd>쥐독한 등반, Digestor</dd></div>
+              <div><dt>코드</dt><dd><code>RankingManager</code>, <code>StovePlatform</code>, <code>BuildPass</code></dd></div>
+            </dl>
+          </div>
+          <div class="c-8 st-body">
+            <div class="st-block">
+              <h4>무엇을 공부했나</h4>
+              <p>쥐독한 등반에 Stove SDK를 붙여 클리어 시간 랭킹을 만들었다(2026-05-17). SDK가 Windows 전용이라 호출하는 부분을 <code>#if UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN</code>으로 감싸서 맥 에디터에서도 컴파일되게 했다. SDK 콜백 결과는 C# 이벤트(<code>OnRankLoaded</code>, <code>OnScoreSubmitted</code>)로 UI에 알렸다.</p>
+              <p>Digestor에서는 STOVE PC SDK로 런처 연동과 도전과제를 넣었다(2026-10-14). 같은 주에 PC 빌드를 IL2CPP로 바꿨다(2026-10-08).</p>
+            </div>
+            <div class="st-block">
+              <h4>막혔던 점과 해결</h4>
+              <ul class="st-fixes">
+                <li class="st-fix">
+                  <p><strong>막힘</strong>Stove 리더보드가 기록 값을 숫자 그대로 보여 줘서 시간으로 읽히지 않았다.</p>
+                  <p><strong>해결</strong>분, 초를 자릿수에 넣어서 숫자 자체가 시간처럼 읽히게 바꿨다(2026-05-20). 6월 10일에는 소수점 한 자리 형식으로 다시 줄였다. 예를 들어 6분 50.7초는 6507로 보낸다.</p>
+                </li>
+                <li class="st-fix">
+                  <p><strong>막힘</strong>Digestor는 처음에 SDK 초기화가 실패해도 게임이 계속 돌게 만들었다. 그런데 STOVE 심사에서는 SDK가 늘 연동돼 있어야 했다.</p>
+                  <p><strong>해결</strong>버전 0.4.114에서 SDK를 상시 연동하고 초기화에 실패하면 게임을 종료하게 바꿨다. (2026-10-22)</p>
+                </li>
+                <li class="st-fix">
+                  <p><strong>막힘</strong>IL2CPP로 바꾸면 쓰지 않는 코드를 빼는 스트리핑 때문에 필요한 코드가 빠질 수 있었다.</p>
+                  <p><strong>해결</strong>스트리핑 단계는 Minimal로 두었다. <code>link.xml</code>에는 NGO, Transport, UGS, Vivox 어셈블리와 게임 코드를 보존 목록으로 넣었다. 설정은 전환 전 Mono 빌드와 최대한 같게 맞췄다. (2026-10-08)</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </li>
+
+        <li id="test-guard" class="g12 st-entry">
+          <div class="c-4 st-meta">
+            <h3>테스트 작성과 서버 입력 검증</h3>
+            <dl>
+              <div><dt>기간</dt><dd class="num"><span class="st-date">2026-07-10</span> ~ <span class="st-date">2026-10-18</span></dd></div>
+              <div><dt>적용한 프로젝트</dt><dd>SoulSync, Digestor</dd></div>
+              <div><dt>코드</dt><dd><code>CombatMath</code>, <code>NetGuard</code>, <code>RpcStringParameterGuardTests</code></dd></div>
+            </dl>
+          </div>
+          <div class="c-8 st-body">
+            <div class="st-block">
+              <h4>무엇을 공부했나</h4>
+              <p>씬과 네트워크가 엮인 코드는 테스트를 돌리기 어려워서 계산만 하는 코드를 따로 뺐다. SoulSync에서 데미지, 치명타, 거리 배율 계산을 <code>CombatMath</code>로, 드롭 아이템 중복 획득 방지를 <code>DropTracker</code>로 옮겨 <code>GameLogic</code> 어셈블리로 만들고 EditMode 테스트 12개를 붙였다(2026-07-10).</p>
+              <p>서버 권한 구조라도 클라이언트가 보낸 RPC 인자를 그대로 믿으면 안 된다는 것도 배웠다. Digestor에서 서버 RPC를 하나씩 다시 보면서 고쳤다(2026-10-18).</p>
+            </div>
+            <div class="st-block">
+              <h4>막혔던 점과 해결</h4>
+              <ul class="st-fixes">
+                <li class="st-fix">
+                  <p><strong>막힘</strong>스캐너 RPC가 배열을 인자로 받고 있었다. NGO는 배열 길이를 읽자마자 그 크기로 배열을 만든다. 패킷 하나로 호스트에 아주 큰 메모리 할당을 시킬 수 있었다.</p>
+                  <p><strong>해결</strong>인자를 고정 5칸 구조체 <code>ScanRequest</code>로 바꿨다. (2026-10-18)</p>
+                </li>
+                <li class="st-fix">
+                  <p><strong>막힘</strong>같은 요청을 짧은 간격으로 계속 보내거나 NaN 같은 비정상 값을 보내는 경우를 서버가 걸러 내지 못했다.</p>
+                  <p><strong>해결</strong><code>NetGuard</code>에 토큰 버킷 방식으로 대상별 요청 예산을 두었다. NaN과 무한대는 거부하고 좌표는 범위 안으로 잘랐다. <code>NetGuardTests</code>로 확인했다. (2026-10-18)</p>
+                </li>
+                <li class="st-fix">
+                  <p><strong>막힘</strong>번역된 문자열을 RPC로 넘기면 서버와 클라이언트의 언어 설정이 다를 때 깨진다.</p>
+                  <p><strong>해결</strong>이런 실수가 다시 들어오면 잡히도록 EditMode 테스트 <code>RpcStringParameterGuardTests</code>를 추가했다. (2026-08-23)</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </li>
+
+        <li id="build-render" class="g12 st-entry">
+          <div class="c-4 st-meta">
+            <h3>에디터와 빌드가 다를 때 (URP, 연출)</h3>
+            <dl>
+              <div><dt>기간</dt><dd class="num"><span class="st-date">2026-08-06</span> ~ <span class="st-date">2026-11-10</span></dd></div>
+              <div><dt>적용한 프로젝트</dt><dd>Digestor</dd></div>
+              <div><dt>코드</dt><dd><code>ModelImportSettings</code>, <code>ShaderInclusionGuardTests</code>, <code>EditModeAmbientBoost</code></dd></div>
+            </dl>
+          </div>
+          <div class="c-8 st-body">
+            <div class="st-block">
+              <h4>무엇을 공부했나</h4>
+              <p>연출이 에디터와 빌드에서 다르게 보일 때 어디부터 확인할지 익혔다. URP 렌더러 피처가 셰이더를 찾는 방식과 에디터 스크립트가 빌드 결과에 섞여 들어가는 경로도 이때 들여다봤다.</p>
+            </div>
+            <div class="st-block">
+              <h4>막혔던 점과 해결</h4>
+              <ul class="st-fixes">
+                <li class="st-fix">
+                  <p><strong>막힘</strong>적의 사망 모션이 거의 보이지 않았다. 진단 로그를 보니 애니메이션은 끝까지 정상 재생되고 있었다. 동작 크기를 재 보니 사망 모션이 공격 모션의 절반 정도였다. 원인은 임포트 설정이었다. 모든 클립의 스케일 커브를 지우고 있었다. 플레이어 클립마다 다른 고정 배율을 맞추려고 넣은 처리가 찌그러지는 연출까지 지웠다.</p>
+                  <p><strong>해결</strong><code>ModelImportSettings</code>가 값이 변하지 않는 상수 커브만 지우게 범위를 좁혔다. 되살아난 사망 연출은 약 60% 찌그러지는 동작이었다. (2026-08-06)</p>
+                </li>
+                <li class="st-fix">
+                  <p><strong>막힘</strong>인트로 컷씬의 검은 배경을 그리는 렌더러 피처가 셰이더를 <code>Shader.Find</code>로만 찾고 있었는데 그 셰이더가 빌드에 들어갈 경로가 없었다. 빌드에서는 null이 돌아와 피처가 스스로 꺼진다. 에디터에서는 정상으로 보여서 드러나지 않았다.</p>
+                  <p><strong>해결</strong>셰이더를 Always Included 목록에 넣었다. 코드에 적힌 셰이더 이름이 빌드에 포함되는지 검사하는 <code>ShaderInclusionGuardTests</code>도 만들었다. (2026-09-12)</p>
+                </li>
+                <li class="st-fix">
+                  <p><strong>막힘</strong>빌드한 게임이 에디터보다 밝게 나왔다. 에디터에서 씬을 열 때 환경광을 밝혀 주는 에디터 스크립트가 빌드 중에 씬을 다시 열 때도 돌았다. 그래서 밝힌 색이 빌드에 그대로 구워졌다.</p>
+                  <p><strong>해결</strong><code>EditModeAmbientBoost</code>가 빌드 중에는 밝히지 않게 하고 빌드 전처리 단계(<code>IPreprocessBuildWithReport</code>)에서 원래 색으로 되돌리게 했다. (2026-11-10)</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </li>
+
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <section class="band band--ink" aria-labelledby="contact-h">
+    <div class="container g12 contact__grid">
+      <div class="c-6">
+        <h2 id="contact-h">연락처</h2>
+        <p class="lead">게임 개발 작업에 관해 연락 주세요.</p>
+      </div>
+      <dl class="contact__lines c-6">
+        <div>
+          <dt>이메일</dt>
+          <dd><a class="contact__big" href="mailto:j03j03j03@naver.com">j03j03j03@naver.com</a></dd>
+        </div>
+        <div>
+          <dt>전화</dt>
+          <dd><a class="contact__big" href="tel:01086163731">010-8616-3731</a></dd>
+        </div>
+      </dl>
+      <div class="actions c-6">
+        <a class="btn btn--primary" href="mailto:j03j03j03@naver.com">메일 보내기</a>
+        <a class="btn" href="plety.html">포트폴리오로 돌아가기</a>
+      </div>
+    </div>
+  </section>
+  <div class="colophon container">
+    <p class="colophon__line">
+      <span>© 2026 장성웅</span>
+      <span>Game Developer, Unity &amp; C#</span>
+      <span>마지막 업데이트: <time datetime="2026-12-09">2026-12-09</time></span>
+    </p>
+  </div>
+</footer>
+<script>
+  (function () {
+    var root = document.documentElement;
+    if (!root.classList.contains("js") || !("IntersectionObserver" in window)) return;
+    document.querySelectorAll("main h2, footer h2").forEach(function (h) { h.classList.add("rule-in"); });
+    var items = document.querySelectorAll("main .plate, main .table, main .diagram, main .lead");
+    items.forEach(function (el) {
+      el.classList.add("rise");
+      var sibs = Array.prototype.filter.call(el.parentNode.children, function (c) { return c.classList.contains("rise"); });
+      el.style.setProperty("--rise-delay", Math.min(sibs.indexOf(el), 4) * 60 + "ms");
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("is-in");
+        io.unobserve(e.target);
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    document.querySelectorAll(".rise, h2.rule-in").forEach(function (el) { io.observe(el); });
+  })();
+</script>
+<script>
+  document.querySelectorAll(".nav__menu a").forEach(function (a) {
+    a.addEventListener("click", function () { a.closest("details").open = false; });
+  });
+</script>
+</body>
+</html>

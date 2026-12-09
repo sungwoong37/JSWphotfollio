@@ -15,16 +15,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@700&display=swap" rel="stylesheet">
 <style>
-/* Hallmark · dropped soulsync.jpg · kept · 컨셉아트를 실제 게임 화면(assets/soulsync)으로 교체 */
-/* Hallmark · shape: Spec sheet · genre: playful · theme: Werkstatt (deal 3/3, seed 7a25·a181b94c·2026-11-02·r0) · redesign: full
- * hero: Stage · nav: edge-aligned, name left, links and the resume button right, details menu under 60rem · footer: ink contact band and colophon · imagery: the product (colour game art) · signature: a ruled 2x2 table of the four classes, fire and ice by sword and bow · werkstatt: putty
- * axes: mid/geometric-sans/cool · posture: full-palette · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V3 · weakest: V, the page shares the spec-sheet skeleton with the other three by design; gave SoulSync its own evidence, the class table and the distance scale */
-/* Hallmark · answered F4 · the ink contact band inverts the one primary to putty, Werkstatt's own control rule for an ink band */
-/* Theme notes (not hallmark gates): game art stays in colour, Werkstatt mono photo rule set aside because the concept art is the work itself; SoulSync carries no status colour, its chip is ink-bordered */
-/* Hallmark · dropped https://cdn.tailwindcss.com, the .rise reveal script · FINAL-PLAN 11 removes that CDN tag and the fade-up entrance from every page */
 /* == SHARED v1 == */
-/* 공통 블록: 4페이지가 바이트 그대로 붙인다. 근거 theme.mjs scaffold werkstatt (putty). 수정은 코디네이터 ask 후 시스템 워커만. */
+/* 공통 블록 */
 :root {
   color-scheme: light;
   --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
@@ -45,8 +37,7 @@
   --color-status-released: oklch(50% 0.19 31); --color-status-released-ink: oklch(96% 0.012 82);
   --color-status-dev: oklch(85% 0.165 92); --color-status-dev-ink: oklch(18% 0.008 60);
   --font-display: "Jost", "Pretendard", "Apple SD Gothic Neo", sans-serif; --font-body: "Pretendard", "Apple SD Gothic Neo", system-ui, sans-serif;
-  --font-code: ui-monospace, "SF Mono", Menlo, monospace; /* taste-skill-ignore: <code> 안의 실제 클래스명 전용 토큰 */
-  --weight-body: 400; --weight-strong: 700; --display-weight: 700; --tracking-display: -0.005em;
+  --font-code: ui-monospace, "SF Mono", Menlo, monospace;   --weight-body: 400; --weight-strong: 700; --display-weight: 700; --tracking-display: -0.005em;
   --radius-card: 0; --radius-pill: 0; --rule-bar: 2px; --rule-box: 3px;
   --shadow-card: none;
 }

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#182c25">
+  <meta name="description" content="훈련 XP 2배, 유효 훈련 10분. 로블록스 동물에게 먹이 던지기 기존 훈련 부스트 개편 기획서.">
+  <title>동물에게 먹이 던지기 · 파워 셰이크 아이템 기획</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23182c25'/%3E%3Cpath d='M36 6 14 36h16l-3 22 23-32H34Z' fill='%23d8fd65'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header class="header">
+  <a class="back-list" href="../../works.html">← 전체 목록</a>
+  <a class="wordmark" href="#home" aria-label="파워 셰이크 처음으로"><span class="logo">ϟ</span> FIELDNOTES <span class="brand-detail">ITEM DESIGN</span></a>
+  <nav aria-label="기획서 탐색"><a href="#challenge">반론·근거</a><a href="#lab">시간 실험실</a><a href="#spec">상세 설계</a><a href="#launch">검증</a></nav>
+  <span class="draft">반론 반영 · v1.2</span>
+</header>
+<main>
+<section class="hero wrap" id="home">
+  <div class="hero-copy">
+    <div class="eyebrow game-platform"><span class="roblox-mark" aria-hidden="true"></span> ROBLOX <span class="platform-divider">/</span> 아이템 기획</div>
+    <h1 class="game-title">동물에게<br><em>먹이 던지기</em></h1>
+    <p class="game-original" lang="en">Throw Food For Animals</p>
+    <p class="hero-promise">기다림은 짧게.<br>다음 지역은 더 가깝게.</p>
+    <p class="intro">훈련 시간을 사는 한 병, <strong>파워 셰이크.</strong><br>기존 훈련 부스트를 개편하는 제안.</p>
+    <a class="button dark" href="#lab">절약 시간 체험하기</a>
+    <div class="hero-note">로블록스 아이템 기획서 <span>2026.11.19</span></div>
+  </div>
+  <div class="product-scene" role="img" aria-label="라임색 파워 셰이크 병. 훈련 XP 2배, 유효 훈련 시간 10분 후보. 가격은 검증 후 확정.">
+    <div class="scene-grid"></div>
+    <span class="scene-top scene-game">동물에게 먹이 던지기 · 훈련 부스트</span>
+    <div class="floating-stamp"><strong>2×</strong><span>훈련 XP</span></div>
+    <svg class="bottle-art" viewBox="0 0 480 580" aria-hidden="true">
+      <defs>
+        <linearGradient id="bottle" x1="0" x2="1"><stop stop-color="#a3ca3a"/><stop offset=".25" stop-color="#e0ff8c"/><stop offset=".65" stop-color="#c8f35e"/><stop offset="1" stop-color="#8cb02c"/></linearGradient>
+        <linearGradient id="cap" x1="0" x2="1"><stop stop-color="#132c25"/><stop offset=".5" stop-color="#3b5545"/><stop offset="1" stop-color="#172c24"/></linearGradient>
+        <filter id="shadow"><feGaussianBlur stdDeviation="14"/></filter>
+      </defs>
+      <ellipse cx="244" cy="515" rx="118" ry="22" fill="#163b26" opacity=".18" filter="url(#shadow)"/>
+      <g transform="rotate(-12 245 280)">
+        <path d="M177 140V108h128v32c0 26 37 46 37 81v228c0 29-23 48-49 48H185c-27 0-48-19-48-48V221c0-35 40-55 40-81Z" fill="url(#bottle)" stroke="#759634" stroke-width="2"/>
+        <path d="M167 195c-12 10-16 20-16 34v208" fill="none" stroke="#f1ffc2" opacity=".7" stroke-width="9" stroke-linecap="round"/>
+        <rect x="168" y="83" width="146" height="55" rx="13" fill="url(#cap)"/>
+        <path d="M181 92v36m16-36v36m16-36v36m16-36v36m16-36v36m16-36v36m16-36v36m16-36v36" stroke="#6c8062" stroke-width="3" opacity=".55"/>
+        <path d="M137 260q102 22 205 0v153q-102 21-205 0Z" fill="#182c25"/>
+        <text x="240" y="291" text-anchor="middle" fill="#d8fd65" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="4">TRAINING BOOST</text>
+        <text x="240" y="333" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="36" font-weight="900" letter-spacing="-2">POWER</text>
+        <text x="240" y="370" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="36" font-weight="900" letter-spacing="-2">SHAKE</text>
+        <text x="240" y="400" text-anchor="middle" fill="#d8fd65" font-family="Arial,sans-serif" font-size="14" font-weight="700">2× XP / 10 MIN</text>
+        <path d="m241 165-25 38h19l-7 34 35-44h-21l9-28Z" fill="#29482c"/>
+        <path d="M165 455q76 18 148 0" fill="none" stroke="#8eb43d" stroke-width="3"/>
+      </g>
+    </svg>
+    <div class="scene-tag"><span>ACTIVE TRAINING</span><strong>10 MIN</strong></div>
+    <div class="price-tag"><small>가격 재설계</small><strong>검증 후 <span>확정</span></strong></div>
+    <div class="scene-footer"><span>2배·10분 효과 비교용</span><span>CONCEPT VISUAL</span></div>
+  </div>
+</section>
+<div class="stat-strip wrap">
+  <div><span>기획 방향</span><strong>기존 부스트 개편</strong></div>
+  <div><span>수정 후보</span><strong>XP 2배 <small>효과 검증용</small></strong></div>
+  <div><span>검증 후보 지속 시간</span><strong>유효 훈련 10분</strong></div>
+  <div><span>훈련 30분 필요 시 · 가정</span><strong>10분 절약</strong></div>
+</div>
+<section class="section wrap" id="insight">
+  <div class="section-head"><div><div class="eyebrow">THE OPPORTUNITY</div><h2>왜 지금, 왜 훈련인가.</h2></div><p>유행은 외형으로.<br>구매 가치는 시간으로.</p></div>
+  <div class="insight-grid">
+    <article class="trend-panel">
+      <span class="pill">최근 이슈 모티브</span>
+      <div class="trend-art" aria-hidden="true"><span>🥛</span><span class="trend-word">PROTEIN<br>EVERYWHERE.</span><span class="trend-spark">✳</span></div>
+      <h3>고단백 음료 열풍</h3>
+      <p>2026년 11월 Ipsos 보고서의 음료 트렌드.<br>운동·웰니스와 연결된 단백질 음료를 소개합니다.</p>
+      <a class="source-link" href="https://www.ipsos.com/sites/default/files/ct/publication/documents/2026-11/Ipsos%20Beverage%20Trends%202026.pdf" target="_blank" rel="noopener noreferrer">근거 · Ipsos, 12쪽</a>
+      <small class="disclaimer">태국 시장 자료. 로블록스 구매 수요는 별도 검증.</small>
+    </article>
+    <article class="loop-panel">
+      <div class="eyebrow">PLAYER LOOP</div>
+      <h3>다음 지역 앞에서,<br>훈련이 발목을 잡습니다.</h3>
+      <div class="game-loop">
+        <div><span>🥕</span><strong>먹이 던지기</strong><small>동물 유인</small></div><b aria-hidden="true">›</b>
+        <div><span>🦁</span><strong>동물 수집</strong><small>배치 후 수익</small></div><b aria-hidden="true">›</b>
+        <div class="bottleneck"><span>🏋️</span><strong>투척력 훈련</strong><small>직접 플레이하며 찾은 병목</small></div>
+      </div>
+      <div class="loop-result"><span>셰이크가 줄이는 구간</span><strong>반복 훈련 → 다음 지역 도달</strong></div>
+      <p class="quiet">먹이는 비소모성입니다. <span class="evidence">플레이 확인</span><br>셰이크는 훈련용 별도 소모품입니다.</p>
+      <a class="source-link" href="https://www.roblox.com/games/120219252362013/Throw-Food-For-Animals" target="_blank" rel="noopener noreferrer">플레이 구조 · 공식 게임 설명</a>
+    </article>
+  </div>
+  <div class="audience"><span class="audience-icon" aria-hidden="true">◷</span><div><strong>누가 구매하나요?</strong><p>다음 지역에 닿기 직전인 플레이어.<br>짧은 접속 시간에 성장을 원하는 플레이어.</p></div><span class="hypothesis">구매 동기 가설</span></div>
+</section>
+<section class="challenge-section" id="challenge"><div class="section wrap">
+  <div class="section-head"><div><div class="eyebrow">CHALLENGE THE IDEA</div><h2>반론을 거쳐, 바꾼 기획.</h2></div><p>상품 중복과 가격 충돌을 먼저 확인.<br>근거에 따라 수정·보류·기각을 결정.</p></div>
+  <div class="decision-grid">
+    <article><span class="decision-label keep">유지</span><h3>훈련 중에만 차감</h3><p>이동·접속 종료 시 남은 시간 보존.<br>현재 상품과 차이가 있는지 확인 필요.</p></article>
+    <article><span class="decision-label change">수정</span><h3>새 상품 → 기존 부스트 개편</h3><p>XP 3배 → 2배 후보.<br>패스 포함 6배 → 4배 후보.</p></article>
+    <article><span class="decision-label hold">보류</span><h3>39 Robux 확정안 철회</h3><p>기간 10분은 효과 비교용 후보.<br>현재 상품 검증 전 판매안 확정 불가.</p></article>
+  </div>
+  <div class="catalog-panel"><div class="catalog-heading"><div><span class="evidence">공식 API · 2026.11.19 확인</span><h3>이미 ‘시간’을 판매하고 있습니다.</h3></div><a href="research/catalog-summary.json" target="_blank" rel="noopener noreferrer">상품 기록 보기</a></div>
+    <div class="table-scroll"><table><caption>공개 카탈로그 등록값 · 게임 내 노출과 별개</caption><thead><tr><th scope="col">등록 상품</th><th scope="col">효과 표기</th><th scope="col">Robux</th></tr></thead><tbody>
+      <tr class="catalog-highlight"><td>2x Training Boost (30s)</td><td>이름상 2배·30초</td><td>49</td></tr>
+      <tr><td>2m Training Pack</td><td>훈련 2분 즉시 지급</td><td>39</td></tr>
+      <tr><td>5m of Training</td><td>훈련 5분 즉시 지급</td><td>39</td></tr>
+      <tr><td>Throw Power Pack 3</td><td>투척력 +150</td><td>39</td></tr>
+      <tr><td>x2 Training Power</td><td>훈련 XP 영구 2배</td><td>149</td></tr>
+    </tbody></table></div>
+    <p class="catalog-caution">등록값은 현재 상점 판매·실제 보상을 보장하지 않습니다.<br>같은 39 Robux의 2분·5분 상품이 공존합니다.<br>노출 조건·보상 기준을 확인한 후 가격을 설계합니다.</p>
+    <div class="catalog-sources"><a href="https://apis.roblox.com/developer-products/v2/universes/10766972131/developerproducts?limit=100" target="_blank" rel="noopener noreferrer">Roblox 상품 API</a><a href="https://apis.roblox.com/game-passes/v1/universes/10766972131/game-passes?passView=Full&amp;pageSize=100" target="_blank" rel="noopener noreferrer">Roblox 패스 API</a><a href="research/catalog.raw.json" target="_blank" rel="noopener noreferrer">조회 원본</a></div>
+  </div>
+  <div class="objection-heading"><h3>통과해야 하는 일곱 가지 반론</h3><button type="button" id="objectionToggle" class="text-button">모두 펼치기</button></div>
+  <div class="objection-list">
+    <details class="objection" open><summary><span>기존 부스트와 무엇이 다른가?</span><span class="verdict change">방향 수정</span></summary><div class="objection-body"><p><strong>근거</strong> 공식 API에 2배·30초 상품이 존재.<br>현재 차감·보관 정책은 공개되지 않음.</p><p><strong>판단</strong> 신규 가속 상품 추가는 철회.<br>훈련 중 차감·보관 경험의 개편으로 전환.</p><p><strong>기각 조건</strong> 현재 상품도 같은 정책이면 보류.<br>외형만 바꾸는 개발은 진행하지 않음.</p><a href="research/catalog-summary.json" target="_blank" rel="noopener noreferrer">근거 · 공식 API 조회 기록</a></div></details>
+    <details class="objection"><summary><span>39 Robux는 근거가 있는가?</span><span class="verdict hold">가격 보류</span></summary><div class="objection-body"><p><strong>근거</strong> 현재 부스트 등록가는 30초·49 Robux.<br>즉시 훈련 상품끼리도 보상 표기가 다름.</p><p><strong>반론</strong> 초안의 추가 XP/Robux는 약 50.3배.<br>같은 기본 훈련률을 가정한 경고용 계산.</p><p><strong>판단</strong> 39 Robux를 적정가로 제시하지 않음.<br>보상 기준 통일 후 가격·기간을 재설계.</p><p><strong>남은 검증</strong> 실제 영수증·패스 반영·훈련대 기준.<br>초안의 큰 할인폭을 차별화로 포장하지 않음.</p><a href="research/review.md" target="_blank" rel="noopener noreferrer">계산 근거와 비교 한계</a></div></details>
+    <details class="objection"><summary><span>6배 성장은 너무 빠르지 않은가?</span><span class="verdict change">배율 축소</span></summary><div class="objection-body"><p><strong>근거</strong> Roblox는 과속 성장의 콘텐츠 소진을 경고.<br>장기 목표와 적절한 성장 속도를 권장.</p><p><strong>판단</strong> 셰이크 XP 2배를 우선 검증.<br>영구 패스 포함 4배로 제한.</p><p><strong>남은 검증</strong> 2배·10분도 검증된 정답은 아님.<br>훈련당 XP만 변경, 동작 주기는 유지.<br>다른 일시 배율과 곱중첩하지 않음.</p><a href="https://create.roblox.com/docs/production/analytics/retention#progression-system" target="_blank" rel="noopener noreferrer">근거 · Roblox 성장·유지율 가이드</a></div></details>
+    <details class="objection"><summary><span>훈련 단축이 목표 달성을 보장하는가?</span><span class="verdict change">계산 수정</span></summary><div class="objection-body"><p><strong>근거</strong> 공식 루프에는 수집·수익·먹이 구매도 존재.<br>훈련만 빨라져도 다른 구간은 그대로.</p><p><strong>판단</strong> 훈련 시간과 전체 준비 시간을 분리.<br>계산기에 이동·수집 등 기타 시간을 추가.</p><p><strong>남은 검증</strong> 훈련대 변경·무료 보너스·레벨 곡선.<br>실측 전에는 지역 도달 시간 보장 금지.</p><a href="https://www.roblox.com/games/120219252362013/Throw-Food-For-Animals" target="_blank" rel="noopener noreferrer">근거 · 공식 플레이 루프</a></div></details>
+    <details class="objection"><summary><span>기존 패스·훈련팩 매출을 빼앗지 않는가?</span><span class="verdict hold">실험 필요</span></summary><div class="objection-body"><p><strong>근거</strong> 영구 패스와 즉시 훈련팩이 함께 존재.<br>소모품 매출 증가만으로 성공 판단 불가.</p><p><strong>판단</strong> 기존 상점 대 개편 상점을 비교.<br>모든 상품의 계정당 총매출을 합산.</p><p><strong>남은 검증</strong> 패스 보유·미보유 그룹을 각각 분석.<br>기존 구매 권리는 그대로 보존.<br>잠식을 없앴다고 단정하지 않음.</p><a href="https://create.roblox.com/docs/production/analytics/monetization" target="_blank" rel="noopener noreferrer">근거 · Roblox 수익 분석 지표</a></div></details>
+    <details class="objection"><summary><span>단백질 유행이 결제 이유가 되는가?</span><span class="verdict keep">모티브 한정</span></summary><div class="objection-body"><p><strong>근거</strong> Ipsos 자료는 태국 음료 시장 트렌드.<br>로블록스 이용자의 구매 의향 자료가 아님.</p><p><strong>판단</strong> 유행은 이름·병·연출에만 사용.<br>가치 설명은 XP·유효 시간에 집중.</p><p><strong>남은 검증</strong> 셰이크 외형과 일반 부스트 외형 비교.<br>현실의 건강·근력 효과를 주장하지 않음.</p><a href="https://www.ipsos.com/sites/default/files/ct/publication/documents/2026-11/Ipsos%20Beverage%20Trends%202026.pdf" target="_blank" rel="noopener noreferrer">근거 · Ipsos 보고서 12쪽</a></div></details>
+    <details class="objection"><summary><span>불편을 만들어 결제를 유도하는가?</span><span class="verdict keep">기본 경험 유지</span></summary><div class="objection-body"><p><strong>근거</strong> Roblox는 기본 루프의 재미와 마찰 개선을 권장.<br>실제 원인이 불편한 훈련 UI일 수 있음.</p><p><strong>판단</strong> 비결제 훈련 속도·보상을 낮추지 않음.<br>기본 루프 이해 후 상점에서만 안내.<br>훈련 중 자동 결제 팝업 없음.</p><p><strong>대안</strong> UI 개선만으로 병목이 풀리면 무료 개선.<br>유료화가 필요하다는 가정도 검증 대상.</p><a href="https://create.roblox.com/docs/production/analytics/retention#first-time-user-experience" target="_blank" rel="noopener noreferrer">근거 · Roblox 기본 경험 가이드</a></div></details>
+  </div>
+  <div class="release-gate"><span class="gate-symbol" aria-hidden="true">Ⅱ</span><div><strong>현재 판단 · 판매 확정 보류</strong><p>상품 차이·실보상·가격을 확인하면 실험 진행.<br>중복되거나 총매출·유지율이 악화되면 기각.</p></div><a href="research/review.md" download>전체 검토 기록</a></div>
+</div></section>
+<section class="lab-section" id="lab"><div class="wrap section">
+  <div class="section-head"><div><div class="eyebrow">TIME SAVED, MADE VISIBLE</div><h2>시간 실험실.</h2></div><p>목표까지 필요한 훈련 시간을 바꿔보세요.<br>2배·10분 후보의 효과를 비교합니다.</p></div>
+  <div class="lab-grid">
+    <div class="lab-controls">
+      <label for="training">기본 훈련 필요 시간 <output id="trainingValue" for="training">30분</output></label>
+      <input id="training" type="range" min="10" max="120" value="30" step="5">
+      <div class="range-scale"><span>10분</span><span>120분</span></div>
+      <label class="switch-row" for="pass"><span><strong>기존 훈련 2배 패스</strong><small>보유 시 XP 총 4배로 계산</small></span><input type="checkbox" id="pass" role="switch"><span class="switch" aria-hidden="true"></span></label>
+      <div class="math-note">시뮬레이션 가정<br><strong>훈련대·XP 목표·훈련 빈도 고정</strong><br>셰이크 한 병만 적용합니다.<br>10분 이후에는 기존 XP로 돌아갑니다.</div>
+    </div>
+    <div class="chart-panel" aria-live="polite" aria-atomic="true">
+      <div class="chart-top"><span>목표까지 실제 훈련 시간</span><span id="chartContext">패스 미보유</span></div>
+      <div class="bar-row"><div class="bar-label"><span>셰이크 없이</span><strong id="beforeTime">30분</strong></div><div class="track"><div class="bar baseline" style="width:100%"></div></div></div>
+      <div class="bar-row"><div class="bar-label"><span>셰이크 한 병</span><strong id="afterTime">20분</strong></div><div class="track"><div id="afterBar" class="bar boosted" style="width:66.667%"></div></div></div>
+      <div class="saved-metric"><div><span>이 목표에서 절약하는 시간</span><strong id="savedTime">10<small>분</small></strong></div><span class="percent" id="savedPercent">33.3% 단축</span></div>
+      <p class="chart-foot" id="bottleUsage">가속 시간 10분 사용 · 남은 시간 0분</p>
+    </div>
+  </div>
+  <div class="journey-panel"><div class="journey-controls"><h3>전체 목표는 얼마나 빨라질까요?</h3><p>이동·수집·돈 모으기는 단축되지 않습니다.<br>아래는 순서대로 진행하는 활동의 단순 예시.</p><label for="otherTime">훈련 외 필요 시간 <output id="otherValue" for="otherTime">30분</output></label><input type="range" id="otherTime" min="0" max="120" step="5" value="30"><div class="range-scale"><span>0분</span><span>120분</span></div></div><div class="journey-chart" aria-live="polite"><div class="journey-legend"><span><i class="legend-training"></i>훈련</span><span><i class="legend-other"></i>기타 활동</span></div><div class="bar-label"><span>셰이크 없이</span><strong id="journeyBefore">60분</strong></div><div class="journey-track"><span id="journeyTrainBefore" class="journey-training" style="width:50%"></span><span id="journeyOtherBefore" class="journey-other" style="width:50%"></span></div><div class="bar-label"><span>셰이크 한 병</span><strong id="journeyAfter">50분</strong></div><div class="journey-track"><span id="journeyTrainAfter" class="journey-training" style="width:33.333%"></span><span id="journeyOtherAfter" class="journey-other" style="width:50%"></span></div><strong id="journeyPercent" class="journey-result">16.7% 단축</strong><p>전체 활동이 2배 빨라지는 것은 아닙니다.<br>수익·훈련이 병행되면 별도 모델이 필요합니다.</p></div></div>
+  <div class="comparison-caption"><span>계산식</span><code>기존 시간 = 기본 시간 ÷ 패스 배율</code><code>가속 시간 = min(기존 시간 ÷ 2, 10분)</code><code>최종 시간 = 가속 시간 + max(기존 시간 − 20분, 0)</code></div>
+</div></section>
+<section class="section wrap" id="spec">
+  <div class="section-head"><div><div class="eyebrow">THE ITEM, IN DETAIL</div><h2>한 병의 정확한 규칙.</h2></div><p>2배·10분은 효과 검증용 후보입니다.<br>실제 판매 가격은 아직 미정입니다.</p></div>
+  <div class="spec-grid">
+    <article class="spec-main"><span class="pill lime">POWER SHAKE</span><h3>훈련 10분.<br>기본 훈련 20분의 XP.</h3><div class="spec-price price-pending"><strong>미정</strong><span>기존 상품 검증 후 결정</span></div><p>영구 훈련 2배 패스와 곱연산.<br>패스 보유자는 XP 총 4배.</p><div class="mini-stack"><span>기본 1×</span><b>×</b><span>패스 2×</span><b>×</b><span class="active">셰이크 2×</span><b>=</b><strong>4×</strong></div><small>가상 셰이크 연출. 현실의 영양 효능과 무관.</small></article>
+    <div class="spec-rules">
+      <article><span class="rule-icon">◷</span><div><h3>훈련할 때만 소모</h3><p>사용 중 유효 훈련에만 600초 차감.<br>이동·대기·접속 종료 시 자동 정지.</p></div></article>
+      <article><span class="rule-icon">Ⅱ</span><div><h3>시작과 정지는 직접</h3><p>구매 후 보관함으로 지급.<br>사용 버튼으로 활성화, 직접 일시정지 가능.</p></div></article>
+      <article><span class="rule-icon">+</span><div><h3>재사용은 시간만 추가</h3><p>추가 한 병당 600초 적립.<br>셰이크끼리 배율은 중첩되지 않음.</p></div></article>
+      <article><span class="rule-icon">◇</span><div><h3>성장만 가속</h3><p>훈련당 XP만 증가. 동작 주기는 동일.<br>다른 일시 부스트와 곱중첩 금지.</p></div></article>
+    </div>
+  </div>
+  <div class="purchase-flow"><div><span class="step-icon">▤</span><strong>상점 확인</strong><small>가격·효과·지속 시간</small></div><span class="flow-line"></span><div><span class="step-icon">◇</span><strong>Robux 결제</strong><small>플랫폼 결제 확인</small></div><span class="flow-line"></span><div><span class="step-icon">▣</span><strong>보관함 지급</strong><small>자동 사용하지 않음</small></div><span class="flow-line"></span><div><span class="step-icon">ϟ</span><strong>훈련 중 사용</strong><small>남은 시간 상시 표시</small></div></div>
+  <div class="demo-panel">
+    <div class="demo-copy"><div class="eyebrow">HUD PROTOTYPE</div><h3>떠나면, 타이머도 멈춤.</h3><p>훈련·이동을 눌러 동작을 확인하세요.<br>빠른 시연: 1초마다 훈련 30초 진행.</p><small>화면 시연 전용. 결제·게임 연동 없음.</small></div>
+    <div class="demo-ui"><div class="demo-hud"><span class="hud-icon">ϟ</span><div><strong>파워 셰이크 <span>2×</span></strong><span id="demoStatus">대기 · 훈련 시에만 차감</span></div><output id="demoTime">10:00</output></div><div class="demo-progress"><div id="demoProgress"></div></div><div class="demo-actions"><button id="trainButton" class="button dark" type="button" aria-pressed="false">훈련 시작</button><button id="moveButton" class="button outline" type="button" disabled>이동 · 정지</button><button id="resetButton" class="text-button" type="button">초기화</button></div><span class="demo-total">누적 훈련 성과 <strong id="demoEarned">0초 상당</strong></span></div>
+  </div>
+  <div class="technical"><details><summary>지급·저장·예외 처리 명세</summary><div class="technical-grid"><div><h4>결제와 지급</h4><p>Developer Product로 반복 구매.<br>ProcessReceipt 검증 후 한 병 지급.<br>구매 식별자로 중복 지급 방지.<br>기존 구매분은 별도 권리로 보존.<br>저장 성공 후 영수증 처리 완료.</p></div><div><h4>훈련과 저장</h4><p>서버가 훈련 상태·경과 시간 계산.<br>실제 보상량과 시간 차감을 함께 저장.<br>세션 잠금으로 동시 접속 충돌 방지.<br>재접속 시 남은 시간 복구.</p></div><div><h4>종료와 예외</h4><p>600초 경계는 가속·기본 XP 분할.<br>유효 훈련이 없으면 차감 없음.<br>보상 저장 실패 시 시간 차감 취소.<br>강제 종료 시 마지막 확정 상태 복구.</p></div></div><p class="tech-note">현재 게임의 내부 구조를 확인한 명세는 아닙니다.<br>구현 시 트랜잭션·세션 정책을 검증해야 합니다.</p></details></div>
+</section>
+<section class="business-section"><div class="section wrap">
+  <div class="section-head"><div><div class="eyebrow">VALUE BEFORE PRICE</div><h2>가격표보다 먼저, 비교 기준.</h2></div><p>현재 가격안은 미정입니다.<br>기존 상품을 압도하는 할인은 근거가 아닙니다.</p></div>
+  <div class="business-grid"><article><span class="big-symbol">◷</span><h3>실제 보상부터 통일</h3><p>동일 훈련대·패스·XP 목표로 비교.<br>즉시팩의 훈련 시간 산식을 먼저 확인.</p><span class="example-copy">표기 시간이 같아도 동일 보상은 미확인</span></article><article><span class="big-symbol">✳</span><h3>시간과 대기를 분리</h3><p>즉시팩은 대기 없이 보상 지급.<br>셰이크는 플레이하며 추가 XP 획득.</p><span class="example-copy">추가 XP/Robux만으로 우열 단정 금지</span></article><article><span class="big-symbol">▱</span><h3>가격 실험은 다음 단계</h3><p>상품 효과 검증 후 가격만 별도 실험.<br>실제 상점은 조회한 가격으로 표시.</p><span class="example-copy">지역·실험별 가격을 하드코딩하지 않음</span></article></div>
+  <div class="pricing-context"><span>공식 가이드</span><strong>자동 가격 최적화도 거래량이 필요합니다.</strong><p>통상 최근 30일 거래 6만 건 이상.<br>게임의 해당 거래량은 확인하지 못했습니다.</p><a href="https://create.roblox.com/docs/production/monetization/price-optimization" target="_blank" rel="noopener noreferrer">Roblox 가격 최적화</a></div>
+</div></section>
+<section class="section wrap" id="launch">
+  <div class="section-head"><div><div class="eyebrow">MEASURE BEFORE SCALE</div><h2>반론을 닫는 실험.</h2></div><p>사전 상품 검증을 통과한 뒤 실행.<br>매출과 재방문을 함께 판단합니다.</p></div>
+  <div class="launch-grid"><div class="experiment"><span class="pill">검증 통과 후 실험안</span><h3>기존 상점과 개편 상점 비교</h3><div class="ab"><div><span>A · 대조군</span><strong>기존 상점</strong><small>기존 부스트 유지</small></div><div><span>B · 실험군</span><strong>개편 상점</strong><small>가격 검증 후 대체 노출</small></div></div><p>계정 단위 무작위 배정, 그룹 고정.<br>기존 구매 권리는 두 그룹 모두 보존.<br>1차는 배율·기간·가격을 양군 동일하게 고정.<br>차감 정책·사용성만 먼저 비교.<br>10분 확장·가격은 후속 실험으로 분리.<br>패스·진행도·지역별 결과를 함께 확인.</p><a class="source-link" href="https://create.roblox.com/docs/production/analytics/monetization" target="_blank" rel="noopener noreferrer">근거 · 상품별 수익 분석</a></div><div class="metrics"><article><span>핵심 지표</span><strong>계정당 14일 총매출</strong><p>비구매자를 포함한 배정 계정 전체.<br>셰이크·훈련팩·패스 등 전 상품 합산.<br>총매출 차이의 95% 신뢰구간을 계산.</p></article><article><span>성장·경험 지표</span><strong>진행 속도 + D1·D7</strong><p>신규 유저는 첫 방문 기준 재방문.<br>기존 유저는 배정 후 재방문을 별도 정의.<br>최종 지역 소진·상점 이탈도 추적.</p></article><article><span>통과·중단 기준 · 기획 제안</span><strong>매출 증가, 재방문 악화 제한</strong><p>매출 차이 신뢰구간 하한이 0 초과.<br>D1·D7 차이 하한이 각각 −2%p 초과.<br>지급 오류 발견 시 즉시 실험 중단.</p></article></div></div>
+  <div class="study-note"><strong>‘군별 1,000명’이면 충분하다는 가정도 철회.</strong><p>사전 매출 분산·유지율로 표본 수를 산정.<br>매출은 계정 단위 재표집으로 신뢰구간 계산.<br>신뢰수준 95%·검정력 80%·탐지폭을 사전 등록.<br>14일 모집 후 마지막 참여자도 14일 추적.<br>판정일 고정, 중간 유의성만 보고 조기 성공 금지.</p></div>
+  <details class="event-details"><summary>관측 이벤트와 실패 시 대응</summary><div class="technical-grid"><div><h4>상품 퍼널</h4><p>상점 → 상품 확인 → 결제 요청.<br>영수증 확인 → 지급 → 사용 → 소진.<br>실제 훈련 XP·유효 초를 함께 기록.</p></div><div><h4>잠식과 보관</h4><p>패스·훈련팩·부스트 매출을 분리.<br>보관 후 상위 훈련대 사용도 추적.<br>비구매자 포함 총매출로 최종 판단.</p></div><div><h4>기각 조건</h4><p>기존 상품과 사용 정책이 동일.<br>보상·노출 조건 확인 불가.<br>총매출·재방문 기준 미달 시 보류.<br>비결제 훈련 하향으로 보완하지 않음.</p></div></div><a class="source-link" href="https://create.roblox.com/docs/production/analytics/funnel-events" target="_blank" rel="noopener noreferrer">근거 · Roblox 퍼널 이벤트</a></details>
+</section>
+<section class="sources-section"><div class="wrap section">
+  <div class="section-head"><div><div class="eyebrow">RESEARCH & ASSUMPTIONS</div><h2>사실과 제안의 경계.</h2></div><p>조사 기준 · 2026.11.19<br>공식 제휴·실제 판매 상품이 아닙니다.</p></div>
+  <div class="evidence-grid"><article><span class="evidence">공식 자료</span><h3>기본 플레이 구조</h3><p>먹이 투척·동물 수집·수익·투척력 훈련.</p><a href="https://www.roblox.com/games/120219252362013/Throw-Food-For-Animals" target="_blank" rel="noopener noreferrer">Roblox · 공식 게임 페이지</a></article><article><span class="evidence">플레이 확인</span><h3>먹이·성장 병목</h3><p>먹이는 소모되지 않음.<br>시간이 걸리는 핵심 구간은 훈련.</p><span class="quiet">직접 플레이로 확인</span></article><article><span class="evidence">트렌드 자료</span><h3>고단백 음료</h3><p>2026년 태국 음료 트렌드 참고.<br>아이템 외형 모티브에만 적용.</p><a href="https://www.ipsos.com/sites/default/files/ct/publication/documents/2026-11/Ipsos%20Beverage%20Trends%202026.pdf" target="_blank" rel="noopener noreferrer">Ipsos · 2026년 11월 보고서</a></article><article><span class="evidence">공식 API</span><h3>기존 상품·가격</h3><p>훈련 2배·30초 부스트 49 Robux.<br>패스 영구 2배는 149 Robux.<br>게임 내 실제 노출은 추가 확인 필요.</p><a href="research/catalog-summary.json" target="_blank" rel="noopener noreferrer">공식 상품 조회 기록</a><br><a href="research/passes.raw.json" target="_blank" rel="noopener noreferrer">공식 패스 조회 원본</a></article></div>
+  <div class="assumption-note"><strong>아직 확인하지 않은 것</strong><p>현재 부스트의 차감 정책·실보상·판매 맥락.<br>실제 훈련 공식·구간별 성장 시간·구매 데이터.<br>개편 후보는 XP 2배·10분, 가격 미정.<br>시뮬레이터는 훈련 효율 고정 가정의 예시.<br>10분 후보는 기존 30초보다 길어 별도 검증 필요.</p></div>
+</div></section>
+</main>
+<footer class="footer wrap"><a class="wordmark" href="#home"><span class="logo">ϟ</span> FIELDNOTES</a><span>POWER SHAKE / ITEM DESIGN PROPOSAL</span><span>비공식 포트폴리오 기획</span></footer>
+</body>
+</html>

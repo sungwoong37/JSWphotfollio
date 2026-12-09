@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>스침 GRAZE · 속도 게임</title>
+<meta name="description" content="해 질 녘 협곡을 끝없이 달리는 3인칭 속도 게임. 부딪히면 끝, 스치면 부스트가 찬다.">
+<meta name="theme-color" content="#14110e">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css">
+<style>
+:root {
+  --paper: #d2c9b9;
+  --paper-3: #e2dccf;
+  --ink: #14110e;
+  --ink-2: #2a2522;
+  --muted: #4b433e;
+  --hot: #c8321e;
+  --cool: #9fdcff;
+  --focus: #1949c5;
+  --font: "Pretendard", "Apple SD Gothic Neo", system-ui, sans-serif;
+  --gap: 12px;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body {
+  margin: 0; height: 100%; overflow: hidden;
+  background: #e89462; color: var(--ink);
+  font-family: var(--font);
+  touch-action: none; overscroll-behavior: none;
+  -webkit-user-select: none; user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#scene, #fx { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+#fx { pointer-events: none; }
+#flash { position: fixed; inset: 0; pointer-events: none; background: #f4fbff; opacity: 0; }
+
+.back, .tool {
+  font: 700 13px/1 var(--font);
+  background: var(--ink); color: var(--paper);
+  border: 2px solid var(--ink); border-radius: 0;
+  padding: 8px 10px; min-height: 34px;
+  display: inline-flex; align-items: center;
+  text-decoration: none; cursor: pointer;
+}
+.back:hover, .tool:hover { background: var(--ink-2); }
+.back:focus-visible, .tool:focus-visible, .boost-btn:focus-visible {
+  outline: 2px solid var(--paper); outline-offset: 2px;
+}
+.back { position: fixed; z-index: 30; top: calc(var(--gap) + env(safe-area-inset-top)); left: calc(var(--gap) + env(safe-area-inset-left)); }
+.tools { position: fixed; z-index: 30; top: calc(var(--gap) + env(safe-area-inset-top)); right: calc(var(--gap) + env(safe-area-inset-right)); display: flex; gap: 8px; }
+.tool[aria-pressed="true"] { background: var(--paper); color: var(--ink); }
+
+/* HUD */
+.hud { position: fixed; inset: 0; pointer-events: none; z-index: 10; }
+.plate { background: var(--ink); color: var(--paper); padding: 6px 10px; }
+.top { position: absolute; top: calc(var(--gap) + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); display: flex; gap: 8px; align-items: stretch; }
+.label { display: block; font-size: 11px; font-weight: 700; color: #c6bba8; line-height: 1.2; }
+.val { display: block; font-size: 18px; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dist .val { min-width: 8.5ch; text-align: right; }
+.speed {
+  position: absolute; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom));
+  transform: translateX(-50%); width: min(300px, 70vw);
+  background: var(--ink); color: var(--paper); padding: 8px 14px 10px;
+}
+.speed.hot { background: var(--hot); }
+.speed.hot .label { color: #f6f1e9; }
+.kmh { display: flex; align-items: baseline; gap: 6px; justify-content: center; will-change: transform; }
+.kmh b { font-size: clamp(40px, 9vw, 60px); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.kmh small { font-size: 15px; font-weight: 700; }
+.split .kmh b { text-shadow: -3px 0 rgba(255, 60, 40, .75), 3px 0 rgba(90, 210, 255, .75); }
+.gauge { height: 10px; border: 2px solid var(--paper); margin-top: 8px; position: relative; overflow: hidden; }
+.gauge i { position: absolute; inset: 0; background: var(--cool); transform-origin: left center; transform: scaleX(0); }
+.gauge.full i { background: #f6f1e9; }
+.gauge-row { display: flex; justify-content: space-between; margin-top: 4px; }
+.pop {
+  position: absolute; left: 50%; bottom: calc(150px + env(safe-area-inset-bottom)); transform: translate(-50%, 0);
+  font-size: 22px; font-weight: 700; color: var(--ink); background: var(--cool);
+  padding: 4px 10px; opacity: 0; white-space: nowrap;
+}
+.pop.on { animation: pop .7s ease-out forwards; }
+@keyframes pop {
+  0% { opacity: 1; transform: translate(-50%, 10px) scale(1.35); }
+  25% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -24px) scale(1); }
+}
+.tier {
+  position: absolute; left: 50%; top: 26%; transform: translate(-50%, -50%);
+  text-align: center; color: #f6f1e9; opacity: 0; white-space: nowrap;
+}
+.tier b { display: block; font-size: clamp(44px, 11vw, 96px); line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tier span { display: inline-block; margin-top: 8px; font-size: 18px; font-weight: 700; background: var(--ink); color: var(--paper); padding: 4px 10px; }
+.tier.on { animation: tier 1.3s ease-out forwards; }
+@keyframes tier {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(1.6); }
+  10% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  20% { opacity: .35; }
+  30% { opacity: 1; }
+  75% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(.96); }
+}
+
+.boost-btn {
+  position: fixed; z-index: 20; display: none;
+  right: calc(16px + env(safe-area-inset-right)); bottom: calc(24px + env(safe-area-inset-bottom));
+  width: 84px; height: 84px; border: 3px solid var(--ink); border-radius: 0;
+  background: var(--cool); color: var(--ink); font: 700 16px/1 var(--font);
+  touch-action: none;
+}
+.boost-btn.held { background: #f6f1e9; }
+.touch .boost-btn.show { display: block; }
+
+/* screens */
+.screen {
+  position: fixed; inset: 0; z-index: 20;
+  display: grid; place-items: center; padding: 16px;
+  background: rgba(20, 17, 14, .22);
+}
+.panel {
+  width: min(440px, 100%); max-height: calc(100dvh - 32px); overflow: auto;
+  background: var(--ink); color: var(--paper);
+  border-top: 6px solid var(--hot); padding: 24px;
+}
+.kicker { margin: 0 0 10px; font-size: 13px; font-weight: 700; color: #c6bba8; }
+h1, h2 { margin: 0; font-weight: 700; line-height: 1.05; color: #f6f1e9; }
+h1 { font-size: clamp(48px, 13vw, 72px); }
+h1 span { display: block; font-size: .36em; letter-spacing: .32em; margin-top: 8px; color: var(--cool); }
+h2 { font-size: 40px; }
+.lead { margin: 16px 0; font-size: 16px; line-height: 1.55; word-break: keep-all; }
+.keys, .stats { margin: 0 0 16px; padding: 0; display: grid; border-top: 2px solid var(--paper); }
+.keys div, .stats div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 2px solid #3a332e; font-size: 14px; }
+.keys dt, .stats dt { font-weight: 700; color: #f6f1e9; }
+.keys dd, .stats dd { margin: 0; text-align: right; color: #c6bba8; }
+.stats dd { font-weight: 700; font-variant-numeric: tabular-nums; font-size: 18px; color: #f6f1e9; }
+.stats { margin-top: 16px; }
+.note { margin: 0 0 16px; font-size: 13px; color: #c6bba8; line-height: 1.5; word-break: keep-all; }
+.touch-only { display: none; }
+.touch .touch-only { display: block; }
+.touch .key-only { display: none; }
+.new { display: inline-block; margin: 0 0 16px; background: var(--hot); color: #f6f1e9; font-weight: 700; font-size: 14px; padding: 4px 8px; }
+.btns { display: grid; gap: 8px; }
+.btn {
+  width: 100%; min-height: 52px; border: 3px solid var(--paper); border-radius: 0;
+  background: var(--paper); color: var(--ink); font: 700 17px/1 var(--font); cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+}
+.btn:hover { background: #f6f1e9; border-color: #f6f1e9; }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn.ghost { background: transparent; color: var(--paper); }
+.btn.ghost:hover { background: var(--ink-2); }
+.btn:focus-visible { outline: 2px solid var(--cool); outline-offset: 3px; }
+kbd { font: 700 12px/1 var(--font); border: 2px solid currentColor; padding: 3px 5px; }
+.touch kbd { display: none; }
+
+@keyframes soft { 0% { opacity: 0; } 15% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .tier.on, .pop.on { animation: soft 1.2s linear forwards; }
+}
+@media (min-width: 900px) {
+  .screen { place-items: end start; padding: 64px; }
+}
+@media (max-width: 600px) {
+  .top { top: calc(58px + env(safe-area-inset-top)); }
+  .val { font-size: 16px; }
+  .speed { bottom: calc(16px + env(safe-area-inset-bottom)); }
+  .touch .speed { left: 16px; transform: none; width: calc(100% - 132px); }
+}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-label="게임 화면"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="flash" aria-hidden="true"></div>
+
+<a class="back" href="../works.html">← 포트폴리오로</a>
+<div class="tools">
+  <button class="tool" id="btnPause" type="button" hidden>일시정지</button>
+  <button class="tool" id="btnMute" type="button" aria-pressed="false">소리 끄기</button>
+</div>
+
+<div class="hud" id="hud" hidden>
+  <div class="top">
+    <div class="plate dist"><span class="label">+거리</span><span class="val" id="hudDist">0.0 m</span></div>
+    <div class="plate"><span class="label">스침</span><span class="val" id="hudNear">0</span></div>
+  </div>
+  <div class="tier" id="tier"><b id="tierNum">500</b><span id="tierName">가속</span></div>
+  <div class="pop" id="pop">스침</div>
+  <div class="speed" id="speedBox">
+    <div class="kmh" id="kmhBox"><b id="hudKmh">0</b><small>km/h</small></div>
+    <div class="gauge" id="gauge"><i id="gaugeFill"></i></div>
+    <div class="gauge-row"><span class="label">부스트</span><span class="label" id="gaugeTxt">0%</span></div>
+  </div>
+</div>
+<button class="boost-btn" id="btnBoost" type="button">부스트</button>
+
+<section class="screen" id="scrTitle" aria-labelledby="titleH">
+  <div class="panel">
+    <p class="kicker">간단한 게임 · 3D 속도감</p>
+    <h1 id="titleH">스침<span lang="en">GRAZE</span></h1>
+    <p class="lead">해 질 녘 협곡을 끝까지 달린다. 부딪히면 끝, 가까이 스칠수록 부스트가 찬다.</p>
+    <dl class="keys key-only">
+      <div><dt>A D 또는 ← →</dt><dd>좌우 이동</dd></div>
+      <div><dt>Shift, W 또는 ↑</dt><dd>부스트</dd></div>
+      <div><dt>Esc 또는 P</dt><dd>일시정지</dd></div>
+      <div><dt>R / M</dt><dd>다시 시작 / 소리</dd></div>
+    </dl>
+    <p class="note touch-only">화면 왼쪽이나 오른쪽을 누르고 있으면 그쪽으로 움직인다. 오른쪽 아래 버튼을 누르고 있으면 부스트.</p>
+    <p class="note" id="bestTitle">아직 기록 없음</p>
+    <p class="note" id="glNote" hidden>이 브라우저에서는 WebGL을 쓸 수 없어 게임을 실행할 수 없다.</p>
+    <div class="btns"><button class="btn" id="btnStart" type="button">시작 <kbd>Enter</kbd></button></div>
+  </div>
+</section>
+
+<section class="screen" id="scrPause" aria-labelledby="pauseH" hidden>
+  <div class="panel">
+    <h2 id="pauseH">일시정지</h2>
+    <p class="lead">숨 고르고 다시.</p>
+    <div class="btns">
+      <button class="btn" id="btnResume" type="button">계속 <kbd>Esc</kbd></button>
+      <button class="btn ghost" id="btnRestartP" type="button">처음부터 <kbd>R</kbd></button>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="scrOver" aria-labelledby="overH" hidden>
+  <div class="panel">
+    <h2 id="overH">충돌</h2>
+    <dl class="stats">
+      <div><dt>거리</dt><dd id="oDist">0 m</dd></div>
+      <div><dt>최고 속도</dt><dd id="oTop">0 km/h</dd></div>
+      <div><dt>스침</dt><dd id="oNear">0회</dd></div>
+      <div><dt>최고 기록</dt><dd id="oBest">0 m</dd></div>
+    </dl>
+    <p class="new" id="oNew" hidden>신기록</p>
+    <div class="btns">
+      <button class="btn" id="btnRetry" type="button">다시 달리기 <kbd>R</kbd></button>
+    </div>
+  </div>
+</section>
+
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+</script>
+<script type="module" src="./game.js"></script>
+</body>
+</html>

@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>소드 X 스태프 화산귀환 콜라보 분석 · 장성웅</title>
+<meta name="description" content="소드 x 스태프와 화산귀환 콜라보가 매출과 신규 유저에 준 영향을 공개 순위와 공식 발표로 살펴본 초기 관측.">
+<meta property="og:title" content="소드 X 스태프 화산귀환 콜라보 분석 · 장성웅">
+<meta property="og:description" content="소드 x 스태프와 화산귀환 콜라보가 매출과 신규 유저에 준 영향을 공개 순위와 공식 발표로 살펴본 초기 관측.">
+<meta property="og:type" content="article">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@700&display=swap" rel="stylesheet">
+<style>
+/* == SHARED v1 == */
+
+:root {
+  color-scheme: light;
+  --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.9375rem; --text-md: 1.0625rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 3vw + 1rem, 3.5rem); --text-display: clamp(2.5rem, 4vw + 1rem, 4.5rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --text-contact: clamp(1.25rem, 2.5vw + 0.5rem, 2.441rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --nav-h: 64px; --control-h: 48px; --control-min: 44px; --measure: 65ch;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300;
+  --color-paper: oklch(84% 0.024 82); --color-paper-2: oklch(79.5% 0.028 80); --color-paper-3: oklch(89.5% 0.018 84);
+  --color-ink: oklch(18% 0.008 60); --color-ink-2: oklch(27% 0.01 60); --color-muted: oklch(39% 0.014 62);
+  --color-rule: oklch(18% 0.008 60); --color-rule-soft: oklch(79.5% 0.028 80);
+  --color-accent: oklch(46% 0.2 264); --color-accent-2-deep: oklch(50% 0.19 31); --color-accent-3: oklch(85% 0.165 92);
+  --color-accent-ink: oklch(96% 0.012 82); --color-focus: oklch(46% 0.2 264);
+  --color-band-ink: oklch(18% 0.008 60); --color-band-text: oklch(84% 0.024 82); --color-band-muted: oklch(79.5% 0.028 80); --color-band-focus: oklch(84% 0.024 82);
+  --color-status-released: oklch(50% 0.19 31); --color-status-released-ink: oklch(96% 0.012 82);
+  --color-status-dev: oklch(85% 0.165 92); --color-status-dev-ink: oklch(18% 0.008 60);
+  --font-display: "Jost", "Pretendard", "Apple SD Gothic Neo", sans-serif; --font-body: "Pretendard", "Apple SD Gothic Neo", system-ui, sans-serif;
+  --font-code: ui-monospace, "SF Mono", Menlo, monospace;   --weight-body: 400; --weight-strong: 700; --display-weight: 700; --tracking-display: -0.005em;
+  --radius-card: 0; --radius-pill: 0; --rule-bar: 2px; --rule-box: 3px;
+  --shadow-card: none;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scrollbar-color: var(--color-muted) var(--color-paper); scroll-padding-top: calc(var(--nav-h) + var(--space-lg)); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-weight: var(--weight-body); font-size: var(--text-md); line-height: 1.6; word-break: keep-all; -webkit-font-smoothing: antialiased; caret-color: var(--color-accent); }
+::selection { background: var(--color-accent-3); color: var(--color-ink); }
+:focus-visible { outline: var(--rule-bar) solid var(--color-focus); outline-offset: var(--rule-bar); }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight); font-synthesis: none; letter-spacing: var(--tracking-display); line-height: 1.1; text-transform: uppercase; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h1 { max-width: 20ch; font-size: var(--text-display); }
+h2 { max-width: 30ch; font-size: var(--text-section); }
+h3 { max-width: 40ch; font-size: var(--text-title); line-height: 1.2; }
+h4, h5, h6 { margin: 0; font-size: var(--text-md); font-weight: var(--weight-strong); }
+p { margin: 0; text-wrap: pretty; }
+p:not([class]) { max-width: var(--measure); }
+.lead { font-size: var(--text-lead); line-height: 1.5; max-width: 52ch; }
+.muted { color: var(--color-muted); }
+strong, b { font-weight: var(--weight-strong); }
+ul, ol, dl, dd, figure, blockquote { margin: 0; }
+ul, ol { padding: 0; }
+img, video, canvas { max-width: 100%; height: auto; display: block; }
+svg { display: block; }
+[hidden] { display: none !important; }
+button, input, select, textarea { font: inherit; color: inherit; }
+code { font-family: var(--font-code); font-size: 0.9em; overflow-wrap: break-word; }
+.num { font-variant-numeric: tabular-nums; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: var(--space-md); top: var(--space-xs); z-index: var(--z-sticky-nav); padding: var(--space-sm) var(--space-md); background: var(--color-ink); color: var(--color-paper); transform: translateY(-200%); }
+.skip:focus-visible { transform: none; }
+
+.container { width: 100%; max-width: var(--container); margin-left: auto; margin-right: auto; padding-left: var(--gutter); padding-right: var(--gutter); }
+.g12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap-columns); }
+.c-4 { grid-column: span 4; } .c-5 { grid-column: span 5; } .c-6 { grid-column: span 6; } .c-7 { grid-column: span 7; } .c-8 { grid-column: span 8; } .c-12 { grid-column: 1 / -1; }
+.section { padding-top: var(--section-gap-s); padding-bottom: var(--section-gap-s); }
+.ruled { border-block: var(--rule-box) solid var(--color-rule); }
+
+a { color: inherit; text-decoration-line: underline; text-decoration-thickness: var(--rule-bar); text-decoration-color: var(--color-accent); text-underline-offset: 0.22em; }
+a:hover { text-decoration-thickness: var(--rule-box); }
+a:active { color: var(--color-ink-2); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: var(--control-h); padding: var(--space-sm) var(--space-lg); border: var(--rule-bar) solid var(--color-ink); border-radius: 0; background: transparent; color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-sm); font-weight: var(--weight-strong); line-height: 1.2; text-decoration: none; white-space: nowrap; cursor: pointer; }
+.btn:hover { background: var(--color-paper-3); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; transform: none; }
+.btn--primary { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
+.btn--primary:hover { background: var(--color-ink-2); border-color: var(--color-ink-2); }
+.actions { display: flex; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; gap: var(--space-sm); }
+
+.nav { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper); border-bottom: var(--rule-bar) solid var(--color-rule); }
+.nav__in { display: flex; align-items: center; gap: var(--space-lg); min-height: var(--nav-h); }
+.nav__brand { font-family: var(--font-display); font-size: var(--text-lg); font-weight: var(--display-weight); text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; min-height: var(--control-min); }
+.nav__links { display: flex; align-items: center; gap: var(--space-lg); margin: 0 0 0 auto; list-style: none; }
+.nav__links a, .nav__menu a { display: inline-flex; align-items: center; min-height: var(--control-min); font-size: var(--text-sm); font-weight: var(--weight-strong); text-decoration-color: transparent; white-space: nowrap; }
+.nav__links a:hover, .nav__menu a:hover, .nav a[aria-current="page"] { text-decoration-color: var(--color-accent); }
+.nav__cta { flex-shrink: 0; }
+.nav__menu { display: none; }
+.nav__menu > summary { display: inline-flex; align-items: center; min-height: var(--control-min); padding: 0 var(--space-md); border: var(--rule-bar) solid var(--color-ink); font-size: var(--text-sm); font-weight: var(--weight-strong); list-style: none; cursor: pointer; white-space: nowrap; }
+.nav__menu > summary::-webkit-details-marker { display: none; }
+.nav__menu > summary:hover { background: var(--color-paper-3); }
+.nav__menu > summary:active { transform: translateY(1px); }
+.nav__menu[open] > summary { background: var(--color-ink); color: var(--color-paper); }
+.nav__menu ul { position: absolute; left: 0; right: 0; top: 100%; display: grid; gap: var(--space-2xs); padding: var(--space-sm) var(--gutter) var(--space-lg); list-style: none; background: var(--color-paper); border-bottom: var(--rule-box) solid var(--color-rule); }
+.nav__menu a { min-height: var(--control-h); font-size: var(--text-md); }
+.nav__menu:not([open]) > ul { display: none; }
+
+.table-scroll { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; border-block: var(--rule-box) solid var(--color-rule); font-variant-numeric: tabular-nums; }
+.table caption { caption-side: bottom; padding: var(--space-sm) 0 0; text-align: left; font-size: var(--text-sm); color: var(--color-muted); }
+.table th, .table td { padding: var(--space-sm) var(--space-md); text-align: left; vertical-align: top; }
+.table thead th { border-bottom: var(--rule-bar) solid var(--color-rule); font-size: var(--text-sm); font-weight: var(--weight-strong); }
+.table tbody th { font-size: var(--text-sm); font-weight: var(--weight-strong); }
+.table tbody tr + tr > * { border-top: var(--rule-bar) solid var(--color-rule-soft); }
+.table tfoot > tr > * { border-top: var(--rule-bar) solid var(--color-rule); font-weight: var(--weight-strong); }
+.table .num, .table td.num { text-align: right; }
+
+.chip { display: inline-flex; align-items: center; padding: var(--space-xs) var(--space-sm); border: var(--rule-bar) solid var(--color-ink); background: transparent; color: var(--color-ink); font-size: var(--text-sm); font-weight: var(--weight-strong); line-height: 1.2; white-space: nowrap; }
+.chip--released { background: var(--color-status-released); color: var(--color-status-released-ink); }
+.chip--dev { background: var(--color-status-dev); color: var(--color-status-dev-ink); }
+
+.band { padding-top: var(--section-gap-s); padding-bottom: var(--section-gap-s); }
+.band--paper { background: var(--color-paper-2); }
+.band--ink { background: var(--color-band-ink); color: var(--color-band-text); }
+.band--ink .muted, .band--ink .table caption { color: var(--color-band-muted); }
+.band--ink a { text-decoration-color: var(--color-band-text); }
+.band--ink a:active { color: var(--color-band-muted); }
+.band--ink :focus-visible { outline-color: var(--color-band-focus); }
+.band--ink ::selection { background: var(--color-accent-3); color: var(--color-ink); }
+.band--ink .btn { border-color: var(--color-band-text); color: var(--color-band-text); }
+.band--ink .btn:hover { background: var(--color-ink-2); }
+.band--ink .btn--primary { background: var(--color-band-text); border-color: var(--color-band-text); color: var(--color-band-ink); }
+.band--ink .btn--primary:hover { background: var(--color-paper-3); border-color: var(--color-paper-3); }
+.band--ink .table, .band--ink .table thead th, .band--ink .table tfoot > tr > * { border-color: var(--color-band-text); }
+
+.contact__grid { row-gap: var(--space-xl); }
+.contact__grid h2 { margin-bottom: var(--space-md); }
+.contact__lines { display: grid; gap: var(--space-md); }
+.contact__lines dt { font-size: var(--text-sm); color: var(--color-band-muted); }
+.contact__big { font-family: var(--font-display); font-size: var(--text-contact); font-weight: var(--display-weight); line-height: 1.15; overflow-wrap: break-word; min-width: 0; }
+.contact__more { display: grid; gap: var(--space-2xs); list-style: none; }
+.contact__more a { display: inline-flex; align-items: center; min-height: var(--control-min); }
+
+.colophon { padding-top: var(--space-lg); padding-bottom: var(--space-xl); }
+.colophon__line { display: flex; flex-wrap: wrap; column-gap: var(--space-lg); row-gap: var(--space-2xs); max-width: none; font-size: var(--text-sm); color: var(--color-muted); }
+
+.plate { min-width: 0; border: var(--rule-bar) solid var(--color-rule); background: var(--color-paper-3); }
+.plate > img, .plate > canvas { width: 100%; height: auto; aspect-ratio: var(--plate-ratio, auto); object-fit: cover; }
+.plate > figcaption { padding: var(--space-sm) var(--space-md); border-top: var(--rule-bar) solid var(--color-rule); font-size: var(--text-sm); color: var(--color-muted); }
+.plate-grid { --plate-ratio: 16 / 10; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--rule-box); padding: var(--rule-box); background: var(--color-rule); }
+.plate-grid > .plate { border: 0; }
+
+h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule-box); margin-top: var(--space-sm); background: currentColor; transform-origin: left center; }
+.js h2.rule-in::after { transform: scaleX(0); transition: transform 0.9s var(--ease-out) 0.15s; }
+.js h2.rule-in.is-in::after { transform: scaleX(1); }
+.js .rise { opacity: 0; transform: translateY(20px); transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out); transition-delay: var(--rise-delay, 0ms); }
+.js .rise.is-in { opacity: 1; transform: none; }
+.plate { transition: transform 0.35s var(--ease-out); }
+@media (hover: hover) { .plate:hover { transform: translateY(-4px); } }
+
+@media (max-width: 60rem) {
+  :root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; }
+  .g12 > * { grid-column: 1 / -1; }
+  .nav__links { display: none; }
+  .nav__menu { display: block; }
+  .nav__cta { margin-left: auto; padding-left: var(--space-md); padding-right: var(--space-md); }
+  .table--stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .table--stack, .table--stack tbody, .table--stack tfoot, .table--stack tr, .table--stack th, .table--stack td { display: block; width: 100%; }
+  .table--stack tbody tr + tr > * { border-top: 0; }
+  .table--stack tr + tr { border-top: var(--rule-bar) solid var(--color-rule); }
+  .table--stack tbody th { padding-top: var(--space-md); font-size: var(--text-md); }
+  .table--stack caption { display: block; }
+  .table--stack td { display: grid; grid-template-columns: minmax(0, 8rem) minmax(0, 1fr); justify-items: start; align-items: start; gap: var(--space-md); padding-top: var(--space-xs); padding-bottom: var(--space-xs); }
+  .table--stack td::before { content: attr(data-label); font-size: var(--text-sm); font-weight: var(--weight-strong); color: var(--color-muted); }
+  .band--ink .table--stack td::before { color: var(--color-band-muted); }
+  .table--stack .num, .table--stack td.num { text-align: left; }
+}
+@media (max-width: 40rem) {
+  :root { --gutter: 16px; --section-gap-s: 56px; --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 16px; }
+  .plate-grid--fold { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *:not(.keep-motion), *:not(.keep-motion)::before, *:not(.keep-motion)::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .btn:active, .nav__menu > summary:active { transform: none; }
+  .js .rise, .js h2.rule-in::after, .plate:hover { opacity: 1; transform: none; }
+}
+/* == /SHARED == */
+.an-head { padding-top: var(--space-xl); padding-bottom: var(--space-2xl); border-bottom: var(--rule-box) solid var(--color-rule); }
+.an-head__in { display: grid; gap: var(--space-lg); justify-items: start; }
+.an-head h1 { max-width: 22ch; font-size: var(--text-display-s); }
+.an-back { display: inline-flex; align-items: center; min-height: var(--control-min); font-size: var(--text-sm); font-weight: var(--weight-strong); }
+.an-meta { display: flex; flex-wrap: wrap; column-gap: var(--space-lg); row-gap: var(--space-2xs); font-size: var(--text-sm); color: var(--color-muted); }
+.an-toc { display: flex; flex-wrap: wrap; column-gap: var(--space-lg); row-gap: var(--space-2xs); list-style: none; font-size: var(--text-sm); font-weight: var(--weight-strong); }
+.an-toc a { display: inline-flex; align-items: center; min-height: var(--control-min); }
+.an-doc { padding-top: var(--space-2xl); padding-bottom: var(--section-gap-s); }
+.an-doc__in { display: grid; gap: var(--space-3xl); max-width: 64rem; }
+.an-sec { display: grid; gap: var(--space-lg); min-width: 0; align-content: start; }
+.an-sec > * { min-width: 0; }
+.an-sec h2 { font-size: var(--text-2xl); max-width: none; }
+.an-sec h3 { padding-top: var(--space-md); }
+.an-part { display: grid; gap: var(--space-md); padding-top: var(--space-xl); border-top: var(--rule-box) solid var(--color-rule); }
+.an-part h2 { font-size: var(--text-section); max-width: 24ch; }
+.an-list { display: grid; gap: var(--space-xs); padding-left: var(--space-lg); max-width: var(--measure); }
+.an-list > li { padding-left: var(--space-2xs); }
+.an-box { display: grid; gap: var(--space-sm); padding: var(--space-lg); border: var(--rule-box) solid var(--color-rule); max-width: 52rem; }
+.an-box p { max-width: none; }
+.an-note { font-size: var(--text-sm); color: var(--color-muted); }
+.an-flag { font-size: var(--text-sm); font-weight: var(--weight-strong); color: var(--color-muted); }
+.an-cite { font-size: var(--text-xs); white-space: nowrap; }
+@media (min-width: 60.0625rem) {
+  .an-wide { min-width: 40rem; }
+  .an-xwide { min-width: 52rem; }
+}
+.an-src { display: grid; gap: var(--space-sm); list-style: none; font-size: var(--text-sm); max-width: none; }
+.an-src a { overflow-wrap: anywhere; }
+.an-src b { display: inline-block; min-width: 3em; }
+.an-chart { display: grid; gap: var(--space-sm); min-width: 0; }
+.an-chart svg { width: 100%; height: auto; font-family: var(--font-body); }
+.an-chart > svg { max-width: 42rem; }
+.an-chart figcaption { font-size: var(--text-sm); color: var(--color-muted); max-width: var(--measure); }
+.an-chart h3 { padding-top: 0; font-size: var(--text-lg); }
+.an-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl); }
+.an-legend { display: flex; flex-wrap: wrap; column-gap: var(--space-lg); row-gap: var(--space-xs); list-style: none; font-size: var(--text-sm); }
+.an-legend li { display: inline-flex; align-items: center; gap: var(--space-xs); }
+.an-legend svg { width: 36px; height: 12px; }
+.ch-grid { stroke: var(--color-rule-soft); stroke-width: 2; }
+.ch-axis { fill: var(--color-muted); font-size: 12px; }
+.ch-lab { fill: var(--color-ink); font-size: 12px; font-weight: var(--weight-strong); }
+.ch-mark { stroke: var(--color-muted); stroke-width: 2; stroke-dasharray: 3 3; }
+.ch-marklab { fill: var(--color-muted); font-size: 11px; }
+.ch-s { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.ch-s--a { stroke: var(--color-ink); stroke-width: 3; }
+.ch-s--b { stroke: var(--color-ink); stroke-width: 2; stroke-dasharray: 7 4; }
+.ch-s--c { stroke: var(--color-muted); stroke-width: 2; stroke-dasharray: 1 5; }
+.ch-s--d { stroke: var(--color-muted); stroke-width: 2; stroke-dasharray: 12 5; }
+.ch-dash { stroke-dasharray: 7 5; }
+.ch-p--a { fill: var(--color-ink); }
+.ch-p--b { fill: var(--color-paper); stroke: var(--color-ink); stroke-width: 2; }
+.ch-p--c { fill: var(--color-paper); stroke: var(--color-muted); stroke-width: 2; }
+.ch-p--d { fill: var(--color-muted); }
+.an-fig { margin: 0; }
+@media (max-width: 60rem) {
+  .an-charts { grid-template-columns: minmax(0, 1fr); }
+  .an-stack-top td { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#top">본문으로 건너뛰기</a>
+<nav id="nav" class="nav" aria-label="주 메뉴">
+  <div class="nav__in container">
+    <a class="nav__brand" href="../index.html">장성웅</a>
+    <ul class="nav__links">
+      <li><a href="../index.html">포트폴리오</a></li>
+      <li><a href="../works.html">전체 목록</a></li>
+    </ul>
+    <a class="btn btn--primary nav__cta" href="../resume.pdf" target="_blank" rel="noopener">이력서 PDF</a>
+    <details class="nav__menu">
+      <summary>메뉴</summary>
+      <ul>
+        <li><a href="../index.html">포트폴리오</a></li>
+        <li><a href="../works.html">전체 목록</a></li>
+      </ul>
+    </details>
+  </div>
+</nav>
+<main id="top">
+  <header class="an-head">
+    <div class="container an-head__in">
+      <a class="an-back" href="../works.html">← 전체 목록</a>
+      <h1>소드 X 스태프: 화산귀환 콜라보 분석</h1>
+      <p class="an-meta"><span><time datetime="2026-11-12">2026-11-12</time> 기준</span><span>작성 장성웅</span><span><a href="files/sword-staff-collab.pdf">원본 PDF 보기</a></span></p>
+    </div>
+  </header>
+  <div class="an-doc">
+    <div class="container">
+      <div class="an-doc__in">
+        <section class="an-sec" aria-labelledby="sum-h">
+          <h2 id="sum-h">요약: 순위 개선 신호는 있고, 인과는 확인되지 않았다</h2>
+          <p class="lead">방치형 RPG 소드 x 스태프가 웹소설·웹툰 화산귀환과 콜라보를 열었다. 이 콜라보가 매출과 신규 유저에 어떤 영향을 줬는지, 2026년 11월 12일까지 공개된 순위, 공식 발표, 이용자 반응으로 초기 관측을 정리했다.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="요약 표">
+            <table class="table an-wide">
+              <tbody>
+                <tr><th scope="row">매출 순위</th><td>게이머스크롤 기록에서는 콘텐츠 개방일에 양대 마켓 순위가 모두 좋아졌다. 모바일인덱스(MI) 일간 순위에서는 스토어마다 방향이 갈렸다.</td></tr>
+                <tr><th scope="row">무료 인기 순위</th><td>매일 13시대 표본으로는 개선을 확인하지 못했다. 애플은 개시일 밤에 잠깐 반등했다.</td></tr>
+                <tr><th scope="row">증분 효과</th><td>사전 홍보, 국내 출시, 경품 행사가 겹쳐서 콜라보만의 증분 매출과 신규 가입 효과는 지금 공개 자료로 분리되지 않는다.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="an-note">출처 <span class="an-cite">[<a href="#r02">02</a>~<a href="#r04">04</a>, <a href="#r09">09</a>~<a href="#r14">14</a>]</span>, 확인 2026-11-12. <a href="files/sword-staff-collab.pdf">원본 PDF 보기</a> (발표 자료, 23쪽)</p>
+        </section>
+
+        <section class="an-sec" aria-labelledby="game-h">
+          <h2 id="game-h">게임: 판타지 방치형 RPG의 기본 구조</h2>
+          <figure class="plate an-fig">
+            <img src="img/sword-game-keyart.jpg" width="1200" height="681" alt="소드 x 스태프 공식 세계관 원화. 판타지 마을과 성을 배경으로 여러 캐릭터가 서 있다." fetchpriority="high">
+            <figcaption>공식 게임 세계관 원화 <span class="an-cite">[<a href="#r01">01</a>]</span></figcaption>
+          </figure>
+          <ul class="an-list">
+            <li>국내 퍼블리셔는 볼트레이 게임즈다. 원작 《杖剑传说》는 G-bits가 직접 개발했다. 한국판을 따로 개발한 법인이 있는지는 확인하지 못했다. <span class="an-cite">[<a href="#r01">01</a>, <a href="#r05">05</a>, <a href="#r08">08</a>]</span></li>
+            <li>게임은 자동 성장, 직업 전환, 파티 전투를 내세운다. 공식 직업 일러스트로 소개되는 직업은 투사, 기사, 주술사, 현자다. <span class="an-cite">[<a href="#r01">01</a>]</span></li>
+            <li>공식 홍보 이미지는 직업 전환(스킬 UI), 자동 성장(보상 UI), 파티 전투 UI, 탐험(보물 UI)을 보여 준다. 홍보 이미지일 뿐이라 실제 이용 패턴을 잰 자료는 아니다. <span class="an-cite">[<a href="#r01">01</a>]</span></li>
+          </ul>
+        </section>
+
+        <section class="an-sec" aria-labelledby="ip-h">
+          <h2 id="ip-h">IP 접점이 크다고 실제 유입도 큰 것은 아니다</h2>
+          <ul class="an-list">
+            <li>화산귀환 웹툰은 글로벌 관심등록 약 390만 회, 누적 조회수 21억 회다. 2026-04-15 네이버 발표값이고, 국내 고유 독자 수나 게임 신규 가입자 수가 아니다. <span class="an-cite">[<a href="#r06">06</a>, <a href="#r24">24</a>]</span></li>
+            <li>웹소설 누적 다운로드 4억 9천만 뷰, 누적 매출 400억 원 돌파는 2023-02-06 발표값이다. <span class="an-cite">[<a href="#r07">07</a>, <a href="#r24">24</a>]</span></li>
+            <li>서로 다른 지표라서 합산하지 않았다.</li>
+          </ul>
+        </section>
+
+        <section class="an-sec" aria-labelledby="collab-h">
+          <h2 id="collab-h">콜라보 내용: 원작 동료를 게임 안으로</h2>
+          <figure class="plate an-fig">
+            <img src="img/sword-collab-grand-open.jpg" width="1152" height="648" alt="화산귀환 콜라보 그랜드 오픈 키비주얼. 화산파 인물들이 함께 그려져 있다." loading="lazy">
+            <figcaption>콜라보 그랜드 오픈, 볼트레이 제공 <span class="an-cite">[<a href="#r23">23</a>]</span></figcaption>
+          </figure>
+          <ul class="an-list">
+            <li>원작 동료 5인(청명, 백천, 유이설, 윤종, 조걸)을 안내한다. 윤종은 무료로 준다고 명시했고, 사전 보도는 7일 출석을 안내했다. <span class="an-cite">[<a href="#r05">05</a>, <a href="#r15">15</a>, <a href="#r16">16</a>, <a href="#r23">23</a>]</span></li>
+            <li>실제로 몇 명이 받았는지, 결제로 이어졌는지, 계속 남았는지는 확인하지 못했다.</li>
+            <li>수집에서 끝나지 않고 꾸미기와 체험으로 이어진다. 무복, 머리모양, 하우징, 스토리, 퍼즐, 이모티콘을 안내한다. <span class="an-cite">[<a href="#r01">01</a>, <a href="#r05">05</a>, <a href="#r16">16</a>]</span></li>
+            <li>전용 패키지 가격, 소환 확률, 천장은 확인하지 못했다.</li>
+          </ul>
+          <div class="plate-grid plate-grid--fold">
+            <figure class="plate">
+              <img src="img/sword-collab-companions.jpg" width="1200" height="705" alt="콜라보 홍보 이미지. 화산파 동료들과 함께 '화산파, 칸스틴으로 쏘~환!' 문구가 있다." loading="lazy">
+              <figcaption>동료·원작 검법 <span class="an-cite">[<a href="#r01">01</a>]</span></figcaption>
+            </figure>
+            <figure class="plate">
+              <img src="img/sword-collab-customizing.jpg" width="1200" height="705" alt="청명 커스터마이징 홍보 이미지. 커스터마이징 화면과 청명 일러스트가 함께 있다." loading="lazy">
+              <figcaption>청명 커스터마이징 UI <span class="an-cite">[<a href="#r01">01</a>]</span></figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="an-sec" aria-labelledby="time-h">
+          <h2 id="time-h">일정: 홍보와 콘텐츠 개방을 나눠서 본다</h2>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="일정 표">
+            <table class="table table--stack an-wide">
+              <thead><tr><th scope="col">날짜</th><th scope="col">일어난 일</th><th scope="col">의미</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">10/28</th><td data-label="일어난 일"><span>콜라보 공지</span></td><td data-label="의미"><span>사전 IP 홍보, 커스터마이징</span></td></tr>
+                <tr><th scope="row">11/04</th><td data-label="일어난 일"><span>국내 출시</span></td><td data-label="의미"><span>서비스 개시, 출시 경품 병행</span></td></tr>
+                <tr><th scope="row">11/11</th><td data-label="일어난 일"><span>콘텐츠 오픈</span></td><td data-label="의미"><span>분석 기준일. 11/12에 초기 관측</span></td></tr>
+                <tr><th scope="row">12/01</th><td data-label="일어난 일"><span>종료 예정</span></td><td data-label="의미"><span>종료 시각은 확인하지 못함</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>국내 출시 후 11/10까지의 기록도 사전 IP 홍보가 시작된 뒤라서, 콜라보에 노출되지 않은 대조군으로 쓸 수 없다. 갤러리에 표시된 11/06은 오픈일로 쓰지 않았다. <span class="an-cite">[<a href="#r02">02</a>, <a href="#r03">03</a>, <a href="#r15">15</a>, <a href="#r16">16</a>]</span></p>
+        </section>
+
+        <section class="an-sec" aria-labelledby="rev-h">
+          <h2 id="rev-h">매출 순위</h2>
+          <h3>게이머스크롤 기록에서는 개방일에 함께 좋아졌다</h3>
+          <figure class="an-chart an-fig">
+            <ul class="an-legend" aria-hidden="true">
+<li><svg viewBox="0 0 36 12"><line class="ch-s ch-s--a" x1="2" x2="34" y1="6" y2="6"/><circle class="ch-p--a" cx="18" cy="6" r="4"/></svg>App Store</li>
+<li><svg viewBox="0 0 36 12"><line class="ch-s ch-s--b" x1="2" x2="34" y1="6" y2="6"/><circle class="ch-p--b" cx="18" cy="6" r="4"/></svg>Google Play</li>
+</ul>
+            <svg viewBox="0 0 440 290" role="img" aria-label="게이머스크롤 대한민국 게임 매출 순위. App Store 11/4 36위, 11/5 21위, 11/6 21위, 11/7 17위, 11/8 11위, 11/9 13위, 11/10 16위, 11/11 12위, 11/12 10위. Google Play 11/5 95위, 11/6 65위, 11/7 49위, 11/8 35위, 11/9 21위, 11/10 20위, 11/11 16위, 11/12 17위.">
+<line class="ch-grid" x1="34" x2="336" y1="22.0" y2="22.0"/>
+<text class="ch-axis" x="26" y="26.0" text-anchor="end">1</text>
+<line class="ch-grid" x1="34" x2="336" y1="66.9" y2="66.9"/>
+<text class="ch-axis" x="26" y="70.9" text-anchor="end">20</text>
+<line class="ch-grid" x1="34" x2="336" y1="114.2" y2="114.2"/>
+<text class="ch-axis" x="26" y="118.2" text-anchor="end">40</text>
+<line class="ch-grid" x1="34" x2="336" y1="161.5" y2="161.5"/>
+<text class="ch-axis" x="26" y="165.5" text-anchor="end">60</text>
+<line class="ch-grid" x1="34" x2="336" y1="208.7" y2="208.7"/>
+<text class="ch-axis" x="26" y="212.7" text-anchor="end">80</text>
+<line class="ch-grid" x1="34" x2="336" y1="256.0" y2="256.0"/>
+<text class="ch-axis" x="26" y="260.0" text-anchor="end">100</text>
+<text class="ch-axis" x="34.0" y="280" text-anchor="middle">11/4</text>
+<text class="ch-axis" x="71.8" y="280" text-anchor="middle">11/5</text>
+<text class="ch-axis" x="109.5" y="280" text-anchor="middle">11/6</text>
+<text class="ch-axis" x="147.2" y="280" text-anchor="middle">11/7</text>
+<text class="ch-axis" x="185.0" y="280" text-anchor="middle">11/8</text>
+<text class="ch-axis" x="222.8" y="280" text-anchor="middle">11/9</text>
+<text class="ch-axis" x="260.5" y="280" text-anchor="middle">11/10</text>
+<text class="ch-axis" x="298.2" y="280" text-anchor="middle">11/11</text>
+<text class="ch-axis" x="336.0" y="280" text-anchor="middle">11/12</text>
+<line class="ch-mark" x1="298.2" x2="298.2" y1="16" y2="256"/>
+<text class="ch-marklab" x="292.2" y="26.0" text-anchor="end">11/11 콘텐츠 개방</text>
+<polyline class="ch-s ch-s--a" points="34.0,104.7 71.8,69.3 109.5,69.3 147.2,59.8 185.0,45.6 222.8,50.4 260.5,57.5 298.2,48.0 336.0,43.3"/>
+<circle class="ch-p--a" cx="34.0" cy="104.7" r="4.5"><title>App Store 11/4: 36위</title></circle>
+<circle class="ch-p--a" cx="71.8" cy="69.3" r="4.5"><title>App Store 11/5: 21위</title></circle>
+<circle class="ch-p--a" cx="109.5" cy="69.3" r="4.5"><title>App Store 11/6: 21위</title></circle>
+<circle class="ch-p--a" cx="147.2" cy="59.8" r="4.5"><title>App Store 11/7: 17위</title></circle>
+<circle class="ch-p--a" cx="185.0" cy="45.6" r="4.5"><title>App Store 11/8: 11위</title></circle>
+<circle class="ch-p--a" cx="222.8" cy="50.4" r="4.5"><title>App Store 11/9: 13위</title></circle>
+<circle class="ch-p--a" cx="260.5" cy="57.5" r="4.5"><title>App Store 11/10: 16위</title></circle>
+<circle class="ch-p--a" cx="298.2" cy="48.0" r="4.5"><title>App Store 11/11: 12위</title></circle>
+<circle class="ch-p--a" cx="336.0" cy="43.3" r="4.5"><title>App Store 11/12: 10위</title></circle>
+<polyline class="ch-s ch-s--b" points="71.8,244.2 109.5,173.3 147.2,135.5 185.0,102.4 222.8,69.3 260.5,66.9 298.2,57.5 336.0,59.8"/>
+<circle class="ch-p--b" cx="71.8" cy="244.2" r="4.5"><title>Google Play 11/5: 95위</title></circle>
+<circle class="ch-p--b" cx="109.5" cy="173.3" r="4.5"><title>Google Play 11/6: 65위</title></circle>
+<circle class="ch-p--b" cx="147.2" cy="135.5" r="4.5"><title>Google Play 11/7: 49위</title></circle>
+<circle class="ch-p--b" cx="185.0" cy="102.4" r="4.5"><title>Google Play 11/8: 35위</title></circle>
+<circle class="ch-p--b" cx="222.8" cy="69.3" r="4.5"><title>Google Play 11/9: 21위</title></circle>
+<circle class="ch-p--b" cx="260.5" cy="66.9" r="4.5"><title>Google Play 11/10: 20위</title></circle>
+<circle class="ch-p--b" cx="298.2" cy="57.5" r="4.5"><title>Google Play 11/11: 16위</title></circle>
+<circle class="ch-p--b" cx="336.0" cy="59.8" r="4.5"><title>Google Play 11/12: 17위</title></circle>
+<text class="ch-lab" x="345.0" y="47.3">App Store 10위</text>
+<text class="ch-lab" x="345.0" y="63.8">Google Play 17위</text>
+</svg>
+            <figcaption>대한민국 게임 매출 순위, 게이머스크롤 단일 출처 <span class="an-cite">[<a href="#r09">09</a>]</span>. 숫자가 작을수록 상위라 위쪽이 높은 순위다. Google Play는 11/04 값이 없다. 11/12는 장중값이고, 산식과 수집 시각은 확인하지 못했다.</figcaption>
+          </figure>
+          <p>11/10에서 11/11 사이에 구글은 20위에서 16위로, 애플은 16위에서 12위로 올랐다. 그러나 사전 홍보와 출시 효과가 겹쳐 있어서, 이 순위 변화를 증분 매출로 바꿔 말할 수 없다.</p>
+
+          <h3>모바일인덱스 일간 순위는 스토어마다 방향이 갈린다</h3>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="제공사별 순위 표">
+            <table class="table table--stack an-wide">
+              <thead><tr><th scope="col">제공사</th><th scope="col">스토어</th><th scope="col" class="num">11/10</th><th scope="col" class="num">11/11</th><th scope="col">확인 수준</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">MI 일간</th><td data-label="스토어"><span>Google</span></td><td data-label="11/10" class="num"><span>19위</span></td><td data-label="11/11" class="num"><span>16위</span></td><td data-label="확인 수준"><span>11/10은 다른 글의 재인용, 11/11은 원문</span></td></tr>
+                <tr><th scope="row">MI 일간</th><td data-label="스토어"><span>Apple</span></td><td data-label="11/10" class="num"><span>13위</span></td><td data-label="11/11" class="num"><span>18위</span></td><td data-label="확인 수준"><span>11/10은 다른 글의 재인용, 11/11은 원문</span></td></tr>
+                <tr><th scope="row">게이머스크롤</th><td data-label="스토어"><span>Google</span></td><td data-label="11/10" class="num"><span>20위</span></td><td data-label="11/11" class="num"><span>16위</span></td><td data-label="확인 수준"><span>공개 기록</span></td></tr>
+                <tr><th scope="row">게이머스크롤</th><td data-label="스토어"><span>Apple</span></td><td data-label="11/10" class="num"><span>16위</span></td><td data-label="11/11" class="num"><span>12위</span></td><td data-label="확인 수준"><span>공개 기록</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>제공사와 관측 시점에 따라 방향이 달라진다. 두 계열은 이어서 보지 않았고, 순위 차이를 매출 증감률로 읽지도 않았다. <span class="an-cite">[<a href="#r09">09</a>, <a href="#r10">10</a>, <a href="#r11">11</a>]</span></p>
+        </section>
+
+        <section class="an-sec" aria-labelledby="free-h">
+          <h2 id="free-h">무료 인기 순위: 지속 반등은 확인되지 않았다</h2>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="무료 인기 순위 표">
+            <table class="table table--stack">
+              <thead><tr><th scope="col">스토어 (측정 시각)</th><th scope="col" class="num">11/09</th><th scope="col" class="num">11/10</th><th scope="col" class="num">11/11</th><th scope="col" class="num">11/12</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Apple (13:00)</th><td data-label="11/09" class="num"><span>12위</span></td><td data-label="11/10" class="num"><span>17위</span></td><td data-label="11/11" class="num"><span>21위</span></td><td data-label="11/12" class="num"><span>20위</span></td></tr>
+                <tr><th scope="row">Google (13:05)</th><td data-label="11/09" class="num"><span>6위</span></td><td data-label="11/10" class="num"><span>6위</span></td><td data-label="11/11" class="num"><span>8위</span></td><td data-label="11/12" class="num"><span>8위</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>대한민국 무료 게임 인기 순위, GameRank 13시대 표본이다. 일평균도 아니고 신규 가입자 수도 아니다. 애플은 11/11 13:00 21위, 23:00 16위, 11/12 13:00 20위였다. 같은 13시대 표본에서는 개시 직후 개선이 보이지 않았고, 밤에만 잠깐 반등했다. <span class="an-cite">[<a href="#r12">12</a>, <a href="#r13">13</a>, <a href="#r14">14</a>]</span></p>
+        </section>
+
+        <section class="an-sec" aria-labelledby="num-h">
+          <h2 id="num-h">큰 숫자는 정의부터 확인한다</h2>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="숫자 정의 표">
+            <table class="table table--stack an-wide">
+              <thead><tr><th scope="col">표시</th><th scope="col">실제 의미</th><th scope="col">해석 범위</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">글로벌 1,000만</th><td data-label="실제 의미"><span>9/22에 보도된 기존 누적 지표</span></td><td data-label="해석 범위"><span>국내 콜라보 성과가 아님. 다운로드와 이용자 표현이 섞여 있음</span></td></tr>
+                <tr><th scope="row">Google 10만+</th><td data-label="실제 의미"><span>누적 다운로드 하한 구간</span></td><td data-label="해석 범위"><span>정확한 설치 수, 고유 가입자 수는 확인하지 못함</span></td></tr>
+                <tr><th scope="row">천만 이벤트</th><td data-label="실제 의미"><span>경품 총액 1,000만 원</span></td><td data-label="해석 범위"><span>이용자 1,000만 명이 아님</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>누적 지표나 경품 금액을 콜라보 신규 가입자 수로 바꿔 읽지 않았다. 글로벌 지표는 검색 색인으로 확인했고, 본문은 다시 확인하지 못했다. <span class="an-cite">[<a href="#r04">04</a>, <a href="#r05">05</a>, <a href="#r17">17</a>]</span></p>
+        </section>
+
+        <section class="an-sec" aria-labelledby="flow-h">
+          <h2 id="flow-h">참여 동선은 확인했고, 전환은 확인하지 못했다</h2>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="참여 동선 표">
+            <table class="table table--stack an-wide">
+              <thead><tr><th scope="col">목적</th><th scope="col">설계</th><th scope="col">기간·조건</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">팬 관심·공유</th><td data-label="설계"><span>커마 Plus, SNS 포스터</span></td><td data-label="기간·조건"><span>10/28~11/10</span></td></tr>
+                <tr><th scope="row">설치·계정 생성</th><td data-label="설계"><span>출시 인증 경품</span></td><td data-label="기간·조건"><span>11/04~11/11 23:59</span></td></tr>
+                <tr><th scope="row">재접속 유도</th><td data-label="설계"><span>윤종 무료 지급</span></td><td data-label="기간·조건"><span>7일 출석 안내</span></td></tr>
+                <tr><th scope="row">팬 창작</th><td data-label="설계"><span>팬아트 행사 경품</span></td><td data-label="기간·조건"><span>총 1,000만 원 규모 안내 <span class="an-cite">[<a href="#r23">23</a>]</span></span></td></tr>
+                <tr><th scope="row">복귀 전용</th><td data-label="설계"><span>조건·전용 보상 확인 못 함</span></td><td data-label="기간·조건"><span>일반 이벤트와 구분</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>참여, 전환, 잔존을 실제로 잰 자료는 확인하지 못했다. <span class="an-cite">[<a href="#r02">02</a>, <a href="#r04">04</a>, <a href="#r05">05</a>, <a href="#r15">15</a>, <a href="#r23">23</a>]</span></p>
+        </section>
+
+        <section class="an-sec" aria-labelledby="fan-h">
+          <h2 id="fan-h">팬 유입 동기와 정착 부담에 대한 자술</h2>
+          <p>2026-11-11 디시인사이드 검색 결과에서 "화산귀환 콜라보 게임 찍먹 후기" 같은 글을 발췌해 봤다. 원작을 계기로 시작했다는 자술과 함께 과금, 정보 부담에 대한 이야기가 있었다.</p>
+          <p>다만 검색 결과로 모은 편의 표본이다. 중복, 광고성 글, 대표성을 검증하지 않았기 때문에 신규 유저 증가의 증거로 쓰지 않았다. 검색 제목과 발췌만 봤고, 원문과 실제 계정 생성은 확인하지 못했다. <span class="an-cite">[<a href="#r18">18</a>, <a href="#r19">19</a>, <a href="#r20">20</a>]</span></p>
+        </section>
+
+        <section class="an-sec" aria-labelledby="seven-h">
+          <h2 id="seven-h">세븐나이츠 키우기와 구조 비교</h2>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="세븐나이츠 키우기 비교 표">
+            <table class="table table--stack an-wide">
+              <thead><tr><th scope="col">사례</th><th scope="col">확인된 구조</th><th scope="col">성과 비교의 한계</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">1차</th><td data-label="확인된 구조"><span>같은 IP 동료 5인</span></td><td data-label="성과 비교의 한계"><span>표시 날짜는 2024-03-06, 본문은 7일. 정확한 시작일은 추가 확인 필요</span></td></tr>
+                <tr><th scope="row">시즌2</th><td data-label="확인된 구조"><span>출석, 미션, 패스, 던전 보상</span></td><td data-label="성과 비교의 한계"><span>2025-03-06 발표. 매출 증분과 ROI는 확인하지 못함</span></td></tr>
+                <tr><th scope="row">구조 비교</th><td data-label="확인된 구조"><span>수집과 무료 출석으로 재접속 유도</span></td><td data-label="성과 비교의 한계"><span>출시 후 기간과 기존 유저가 달라 예상 증가율로 가져다 쓸 수 없음</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>같은 IP 콜라보를 반복해서 채택한 것은 보이지만, 사업 성과를 검증한 자료는 아니다. <span class="an-cite">[<a href="#r21">21</a>, <a href="#r22">22</a>, <a href="#r24">24</a>]</span></p>
+        </section>
+
+        <section class="an-sec" aria-labelledby="alt-h">
+          <h2 id="alt-h">상승과 보합 모두 다른 설명이 가능하다</h2>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="대안 설명 표">
+            <table class="table table--stack an-wide">
+              <thead><tr><th scope="col">관점</th><th scope="col">가능한 대안 설명</th><th scope="col">현재 판정</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">과소평가 가능성</th><td data-label="가능한 대안 설명"><span>사전 홍보의 선행 효과, 자연 하락 상쇄, 후행 결제</span></td><td data-label="현재 판정"><span>이 게임에서 인과의 크기는 확인하지 못함</span></td></tr>
+                <tr><th scope="row">과대평가 가능성</th><td data-label="가능한 대안 설명"><span>신작 성장, 경품 마감, 기존 결제자의 지출 이동</span></td><td data-label="현재 판정"><span>상품별·계정별 매출이 필요함</span></td></tr>
+                <tr><th scope="row">공통 교란</th><td data-label="가능한 대안 설명"><span>경쟁작 변화, 요일, 집계 시차</span></td><td data-label="현재 판정"><span>상대 순위만으로는 분리할 수 없음</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>교란 후보 예시로, 11/11 MI에서 니케는 구글 1위·애플 6위, 메이플 키우기는 3위·2위였다 <span class="an-cite">[<a href="#r10">10</a>]</span>. 같은 시점 순위만으로 경쟁작이 영향을 줬다고 입증할 수는 없다. 어느 설명도 확정할 수 없다. 이 표는 공개 지표를 보고 세운 가설이다. <span class="an-cite">[<a href="#r02">02</a>~<a href="#r04">04</a>, <a href="#r09">09</a>~<a href="#r14">14</a>]</span></p>
+        </section>
+
+        <section class="an-sec" aria-labelledby="gap-h">
+          <h2 id="gap-h">확보한 지표와 빠진 지표</h2>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="지표 표">
+            <table class="table table--stack an-wide">
+              <thead><tr><th scope="col">지표</th><th scope="col">상태</th><th scope="col">내용</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">공개 순위</th><td data-label="상태"><span>상대값</span></td><td data-label="내용"><span>순위는 관측했지만 실제 결제액은 확인하지 못함</span></td></tr>
+                <tr><th scope="row">계정 전환</th><td data-label="상태"><span>미확인</span></td><td data-label="내용"><span>신규·복귀 계정, 일별 절대량을 확인하지 못함</span></td></tr>
+                <tr><th scope="row">투자 효율</th><td data-label="상태"><span>미확인</span></td><td data-label="내용"><span>광고비, IP 비용, 마진, 증분 이익, ROI를 확인하지 못함</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="an-note">공개 자료 조사 범위와 확보하지 못한 지표를 정리한 것이다(2026-11-12). 근거 <span class="an-cite">[<a href="#r02">02</a>~<a href="#r05">05</a>, <a href="#r09">09</a>~<a href="#r14">14</a>]</span></p>
+        </section>
+
+        <section class="an-sec" aria-labelledby="next-h">
+          <h2 id="next-h">후속 측정 설계: 캠페인 전체와 개방 효과를 나눈다</h2>
+          <p>① 10/28 발표부터의 캠페인 전체 효과와 ② 11/11 콘텐츠 개방의 추가 효과를 따로 재려면 아래 데이터가 필요하다.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="후속 측정 표">
+            <table class="table table--stack an-wide">
+              <thead><tr><th scope="col">확보할 데이터</th><th scope="col">분석 조건</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">신규·복귀·첫 실행</th><td data-label="분석 조건"><span>유입 경로·소재별로, 고유 계정 기준으로 중복 제거</span></td></tr>
+                <tr><th scope="row">일매출·상품 매출</th><td data-label="분석 조건"><span>스토어·웹·비용을 함께 보고, 기존 상품 잠식 여부 확인</span></td></tr>
+                <tr><th scope="row">D1·D7·D30 잔존</th><td data-label="분석 조건"><span>11/12에는 7일 출석 완주와 D7을 아직 관측할 수 없음. 이후 코호트 정착 확인</span></td></tr>
+                <tr><th scope="row">7·14·28일 및 종료 후</th><td data-label="분석 조건"><span>출시 후 기간, 장르, 마케팅 규모를 맞춘 대조 후보</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>해외판과 비교하려면 시장, 업데이트, 상품 차이도 확인해야 한다.</p>
+        </section>
+
+        <section class="an-sec" aria-labelledby="con-h">
+          <h2 id="con-h">결론: 개선 신호와 증분 효과를 구분한다</h2>
+          <div class="an-box">
+            <p>콜라보 개시 전후로 매출 순위가 좋아진 신호는 있지만, 집계마다 차이가 크다.</p>
+            <p>사전 IP 홍보, 신작 출시, 경품 행사가 겹쳐서 콜라보의 증분 매출과 신규 가입 효과는 지금 공개된 자료로는 분리되지 않는다. 실제 매출, 신규 가입, 지속성은 확인하지 못했다.</p>
+          </div>
+          <p class="an-note">2026-11-12 초기 관측 기준. 근거 <span class="an-cite">[<a href="#r02">02</a>~<a href="#r04">04</a>, <a href="#r09">09</a>~<a href="#r14">14</a>]</span></p>
+        </section>
+
+        <section class="an-sec" aria-labelledby="src-h">
+          <h2 id="src-h">출처</h2>
+          <p class="an-note">모든 URL은 2026-11-12에 열람했다. 이미지는 각 출처의 공식 이미지이며 저작권은 원권리자에게 있다.</p>
+          <h3>공식·IP</h3>
+          <ul class="an-src">
+            <li id="r01"><b>[01]</b> 볼트레이 공식·게임 이미지 (게시일 미기재) <a href="https://swordxstaffkr.boltray.com/">swordxstaffkr.boltray.com</a></li>
+            <li id="r02"><b>[02]</b> 공식 콜라보 공지 (2026-10-28) <a href="https://swordxstaffkr.boltray.com/news/225">swordxstaffkr.boltray.com/news/225</a></li>
+            <li id="r03"><b>[03]</b> 공식 국내 정식 출시 (2026-11-04) <a href="https://swordxstaffkr.boltray.com/news/232">swordxstaffkr.boltray.com/news/232</a></li>
+            <li id="r04"><b>[04]</b> 공식 출시 경품 이벤트 (2026-11-04) <a href="https://swordxstaffkr.boltray.com/news/233">swordxstaffkr.boltray.com/news/233</a></li>
+            <li id="r05"><b>[05]</b> Google Play 공식 상품 (누적 기준 시각 미기재) <a href="https://play.google.com/store/apps/details?hl=ko&amp;id=com.zjcs.android.kr">play.google.com/store/apps/details?hl=ko&amp;id=com.zjcs.android.kr</a></li>
+            <li id="r06"><b>[06]</b> 네이버 웹툰 IP 성과 (2026-04-15) <a href="https://www.navercorp.com/media/pressReleasesDetail?seq=34940">www.navercorp.com/media/pressReleasesDetail?seq=34940</a></li>
+            <li id="r07"><b>[07]</b> 네이버 웹소설 IP 성과 (2023-02-06) <a href="https://www.navercorp.com/media/pressReleasesDetail?seq=31047">www.navercorp.com/media/pressReleasesDetail?seq=31047</a></li>
+            <li id="r08"><b>[08]</b> G-bits 반기보고서 (2025-08-20, 4·17·19쪽) <a href="https://static.cninfo.com.cn/finalpage/2025-08-20/1224518909.PDF">static.cninfo.com.cn/finalpage/2025-08-20/1224518909.PDF</a></li>
+          </ul>
+          <h3>순위·개시 보도</h3>
+          <ul class="an-src">
+            <li id="r09"><b>[09]</b> 게이머스크롤 매출 기록 (11/04~12, 11/12 장중) <a href="https://gamerscroll.com/ko/games/%EC%86%8C%EB%93%9C-x-%EC%8A%A4%ED%83%9C%ED%94%84-%ED%99%94%EC%82%B0%EA%B7%80%ED%99%98-%EC%BD%9C%EB%9D%BC%EB%B3%B4/">gamerscroll.com/ko/games/소드-x-스태프-화산귀환-콜라보/</a></li>
+            <li id="r10"><b>[10]</b> 모바일인덱스 일간 (기준 2026-11-11) <a href="https://www.mobileindex.com/mi-chart/daily-rank">www.mobileindex.com/mi-chart/daily-rank</a></li>
+            <li id="r11"><b>[11]</b> 포그라운드 MI 재인용 (11/11 발행, 11/10 값) <a href="https://foreground.day/t/korea-game-trends/2026-11-11">foreground.day/t/korea-game-trends/2026-11-11</a></li>
+            <li id="r12"><b>[12]</b> GameRank Apple 이력 (시각별 무료 게임 순위) <a href="https://gamerank.kr/game/apple-6762359394?days=7">gamerank.kr/game/apple-6762359394?days=7</a></li>
+            <li id="r13"><b>[13]</b> GameRank Google 이력 (시각별 무료 게임 순위) <a href="https://gamerank.kr/game/google-com.zjcs.android.kr?days=7">gamerank.kr/game/google-com.zjcs.android.kr?days=7</a></li>
+            <li id="r14"><b>[14]</b> GameRank 지표 정의 (게시일 미기재) <a href="https://gamerank.kr/about">gamerank.kr/about</a></li>
+            <li id="r15"><b>[15]</b> 데일리포스트 사전 발표 (2026-10-28) <a href="https://www.thedailypost.kr/news/articleView.html?idxno=116490">www.thedailypost.kr/news/articleView.html?idxno=116490</a></li>
+            <li id="r16"><b>[16]</b> 게임메카 개시 보도 (2026-11-11) <a href="https://www.gamemeca.com/view.php?gid=1783300">www.gamemeca.com/view.php?gid=1783300</a></li>
+          </ul>
+          <h3>이용자 반응·비교·이미지</h3>
+          <ul class="an-src">
+            <li id="r17"><b>[17]</b> 인벤 글로벌 누적 지표 (9/22, 검색 색인, 본문 재확인 제한) <a href="https://www.inven.co.kr/webzine/news/?news=321295&amp;site=console">www.inven.co.kr/webzine/news/?news=321295&amp;site=console</a></li>
+            <li id="r18"><b>[18]</b> 디시 팬 유입 자술 (11/11, 검색 발췌만) <a href="https://search.dcinside.com/post/sort/latest/q/%ED%99%94%EC%82%B0">search.dcinside.com/post/sort/latest/q/화산</a></li>
+            <li id="r19"><b>[19]</b> 디시 팬 커뮤니티 후기 (11/11, 검색 발췌만) <a href="https://search.dcinside.com/combine/q/%ED%99%94%EC%82%B0">search.dcinside.com/combine/q/화산</a></li>
+            <li id="r20"><b>[20]</b> 디시 정보 격차 반응 (11/11 20:51, 검색 발췌만) <a href="https://search.dcinside.com/post/p/1/sort/latest/q/%ED%99%94%EC%82%B0">search.dcinside.com/post/p/1/sort/latest/q/화산</a></li>
+            <li id="r21"><b>[21]</b> 넷마블 콜라보 1차 (표시 2024-03-06, 본문 7일) <a href="https://ch.netmarble.com/Newsroom/Detail?bbs_code=1013&amp;post_seq=4640">ch.netmarble.com/Newsroom/Detail?bbs_code=1013&amp;post_seq=4640</a></li>
+            <li id="r22"><b>[22]</b> 넷마블 콜라보 시즌2 (2025-03-06) <a href="https://ch.netmarble.com/Newsroom/PressRelease/Detail?bbs_code=1014&amp;post_seq=5574">ch.netmarble.com/Newsroom/PressRelease/Detail?bbs_code=1014&amp;post_seq=5574</a></li>
+            <li id="r23"><b>[23]</b> 인벤 개시 보도·공식 키아트 (11/11, 검색 본문, 직접 원문 502) <a href="https://m.inven.co.kr/webzine/wznews.php?idx=323239&amp;iskin=it&amp;sclass=19">m.inven.co.kr/webzine/wznews.php?idx=323239&amp;iskin=it&amp;sclass=19</a></li>
+            <li id="r24"><b>[24]</b> 화산귀환 공식 작품 표지 (게시일 미기재) <a href="https://series.naver.com/novel/detail.series?productNo=4130558">series.naver.com/novel/detail.series?productNo=4130558</a> <a href="https://comic.naver.com/webtoon/list?titleId=769209">comic.naver.com/webtoon/list?titleId=769209</a></li>
+          </ul>
+        </section>
+
+      </div>
+    </div>
+  </div>
+</main>
+<footer id="contact">
+  <section class="band band--ink" aria-labelledby="contact-h">
+    <div class="container g12 contact__grid">
+      <div class="c-6">
+        <h2 id="contact-h">연락처</h2>
+        <p class="lead">게임 개발 작업에 관해 연락 주세요.</p>
+      </div>
+      <dl class="contact__lines c-6">
+        <div>
+          <dt>이메일</dt>
+          <dd><a class="contact__big" href="mailto:j03j03j03@naver.com">j03j03j03@naver.com</a></dd>
+        </div>
+        <div>
+          <dt>전화</dt>
+          <dd><a class="contact__big" href="tel:01086163731">010-8616-3731</a></dd>
+        </div>
+      </dl>
+      <div class="actions c-6">
+        <a class="btn btn--primary" href="mailto:j03j03j03@naver.com">메일 보내기</a>
+        <a class="btn" href="../index.html">포트폴리오로 돌아가기</a>
+      </div>
+    </div>
+  </section>
+  <div class="colophon container">
+    <p class="colophon__line">
+      <span>© 2026 장성웅</span>
+      <span>Game Developer, Unity &amp; C#</span>
+      <span>마지막 업데이트: <time datetime="2026-12-09">2026-12-09</time></span>
+    </p>
+  </div>
+</footer>
+<script>
+  (function () {
+    var root = document.documentElement;
+    if (!root.classList.contains("js") || !("IntersectionObserver" in window)) return;
+    document.querySelectorAll("main h2, footer h2").forEach(function (h) { h.classList.add("rule-in"); });
+    var items = document.querySelectorAll("main .plate, main .table, main .an-chart, main .lead");
+    items.forEach(function (el) {
+      el.classList.add("rise");
+      var sibs = Array.prototype.filter.call(el.parentNode.children, function (c) { return c.classList.contains("rise"); });
+      el.style.setProperty("--rise-delay", Math.min(sibs.indexOf(el), 4) * 60 + "ms");
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("is-in");
+        io.unobserve(e.target);
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    document.querySelectorAll(".rise, h2.rule-in").forEach(function (el) { io.observe(el); });
+  })();
+</script>
+<script>
+  document.querySelectorAll(".nav__menu a").forEach(function (a) {
+    a.addEventListener("click", function () { a.closest("details").open = false; });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>트릭컬 리바이브 교감 시스템 분석 · 장성웅</title>
+<meta name="description" content="트릭컬 리바이브의 볼 당기기 교감과 친밀도 시스템이 사용자를 붙잡는 방식 분석.">
+<meta property="og:title" content="트릭컬 리바이브 교감 시스템 분석 · 장성웅">
+<meta property="og:description" content="트릭컬 리바이브의 볼 당기기 교감과 친밀도 시스템이 사용자를 붙잡는 방식 분석.">
+<meta property="og:type" content="article">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@700&display=swap" rel="stylesheet">
+<style>
+/* == SHARED v1 == */
+
+:root {
+  color-scheme: light;
+  --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.9375rem; --text-md: 1.0625rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 3vw + 1rem, 3.5rem); --text-display: clamp(2.5rem, 4vw + 1rem, 4.5rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --text-contact: clamp(1.25rem, 2.5vw + 0.5rem, 2.441rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --nav-h: 64px; --control-h: 48px; --control-min: 44px; --measure: 65ch;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300;
+  --color-paper: oklch(84% 0.024 82); --color-paper-2: oklch(79.5% 0.028 80); --color-paper-3: oklch(89.5% 0.018 84);
+  --color-ink: oklch(18% 0.008 60); --color-ink-2: oklch(27% 0.01 60); --color-muted: oklch(39% 0.014 62);
+  --color-rule: oklch(18% 0.008 60); --color-rule-soft: oklch(79.5% 0.028 80);
+  --color-accent: oklch(46% 0.2 264); --color-accent-2-deep: oklch(50% 0.19 31); --color-accent-3: oklch(85% 0.165 92);
+  --color-accent-ink: oklch(96% 0.012 82); --color-focus: oklch(46% 0.2 264);
+  --color-band-ink: oklch(18% 0.008 60); --color-band-text: oklch(84% 0.024 82); --color-band-muted: oklch(79.5% 0.028 80); --color-band-focus: oklch(84% 0.024 82);
+  --color-status-released: oklch(50% 0.19 31); --color-status-released-ink: oklch(96% 0.012 82);
+  --color-status-dev: oklch(85% 0.165 92); --color-status-dev-ink: oklch(18% 0.008 60);
+  --font-display: "Jost", "Pretendard", "Apple SD Gothic Neo", sans-serif; --font-body: "Pretendard", "Apple SD Gothic Neo", system-ui, sans-serif;
+  --font-code: ui-monospace, "SF Mono", Menlo, monospace;   --weight-body: 400; --weight-strong: 700; --display-weight: 700; --tracking-display: -0.005em;
+  --radius-card: 0; --radius-pill: 0; --rule-bar: 2px; --rule-box: 3px;
+  --shadow-card: none;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scrollbar-color: var(--color-muted) var(--color-paper); scroll-padding-top: calc(var(--nav-h) + var(--space-lg)); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-weight: var(--weight-body); font-size: var(--text-md); line-height: 1.6; word-break: keep-all; -webkit-font-smoothing: antialiased; caret-color: var(--color-accent); }
+::selection { background: var(--color-accent-3); color: var(--color-ink); }
+:focus-visible { outline: var(--rule-bar) solid var(--color-focus); outline-offset: var(--rule-bar); }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight); font-synthesis: none; letter-spacing: var(--tracking-display); line-height: 1.1; text-transform: uppercase; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h1 { max-width: 20ch; font-size: var(--text-display); }
+h2 { max-width: 30ch; font-size: var(--text-section); }
+h3 { max-width: 40ch; font-size: var(--text-title); line-height: 1.2; }
+h4, h5, h6 { margin: 0; font-size: var(--text-md); font-weight: var(--weight-strong); }
+p { margin: 0; text-wrap: pretty; }
+p:not([class]) { max-width: var(--measure); }
+.lead { font-size: var(--text-lead); line-height: 1.5; max-width: 52ch; }
+.muted { color: var(--color-muted); }
+strong, b { font-weight: var(--weight-strong); }
+ul, ol, dl, dd, figure, blockquote { margin: 0; }
+ul, ol { padding: 0; }
+img, video, canvas { max-width: 100%; height: auto; display: block; }
+svg { display: block; }
+[hidden] { display: none !important; }
+button, input, select, textarea { font: inherit; color: inherit; }
+code { font-family: var(--font-code); font-size: 0.9em; overflow-wrap: break-word; }
+.num { font-variant-numeric: tabular-nums; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: var(--space-md); top: var(--space-xs); z-index: var(--z-sticky-nav); padding: var(--space-sm) var(--space-md); background: var(--color-ink); color: var(--color-paper); transform: translateY(-200%); }
+.skip:focus-visible { transform: none; }
+
+.container { width: 100%; max-width: var(--container); margin-left: auto; margin-right: auto; padding-left: var(--gutter); padding-right: var(--gutter); }
+.g12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap-columns); }
+.c-4 { grid-column: span 4; } .c-5 { grid-column: span 5; } .c-6 { grid-column: span 6; } .c-7 { grid-column: span 7; } .c-8 { grid-column: span 8; } .c-12 { grid-column: 1 / -1; }
+.section { padding-top: var(--section-gap-s); padding-bottom: var(--section-gap-s); }
+.ruled { border-block: var(--rule-box) solid var(--color-rule); }
+
+a { color: inherit; text-decoration-line: underline; text-decoration-thickness: var(--rule-bar); text-decoration-color: var(--color-accent); text-underline-offset: 0.22em; }
+a:hover { text-decoration-thickness: var(--rule-box); }
+a:active { color: var(--color-ink-2); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: var(--control-h); padding: var(--space-sm) var(--space-lg); border: var(--rule-bar) solid var(--color-ink); border-radius: 0; background: transparent; color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-sm); font-weight: var(--weight-strong); line-height: 1.2; text-decoration: none; white-space: nowrap; cursor: pointer; }
+.btn:hover { background: var(--color-paper-3); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; transform: none; }
+.btn--primary { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
+.btn--primary:hover { background: var(--color-ink-2); border-color: var(--color-ink-2); }
+.actions { display: flex; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; gap: var(--space-sm); }
+
+.nav { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper); border-bottom: var(--rule-bar) solid var(--color-rule); }
+.nav__in { display: flex; align-items: center; gap: var(--space-lg); min-height: var(--nav-h); }
+.nav__brand { font-family: var(--font-display); font-size: var(--text-lg); font-weight: var(--display-weight); text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; min-height: var(--control-min); }
+.nav__links { display: flex; align-items: center; gap: var(--space-lg); margin: 0 0 0 auto; list-style: none; }
+.nav__links a, .nav__menu a { display: inline-flex; align-items: center; min-height: var(--control-min); font-size: var(--text-sm); font-weight: var(--weight-strong); text-decoration-color: transparent; white-space: nowrap; }
+.nav__links a:hover, .nav__menu a:hover, .nav a[aria-current="page"] { text-decoration-color: var(--color-accent); }
+.nav__cta { flex-shrink: 0; }
+.nav__menu { display: none; }
+.nav__menu > summary { display: inline-flex; align-items: center; min-height: var(--control-min); padding: 0 var(--space-md); border: var(--rule-bar) solid var(--color-ink); font-size: var(--text-sm); font-weight: var(--weight-strong); list-style: none; cursor: pointer; white-space: nowrap; }
+.nav__menu > summary::-webkit-details-marker { display: none; }
+.nav__menu > summary:hover { background: var(--color-paper-3); }
+.nav__menu > summary:active { transform: translateY(1px); }
+.nav__menu[open] > summary { background: var(--color-ink); color: var(--color-paper); }
+.nav__menu ul { position: absolute; left: 0; right: 0; top: 100%; display: grid; gap: var(--space-2xs); padding: var(--space-sm) var(--gutter) var(--space-lg); list-style: none; background: var(--color-paper); border-bottom: var(--rule-box) solid var(--color-rule); }
+.nav__menu a { min-height: var(--control-h); font-size: var(--text-md); }
+.nav__menu:not([open]) > ul { display: none; }
+
+.table-scroll { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; border-block: var(--rule-box) solid var(--color-rule); font-variant-numeric: tabular-nums; }
+.table caption { caption-side: bottom; padding: var(--space-sm) 0 0; text-align: left; font-size: var(--text-sm); color: var(--color-muted); }
+.table th, .table td { padding: var(--space-sm) var(--space-md); text-align: left; vertical-align: top; }
+.table thead th { border-bottom: var(--rule-bar) solid var(--color-rule); font-size: var(--text-sm); font-weight: var(--weight-strong); }
+.table tbody th { font-size: var(--text-sm); font-weight: var(--weight-strong); }
+.table tbody tr + tr > * { border-top: var(--rule-bar) solid var(--color-rule-soft); }
+.table tfoot > tr > * { border-top: var(--rule-bar) solid var(--color-rule); font-weight: var(--weight-strong); }
+.table .num, .table td.num { text-align: right; }
+
+.chip { display: inline-flex; align-items: center; padding: var(--space-xs) var(--space-sm); border: var(--rule-bar) solid var(--color-ink); background: transparent; color: var(--color-ink); font-size: var(--text-sm); font-weight: var(--weight-strong); line-height: 1.2; white-space: nowrap; }
+.chip--released { background: var(--color-status-released); color: var(--color-status-released-ink); }
+.chip--dev { background: var(--color-status-dev); color: var(--color-status-dev-ink); }
+
+.band { padding-top: var(--section-gap-s); padding-bottom: var(--section-gap-s); }
+.band--paper { background: var(--color-paper-2); }
+.band--ink { background: var(--color-band-ink); color: var(--color-band-text); }
+.band--ink .muted, .band--ink .table caption { color: var(--color-band-muted); }
+.band--ink a { text-decoration-color: var(--color-band-text); }
+.band--ink a:active { color: var(--color-band-muted); }
+.band--ink :focus-visible { outline-color: var(--color-band-focus); }
+.band--ink ::selection { background: var(--color-accent-3); color: var(--color-ink); }
+.band--ink .btn { border-color: var(--color-band-text); color: var(--color-band-text); }
+.band--ink .btn:hover { background: var(--color-ink-2); }
+.band--ink .btn--primary { background: var(--color-band-text); border-color: var(--color-band-text); color: var(--color-band-ink); }
+.band--ink .btn--primary:hover { background: var(--color-paper-3); border-color: var(--color-paper-3); }
+.band--ink .table, .band--ink .table thead th, .band--ink .table tfoot > tr > * { border-color: var(--color-band-text); }
+
+.contact__grid { row-gap: var(--space-xl); }
+.contact__grid h2 { margin-bottom: var(--space-md); }
+.contact__lines { display: grid; gap: var(--space-md); }
+.contact__lines dt { font-size: var(--text-sm); color: var(--color-band-muted); }
+.contact__big { font-family: var(--font-display); font-size: var(--text-contact); font-weight: var(--display-weight); line-height: 1.15; overflow-wrap: break-word; min-width: 0; }
+.contact__more { display: grid; gap: var(--space-2xs); list-style: none; }
+.contact__more a { display: inline-flex; align-items: center; min-height: var(--control-min); }
+
+.colophon { padding-top: var(--space-lg); padding-bottom: var(--space-xl); }
+.colophon__line { display: flex; flex-wrap: wrap; column-gap: var(--space-lg); row-gap: var(--space-2xs); max-width: none; font-size: var(--text-sm); color: var(--color-muted); }
+
+.plate { min-width: 0; border: var(--rule-bar) solid var(--color-rule); background: var(--color-paper-3); }
+.plate > img, .plate > canvas { width: 100%; height: auto; aspect-ratio: var(--plate-ratio, auto); object-fit: cover; }
+.plate > figcaption { padding: var(--space-sm) var(--space-md); border-top: var(--rule-bar) solid var(--color-rule); font-size: var(--text-sm); color: var(--color-muted); }
+.plate-grid { --plate-ratio: 16 / 10; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--rule-box); padding: var(--rule-box); background: var(--color-rule); }
+.plate-grid > .plate { border: 0; }
+
+h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule-box); margin-top: var(--space-sm); background: currentColor; transform-origin: left center; }
+.js h2.rule-in::after { transform: scaleX(0); transition: transform 0.9s var(--ease-out) 0.15s; }
+.js h2.rule-in.is-in::after { transform: scaleX(1); }
+.js .rise { opacity: 0; transform: translateY(20px); transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out); transition-delay: var(--rise-delay, 0ms); }
+.js .rise.is-in { opacity: 1; transform: none; }
+.plate { transition: transform 0.35s var(--ease-out); }
+@media (hover: hover) { .plate:hover { transform: translateY(-4px); } }
+
+@media (max-width: 60rem) {
+  :root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; }
+  .g12 > * { grid-column: 1 / -1; }
+  .nav__links { display: none; }
+  .nav__menu { display: block; }
+  .nav__cta { margin-left: auto; padding-left: var(--space-md); padding-right: var(--space-md); }
+  .table--stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .table--stack, .table--stack tbody, .table--stack tfoot, .table--stack tr, .table--stack th, .table--stack td { display: block; width: 100%; }
+  .table--stack tbody tr + tr > * { border-top: 0; }
+  .table--stack tr + tr { border-top: var(--rule-bar) solid var(--color-rule); }
+  .table--stack tbody th { padding-top: var(--space-md); font-size: var(--text-md); }
+  .table--stack caption { display: block; }
+  .table--stack td { display: grid; grid-template-columns: minmax(0, 8rem) minmax(0, 1fr); justify-items: start; align-items: start; gap: var(--space-md); padding-top: var(--space-xs); padding-bottom: var(--space-xs); }
+  .table--stack td::before { content: attr(data-label); font-size: var(--text-sm); font-weight: var(--weight-strong); color: var(--color-muted); }
+  .band--ink .table--stack td::before { color: var(--color-band-muted); }
+  .table--stack .num, .table--stack td.num { text-align: left; }
+}
+@media (max-width: 40rem) {
+  :root { --gutter: 16px; --section-gap-s: 56px; --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 16px; }
+  .plate-grid--fold { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *:not(.keep-motion), *:not(.keep-motion)::before, *:not(.keep-motion)::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .btn:active, .nav__menu > summary:active { transform: none; }
+  .js .rise, .js h2.rule-in::after, .plate:hover { opacity: 1; transform: none; }
+}
+/* == /SHARED == */
+.an-head { padding-top: var(--space-xl); padding-bottom: var(--space-2xl); border-bottom: var(--rule-box) solid var(--color-rule); }
+.an-head__in { display: grid; gap: var(--space-lg); justify-items: start; }
+.an-head h1 { max-width: 22ch; font-size: var(--text-display-s); }
+.an-back { display: inline-flex; align-items: center; min-height: var(--control-min); font-size: var(--text-sm); font-weight: var(--weight-strong); }
+.an-meta { display: flex; flex-wrap: wrap; column-gap: var(--space-lg); row-gap: var(--space-2xs); font-size: var(--text-sm); color: var(--color-muted); }
+.an-toc { display: flex; flex-wrap: wrap; column-gap: var(--space-lg); row-gap: var(--space-2xs); list-style: none; font-size: var(--text-sm); font-weight: var(--weight-strong); }
+.an-toc a { display: inline-flex; align-items: center; min-height: var(--control-min); }
+.an-doc { padding-top: var(--space-2xl); padding-bottom: var(--section-gap-s); }
+.an-doc__in { display: grid; gap: var(--space-3xl); max-width: 64rem; }
+.an-sec { display: grid; gap: var(--space-lg); min-width: 0; align-content: start; }
+.an-sec > * { min-width: 0; }
+.an-sec h2 { font-size: var(--text-2xl); max-width: none; }
+.an-sec h3 { padding-top: var(--space-md); }
+.an-part { display: grid; gap: var(--space-md); padding-top: var(--space-xl); border-top: var(--rule-box) solid var(--color-rule); }
+.an-part h2 { font-size: var(--text-section); max-width: 24ch; }
+.an-list { display: grid; gap: var(--space-xs); padding-left: var(--space-lg); max-width: var(--measure); }
+.an-list > li { padding-left: var(--space-2xs); }
+.an-box { display: grid; gap: var(--space-sm); padding: var(--space-lg); border: var(--rule-box) solid var(--color-rule); max-width: 52rem; }
+.an-box p { max-width: none; }
+.an-note { font-size: var(--text-sm); color: var(--color-muted); }
+.an-flag { font-size: var(--text-sm); font-weight: var(--weight-strong); color: var(--color-muted); }
+.an-cite { font-size: var(--text-xs); white-space: nowrap; }
+@media (min-width: 60.0625rem) {
+  .an-wide { min-width: 40rem; }
+  .an-xwide { min-width: 52rem; }
+}
+.an-src { display: grid; gap: var(--space-sm); list-style: none; font-size: var(--text-sm); max-width: none; }
+.an-src a { overflow-wrap: anywhere; }
+.an-src b { display: inline-block; min-width: 3em; }
+.an-chart { display: grid; gap: var(--space-sm); min-width: 0; }
+.an-chart svg { width: 100%; height: auto; font-family: var(--font-body); }
+.an-chart > svg { max-width: 42rem; }
+.an-chart figcaption { font-size: var(--text-sm); color: var(--color-muted); max-width: var(--measure); }
+.an-chart h3 { padding-top: 0; font-size: var(--text-lg); }
+.an-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl); }
+.an-legend { display: flex; flex-wrap: wrap; column-gap: var(--space-lg); row-gap: var(--space-xs); list-style: none; font-size: var(--text-sm); }
+.an-legend li { display: inline-flex; align-items: center; gap: var(--space-xs); }
+.an-legend svg { width: 36px; height: 12px; }
+.ch-grid { stroke: var(--color-rule-soft); stroke-width: 2; }
+.ch-axis { fill: var(--color-muted); font-size: 12px; }
+.ch-lab { fill: var(--color-ink); font-size: 12px; font-weight: var(--weight-strong); }
+.ch-mark { stroke: var(--color-muted); stroke-width: 2; stroke-dasharray: 3 3; }
+.ch-marklab { fill: var(--color-muted); font-size: 11px; }
+.ch-s { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.ch-s--a { stroke: var(--color-ink); stroke-width: 3; }
+.ch-s--b { stroke: var(--color-ink); stroke-width: 2; stroke-dasharray: 7 4; }
+.ch-s--c { stroke: var(--color-muted); stroke-width: 2; stroke-dasharray: 1 5; }
+.ch-s--d { stroke: var(--color-muted); stroke-width: 2; stroke-dasharray: 12 5; }
+.ch-dash { stroke-dasharray: 7 5; }
+.ch-p--a { fill: var(--color-ink); }
+.ch-p--b { fill: var(--color-paper); stroke: var(--color-ink); stroke-width: 2; }
+.ch-p--c { fill: var(--color-paper); stroke: var(--color-muted); stroke-width: 2; }
+.ch-p--d { fill: var(--color-muted); }
+.an-fig { margin: 0; }
+@media (max-width: 60rem) {
+  .an-charts { grid-template-columns: minmax(0, 1fr); }
+  .an-stack-top td { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
+}
+.tc-loop { overflow-x: auto; }
+.tc-loop > svg { max-width: none; min-width: 40rem; }
+.tc-swipe { display: none; }
+.tc-box { fill: var(--color-paper-3); stroke: var(--color-ink); stroke-width: 2; }
+.tc-box--hot { stroke-width: 3; }
+.tc-t { fill: var(--color-ink); font-size: 16px; font-weight: var(--weight-strong); }
+.tc-t--big { font-size: 19px; }
+.tc-small { fill: var(--color-muted); font-size: 12px; }
+.tc-arrow { fill: none; stroke: var(--color-muted); stroke-width: 2; }
+.tc-arrow--back { stroke-dasharray: 5 5; }
+.tc-ah { fill: var(--color-muted); }
+.tc-rel { display: flex; flex-wrap: wrap; gap: var(--space-xs); list-style: none; counter-reset: rel; }
+.tc-rel li { padding: var(--space-xs) var(--space-sm); border: var(--rule-bar) solid var(--color-ink); font-size: var(--text-sm); font-weight: var(--weight-strong); }
+.tc-rel li:last-child { background: var(--color-ink); color: var(--color-paper); }
+.tc-sim { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--space-lg); align-items: start; padding: var(--space-lg); border: var(--rule-box) solid var(--color-rule); }
+.tc-stage { position: relative; background: var(--color-paper-3); border: var(--rule-bar) solid var(--color-rule); overflow: hidden; }
+.tc-stage canvas { display: block; width: 100%; height: 340px; touch-action: none; cursor: grab; }
+.tc-stage canvas.dragging { cursor: grabbing; }
+.tc-bubble { position: absolute; left: 50%; top: var(--space-sm); transform: translateX(-50%); max-width: 88%; padding: var(--space-xs) var(--space-md); background: var(--color-paper); border: var(--rule-bar) solid var(--color-ink); font-size: var(--text-sm); font-weight: var(--weight-strong); text-align: center; }
+.tc-hint { position: absolute; bottom: var(--space-xs); left: 0; right: 0; text-align: center; font-size: var(--text-xs); color: var(--color-muted); pointer-events: none; }
+.tc-panel { display: grid; gap: var(--space-sm); min-width: 0; }
+.tc-panel h3 { padding-top: 0; font-size: var(--text-lg); }
+.tc-lv { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-sm); font-size: var(--text-sm); font-weight: var(--weight-strong); }
+.tc-lv b { font-family: var(--font-display); font-size: var(--text-2xl); }
+.tc-bar { height: 12px; border: var(--rule-bar) solid var(--color-ink); }
+.tc-bar i { display: block; height: 100%; width: 0; background: var(--color-ink); transition: width 0.35s var(--ease-out); }
+.tc-tiers { display: flex; gap: var(--space-xs); }
+.tc-tiers span { flex: 1; padding: var(--space-xs) var(--space-2xs); border: var(--rule-bar) solid var(--color-rule-soft); text-align: center; font-size: var(--text-xs); color: var(--color-muted); }
+.tc-tiers span.on { border-color: var(--color-ink); background: var(--color-ink); color: var(--color-paper); font-weight: var(--weight-strong); }
+.tc-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xs); }
+.tc-btns .btn { white-space: normal; text-align: center; padding-left: var(--space-sm); padding-right: var(--space-sm); }
+.tc-log { min-height: 3.6em; }
+.tc-hook { display: grid; gap: var(--space-sm); padding-top: var(--space-lg); border-top: var(--rule-bar) solid var(--color-rule); }
+.tc-hook h3 { padding-top: 0; }
+.tc-why { padding-top: var(--space-sm); border-top: var(--rule-bar) solid var(--color-rule-soft); color: var(--color-ink-2); }
+.tc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg); }
+.tc-grid .an-box h3 { padding-top: 0; font-size: var(--text-lg); }
+@media (max-width: 60rem) {
+  .tc-sim { grid-template-columns: minmax(0, 1fr); padding: var(--space-md); }
+  .tc-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 40rem) {
+  .tc-swipe { display: block; }
+  .tc-food th, .tc-food td { padding-left: var(--space-2xs); padding-right: var(--space-2xs); }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#top">본문으로 건너뛰기</a>
+<nav id="nav" class="nav" aria-label="주 메뉴">
+  <div class="nav__in container">
+    <a class="nav__brand" href="../index.html">장성웅</a>
+    <ul class="nav__links">
+      <li><a href="../index.html">포트폴리오</a></li>
+      <li><a href="../works.html">전체 목록</a></li>
+    </ul>
+    <a class="btn btn--primary nav__cta" href="../resume.pdf" target="_blank" rel="noopener">이력서 PDF</a>
+    <details class="nav__menu">
+      <summary>메뉴</summary>
+      <ul>
+        <li><a href="../index.html">포트폴리오</a></li>
+        <li><a href="../works.html">전체 목록</a></li>
+      </ul>
+    </details>
+  </div>
+</nav>
+<main id="top">
+  <header class="an-head">
+    <div class="container an-head__in">
+      <a class="an-back" href="../works.html">← 전체 목록</a>
+      <h1>볼따구 한 번에 애착을 쌓게 하는 법</h1>
+      <p class="an-meta"><span>게임 시스템 분석: 트릭컬 리바이브 (Google Play)</span><span><time datetime="2026-10">2026-10</time></span><span>작성 장성웅</span></p>
+    </div>
+  </header>
+  <div class="an-doc">
+    <div class="container">
+      <div class="an-doc__in">
+        <section class="an-sec" aria-labelledby="intro-h">
+          <h2 id="intro-h" class="visually-hidden">개요</h2>
+          <p class="lead">트릭컬 리바이브의 교감(볼 당기기)과 친밀도 시스템이 사용자를 붙잡는 방식을 분석했다.</p>
+          <ul class="an-toc">
+            <li><a href="#overview">게임 개요</a></li>
+            <li><a href="#why">왜 이 시스템인가</a></li>
+            <li><a href="#structure">시스템 구조</a></li>
+            <li><a href="#sim">직접 당겨보기</a></li>
+            <li><a href="#hooks">사로잡는 재미요소</a></li>
+            <li><a href="#counter">반론과 재검토</a></li>
+            <li><a href="#limits">한계</a></li>
+            <li><a href="#apply">내 게임에 적용</a></li>
+          </ul>
+        </section>
+
+        <section class="an-sec" id="overview" aria-labelledby="overview-h">
+          <h2 id="overview-h">게임 개요</h2>
+          <p>장르는 수집형 RPG다. 그런데 사람들이 이 게임을 이야기할 때 먼저 꺼내는 말은 전투가 아니라 "볼따구"다.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="게임 개요 표">
+            <table class="table">
+              <tbody>
+                <tr><th scope="row">개발 / 유통</th><td>에피드게임즈 (글로벌: 빌리빌리 게임 공동)</td></tr>
+                <tr><th scope="row">장르</th><td>수집형 RPG, 전략 오토배틀러</td></tr>
+                <tr><th scope="row">서비스</th><td>2023.09.27~ (2021년 원작 '트릭컬'을 리뉴얼해 재출시)</td></tr>
+                <tr><th scope="row">플레이어 역할</th><td>동화 세계 '엘리아스'에 나타난 교주</td></tr>
+                <tr><th scope="row">캐릭터</th><td>사도. 성격(순수·냉정·광기·활발·우울·공명) / 종족 / 전·중·후열</td></tr>
+                <tr><th scope="row">슬로건</th><td>"볼따구 라이프"</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="an-sec" id="why" aria-labelledby="why-h">
+          <h2 id="why-h">왜 이 시스템을 골랐나</h2>
+          <p>수집형 RPG는 대부분 "강한 캐릭터를 뽑아서 키운다"는 같은 뼈대를 쓴다. 그 뼈대만으로는 다른 게임과 구별되지 않는다. 트릭컬 리바이브는 캐릭터를 전력보다 관계로 느끼게 만드는 장치를 게임의 얼굴인 로비에 걸어 두었다. 그 점이 다르다.</p>
+          <div class="an-box">
+            <p><strong>주장.</strong> 교감·친밀도 시스템은 가챠로 얻은 캐릭터 한 명 한 명의 가치를 키우는 증폭 장치다. 귀여운 연출에서 끝나지 않고 ① 게임에 머무를 이유, ② 약한 캐릭터를 버리지 않을 이유, ③ 커뮤니티에서 공유할 이야깃거리를 만든다.</p>
+            <p class="an-note">처음엔 "단독 리텐션 엔진"이라고 주장했지만, <a href="#counter">반론과 재검토</a>를 거쳐 "가챠·수집 루프를 증폭하는 장치"로 범위를 좁혔다.</p>
+          </div>
+        </section>
+
+        <section class="an-sec" id="structure" aria-labelledby="structure-h">
+          <h2 id="structure-h">시스템 구조</h2>
+          <p>친밀도를 올리는 곳은 연회장(음식·대화)이고, 그 결과를 느끼는 곳은 로비 교감(볼 당기기 등)이다. 올리는 곳과 확인하는 곳이 나뉘어 있어서 서로를 부르며 순환한다.</p>
+          <figure class="an-chart an-fig tc-loop" tabindex="0">
+            <svg viewBox="0 0 760 380" role="img" aria-label="교감·친밀도 순환 구조. 연회장(선호 음식 대접과 대화 선택지)이 친밀도(Lv.1에서 50, 관계 6단계)를 올리고, 친밀도는 로비 교감 반응, 성장 보상, 관계 콘텐츠로 이어진다. 다음 반응이 보고 싶어 다시 연회장으로 돌아간다.">
+              <defs>
+                <marker id="tc-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M0,0 L10,5 L0,10 z" class="tc-ah"/>
+                </marker>
+              </defs>
+              <text x="120" y="110" text-anchor="middle" class="tc-small">입력 (올리는 곳)</text>
+              <rect class="tc-box" x="20" y="124" width="200" height="86"/>
+              <text x="120" y="158" text-anchor="middle" class="tc-t">연회장</text>
+              <text x="120" y="184" text-anchor="middle" class="tc-small">선호 음식 대접 + 대화 선택지</text>
+              <rect class="tc-box tc-box--hot" x="290" y="120" width="180" height="96"/>
+              <text x="380" y="160" text-anchor="middle" class="tc-t tc-t--big">친밀도</text>
+              <text x="380" y="188" text-anchor="middle" class="tc-small">Lv.1 → 50, 관계 6단계</text>
+              <text x="640" y="14" text-anchor="middle" class="tc-small">출력 (느끼는 곳)</text>
+              <rect class="tc-box tc-box--hot" x="540" y="22" width="200" height="72"/>
+              <text x="640" y="52" text-anchor="middle" class="tc-t">로비 교감 반응</text>
+              <text x="640" y="76" text-anchor="middle" class="tc-small">볼 당기기·쓰다듬기 대사 변화</text>
+              <rect class="tc-box" x="540" y="132" width="200" height="72"/>
+              <text x="640" y="162" text-anchor="middle" class="tc-t">성장 보상</text>
+              <text x="640" y="186" text-anchor="middle" class="tc-small">치명 스탯 상승, 단골 쿠폰</text>
+              <rect class="tc-box" x="540" y="244" width="200" height="72"/>
+              <text x="640" y="274" text-anchor="middle" class="tc-t">관계 콘텐츠</text>
+              <text x="640" y="298" text-anchor="middle" class="tc-small">편지·선물, 차임벨, 꽁냥콜</text>
+              <path class="tc-arrow" d="M220 167 L288 167" marker-end="url(#tc-m)"/>
+              <path class="tc-arrow" d="M470 150 C505 140 505 60 538 58" marker-end="url(#tc-m)"/>
+              <path class="tc-arrow" d="M470 168 L538 168" marker-end="url(#tc-m)"/>
+              <path class="tc-arrow" d="M470 190 C505 200 505 280 538 280" marker-end="url(#tc-m)"/>
+              <path class="tc-arrow tc-arrow--back" d="M640 318 C640 366 120 366 120 212" marker-end="url(#tc-m)"/>
+              <text x="380" y="356" text-anchor="middle" class="tc-small">"다음 반응이 보고 싶다" → 다시 연회장으로</text>
+            </svg>
+            <figcaption class="tc-swipe">좁은 화면에서는 그림을 옆으로 밀어서 볼 수 있다.</figcaption>
+          </figure>
+
+          <h3>관계 단계 (친밀도 6레벨부터 5레벨마다 승급)</h3>
+          <ol class="tc-rel">
+            <li>아는 사이</li><li>같이 노는 사이</li><li>친한 사이</li><li>비밀을 아는 사이</li><li>기댈 수 있는 사이</li><li>영혼의 단짝</li>
+          </ol>
+
+          <h3>연회장 음식별 친밀도 증가량</h3>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="음식별 친밀도 증가량 표">
+            <table class="table tc-food">
+              <thead><tr><th scope="col">선호도 \ 등급</th><th scope="col" class="num">일반</th><th scope="col" class="num">고급</th><th scope="col" class="num">희귀</th><th scope="col" class="num">전설</th><th scope="col" class="num">개쩜</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">싫어함</th><td class="num">15</td><td class="num">20</td><td class="num">25</td><td class="num">30</td><td class="num">35</td></tr>
+                <tr><th scope="row">보통</th><td class="num">20</td><td class="num">30</td><td class="num">40</td><td class="num">50</td><td class="num">60</td></tr>
+                <tr><th scope="row">좋아함</th><td class="num">25</td><td class="num">40</td><td class="num">55</td><td class="num">70</td><td class="num">85</td></tr>
+                <tr><th scope="row">매우 좋아함</th><td class="num">-</td><td class="num">46</td><td class="num">64</td><td class="num">82</td><td class="num">100</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="an-note">여기에 1:1 대화 선택지에 따라 1~3이 더해진다. 만찬장(최대 12명 단체 배식)은 대화 없이 일괄 +2다. 누적 필요량은 Lv.30 약 4,312 / Lv.40 약 8,585 / Lv.50 약 15,839.</p>
+        </section>
+
+        <section class="an-sec" id="sim" aria-labelledby="sim-h">
+          <h2 id="sim-h">직접 당겨보기: 볼 당기기 시뮬레이터</h2>
+          <p>분석한 구조를 그대로 축소해 만든 체험판이다. 볼을 잡고 끌어당겨 보자(머리를 톡 치면 쓰다듬기). 같은 행동이라도 친밀도 구간에 따라 반응이 달라지는 것이 이 시스템의 중심이다.</p>
+          <div class="tc-sim">
+            <div class="tc-stage">
+              <canvas id="cv" aria-label="볼 당기기 캐릭터. 볼을 드래그하면 늘어난다."></canvas>
+              <div class="tc-bubble" id="bubble" aria-live="polite">…누구세요?</div>
+              <div class="tc-hint">볼을 드래그, 머리를 탭</div>
+            </div>
+            <div class="tc-panel">
+              <h3>친밀도</h3>
+              <div class="tc-lv"><b id="lvNum">Lv.1</b><span id="stageName">아는 사이</span></div>
+              <div class="tc-bar" aria-hidden="true"><i id="bar"></i></div>
+              <div class="an-note" id="xpText">0 / 0</div>
+              <div class="tc-tiers" aria-label="대사 구간">
+                <span id="t0">Lv.10 미만</span><span id="t1">Lv.10~19</span><span id="t2">Lv.20+</span>
+              </div>
+              <h3>연회장: 음식 대접</h3>
+              <div class="tc-btns">
+                <button class="btn" type="button" data-food="30" data-name="보통 · 고급">보통 · 고급 (+30)</button>
+                <button class="btn" type="button" data-food="40" data-name="좋아함 · 고급">좋아함 · 고급 (+40)</button>
+                <button class="btn" type="button" data-food="64" data-name="매우 좋아함 · 희귀">매우 좋아함 · 희귀 (+64)</button>
+                <button class="btn" type="button" data-food="100" data-name="매우 좋아함 · 개쩜">매우 좋아함 · 개쩜 (+100)</button>
+                <button class="btn" type="button" id="ff">빨리 감기 (+5 Lv)</button>
+                <button class="btn" type="button" id="reset">처음부터</button>
+              </div>
+              <div class="tc-log an-note" id="log">볼을 아무리 당겨도 친밀도는 오르지 않는다. 올리는 곳은 연회장뿐이다(반론 ① 반영).</div>
+            </div>
+          </div>
+          <p class="an-note">캐릭터와 대사는 실제 게임 에셋이 아니라 설명용으로 새로 만든 것이다. 음식 수치는 연회장 표를 따랐고, 대화 보너스는 1~3 무작위다. 레벨업에 필요한 양은 실제 곡선(Lv.30 약 4,312)을 단순화했다. 관계 단계는 Lv.6부터 5레벨마다 바뀐다.</p>
+        </section>
+
+        <section class="an-sec" id="hooks" aria-labelledby="hooks-h">
+          <h2 id="hooks-h">사용자를 사로잡는 재미요소 5가지</h2>
+          <p>요소마다 무엇이 있는지와 왜 사람을 붙잡는지를 나눠서 봤다.</p>
+
+          <article class="tc-hook">
+            <h3>1. 손끝으로 느끼는 즉각 피드백: 볼 당기기</h3>
+            <p>로비에 서 있는 사도의 볼을 손가락으로 직접 잡아당기면 볼이 늘어나고, 표정이 바뀌고, 음성으로 반응한다. 쓰다듬기, 꿀밤, 간지럼도 있어서 같은 캐릭터에게 여러 방식으로 장난을 칠 수 있다.</p>
+            <p class="tc-why"><b>왜 붙잡나.</b> 모바일의 가장 기본적인 입력(터치·드래그)을 캐릭터의 몸 반응에 바로 연결했다. 버튼을 눌러 "호감도 +10" 팝업을 보는 방식과 달리 조작과 반응 사이에 지연이 없어서 '만지고 있다'는 감각이 생긴다. 비용도 0이고 실패도 없으니 로비에 들어올 때마다 잠깐 손이 가는 습관이 된다. 다만 이 행동이 보상을 주지는 않으므로, 접속시키는 장치라기보다 머무르게 하는 장치다(반론 ①).</p>
+          </article>
+
+          <article class="tc-hook">
+            <h3>2. 반응이 변한다: 관계의 서사화</h3>
+            <p>같은 볼 당기기라도 친밀도 Lv.10 미만 / 10 이상 / 20 이상에서 대사가 달라진다. 처음엔 항의하던 사도가 레벨이 오르면 반응이 누그러진다. 관계 단계도 숫자가 아니라 "비밀을 아는 사이", "영혼의 단짝" 같은 이름으로 표시된다.</p>
+            <p class="tc-why"><b>왜 붙잡나.</b> 숫자 성장을 캐릭터의 태도 변화로 바꿔 보여 준다. 플레이어는 "Lv.20을 찍었다"보다 "얘가 이제 나를 덜 싫어한다"를 겪는다. 다음 구간의 대사는 미리 알 수 없어서, "다음엔 뭐라고 할까?" 하는 호기심이 다음 투자로 이어진다.</p>
+          </article>
+
+          <article class="tc-hook">
+            <h3>3. 취향 맞추기 퍼즐: 연회장</h3>
+            <p>사도마다 좋아하는 음식이 다르고, "매우 좋아함" 음식은 고급 등급만으로도 46을 준다(보통 선호의 고급 음식은 30). 주방에서 재료로 요리를 만들어 대접하고, 1:1로 먹이면 대화 선택지까지 붙는다.</p>
+            <p class="tc-why"><b>왜 붙잡나.</b> 효율을 높이려면 "이 아이는 뭘 좋아하지?"를 알아야 한다. 이걸 찾아보는 과정에서 캐릭터를 더 알게 되고, 공략 공유(선호 음식표)로 커뮤니티 활동까지 생긴다. 만찬장(최대 12명 단체 배식)은 대화 보너스가 1~3 대신 +2로 고정될 뿐이라 손해가 거의 없다. 그래서 만찬장은 "정성 vs 효율"의 선택이라기보다, 보유 사도가 늘어날 때 생기는 반복 피로를 줄이는 편의 장치로 본다(반론 ③).</p>
+          </article>
+
+          <article class="tc-hook">
+            <h3>4. 애정이 손해가 아니다: 성장과의 연결</h3>
+            <p>친밀도가 오르면 치명타 관련 능력치가 오르고, 레벨업마다 단골 쿠폰을 받는다. 30레벨이 되면 사도가 보낸 편지와 선물이 배달되고, 30레벨 사도가 늘어날수록 교주의 책상이 채워진다.</p>
+            <p class="tc-why"><b>왜 붙잡나.</b> 많은 게임에서 "좋아하는 캐릭터"와 "강한 캐릭터"가 갈려서, 애정을 쏟을수록 효율에서 손해를 본다. 여기서는 감정적 투자가 실제 스탯과 재화로 돌아오니 죄책감 없이 애정을 쏟을 수 있다. 교주 책상은 내가 쌓은 관계를 진열하는 곳이라 수집 욕구까지 건드린다. 단, 보상이 커질수록 애정이 "해야 하는 숙제"로 바뀔 위험도 함께 커진다(반론 ②).</p>
+          </article>
+
+          <article class="tc-hook">
+            <h3>5. 모두가 쓰는 공통 언어: '볼따구' 밈</h3>
+            <p>게임 슬로건부터 "볼따구 라이프"이고, 커뮤니티에서는 '볼따구'가 게임을 상징하는 키워드가 되어 노래(볼팝), 2차 창작, 밈이 꾸준히 나왔다.</p>
+            <p class="tc-why"><b>왜 붙잡나.</b> 시스템이 단순하고 눈에 잘 보여서 스크린샷 한 장, 짤 하나로 설명이 끝난다. 게임을 해본 적 없는 사람도 "볼 늘어나는 게임"으로 기억할 수 있어서 입소문의 문턱이 낮다. 공성전처럼 커뮤니티를 강제로 묶는 시스템은 아니지만, 공유하고 싶은 순간을 계속 만들어 커뮤니티가 스스로 커지게 하는 것으로 보인다. 다만 밈의 원인이 시스템인지 캐릭터 디자인인지는 분리하기 어려워서 이 항목은 가설로 둔다(반론 ④).</p>
+          </article>
+
+          <div class="an-box">
+            <p><strong>다섯 요소는 하나의 루프로 이어진다.</strong> 취향을 맞춰 대접한다(3) → 로비에서 만져보면(1) 반응이 바뀌어 있다(2) → 그 애정이 성장으로도 돌아온다(4) → 그 순간을 공유한다(5) → 다음 반응이 궁금해 다시 (3).</p>
+          </div>
+        </section>
+
+        <section class="an-sec" id="counter" aria-labelledby="counter-h">
+          <h2 id="counter-h">반론과 재검토</h2>
+          <p>위 분석에 스스로 반론을 걸고, 근거를 다시 확인해 주장을 고쳤다. 각 항목의 '반영'은 본문에서 실제로 고친 내용이다.</p>
+
+          <article class="tc-hook">
+            <h3>① "볼 당기기가 친밀도를 올린다는 근거가 있나?"</h3>
+            <p><b>반론.</b> 처음 다이어그램에서는 로비 교감을 친밀도의 입력으로 그렸다. 그런데 나무위키의 콘텐츠 문서는 친밀도를 올리는 방법으로 연회장의 음식과 대화 선택지만 적고 있고, 볼 당기기는 친밀도 구간에 따라 대사가 달라지는 쪽으로만 나온다. (한 공략 블로그는 "볼따구 당기기로 친밀도를 쌓는다"고 적었지만, 수치 근거는 없다.)</p>
+            <p class="tc-why"><b>반영.</b> 다이어그램을 "연회장 = 올리는 곳, 로비 교감 = 확인하는 곳"으로 다시 그렸다. 재미요소 1은 "매일 접속할 이유"에서 "머무를 이유"로 낮췄다. 올리는 곳과 확인하는 곳이 나뉘어 있다는 점이 오히려 두 콘텐츠를 오가게 만드는 설계라는 해석을 새로 넣었다.</p>
+          </article>
+
+          <article class="tc-hook">
+            <h3>② "보상이 붙는 순간 애정은 숙제가 된다"</h3>
+            <p><b>반론.</b> 친밀도에 치명 스탯과 쿠폰이 걸려 있으면, 플레이어는 좋아서가 아니라 스탯 때문에 모든 사도에게 밥을 먹이게 된다. 심리학의 과잉정당화 효과(외적 보상이 내적 동기를 밀어냄)에 해당하고, Lv.50까지 약 15,839가 필요한 곡선을 사도 수만큼 반복하면 분명히 노동이다.</p>
+            <p class="tc-why"><b>반영.</b> 반론을 일부 받아들였다. "애정이 손해가 아니다"는 유지하되, 보상 크기와 자발성은 서로 반대 방향이라는 단서를 재미요소 4에 달았다. 이 시스템이 숙제로만 느껴지지 않으려면 스탯 보상은 "있으면 좋은" 수준에 머물고, 중심 보상은 편지·대사 같은 감정 보상이어야 한다. 30레벨 편지와 40·50레벨 차임벨·꽁냥콜이 그 역할을 맡는다고 본다.</p>
+          </article>
+
+          <article class="tc-hook">
+            <h3>③ "만찬장은 '정성 vs 효율' 선택이 아니다"</h3>
+            <p><b>반론.</b> 처음에는 만찬장 일괄 +2를 "정성 들일지 효율을 택할지 고르는 선택"이라고 썼다. 하지만 1:1 대화 보너스는 원래 1~3이라, 일괄 +2와의 차이는 많아야 1이다. 실질적인 손해가 없으니 선택지라고 부를 수 없다.</p>
+            <p class="tc-why"><b>반영.</b> 표현을 고쳤다. 만찬장은 사도가 많아질수록 커지는 반복 피로(반론 ②)를 줄이려는 편의 장치이고, 친밀도가 숙제로 변하는 것을 운영 측도 알고 있다는 신호로 다시 해석했다.</p>
+          </article>
+
+          <article class="tc-hook">
+            <h3>④ "밈은 시스템이 아니라 캐릭터·운영 덕분 아닌가?"</h3>
+            <p><b>반론.</b> '볼따구' 밈과 볼팝 같은 2차 창작이 많은 것은 사실이지만, 그 원인이 교감 시스템인지 캐릭터 디자인·세계관 개그·운영인지는 따로 떼어 증명할 수 없다. 또 나무위키에 '악성 팬덤' 항목이 따로 있을 정도로, 팬덤이 커지면 부정적인 면도 함께 커진다.</p>
+            <p class="tc-why"><b>반영.</b> 재미요소 5는 가설로 표시했다. 주장할 수 있는 범위는 "볼 당기기는 한 장면으로 설명되는 시스템이라 공유하기 쉽다"까지이고, "커뮤니티를 키웠다"는 인과로 주장하지 않는다.</p>
+          </article>
+
+          <article class="tc-hook">
+            <h3>⑤ "결국 사람을 붙잡는 건 가챠다"</h3>
+            <p><b>반론.</b> 스토어 제목부터 "3주년 600뽑기 증정"이다. 수집형 RPG의 리텐션은 신규 캐릭터 픽업과 뽑기 이벤트가 이끌고, 교감은 그 위의 장식일 뿐이라는 반론이다.</p>
+            <p class="tc-why"><b>반영.</b> 주장의 범위를 좁혔다. 교감·친밀도는 가챠를 대체하지 않고 증폭한다. 가챠는 "새 캐릭터를 얻는 이유"를, 교감·친밀도는 "얻은 캐릭터를 계속 들여다볼 이유"를 준다. 그래서 뽑기 한 번의 체감 가치가 다른 수집형 RPG보다 오래 간다. 이렇게 보면 성능이 약한 사도도 반응을 보는 대상이 되므로 "꽝"의 실망이 줄어드는 것도 설명된다.</p>
+          </article>
+
+          <div class="an-box">
+            <p><strong>재검토 결론.</strong> 처음 주장(교감 = 단독 리텐션 엔진)은 근거보다 컸다. 반론을 거쳐 이렇게 고쳤다. 친밀도는 연회장에서 쌓고 로비에서 확인하는 두 공간 구조로 플레이어를 순환시키고, 가챠로 얻은 캐릭터의 가치를 늘리는 증폭 장치다. 다만 성장 보상이 커질수록 숙제가 되는 위험을 안고 있다.</p>
+          </div>
+        </section>
+
+        <section class="an-sec" id="limits" aria-labelledby="limits-h">
+          <h2 id="limits-h">한계와 리스크</h2>
+          <div class="tc-grid">
+            <div class="an-box">
+              <h3>후반 곡선이 가파름</h3>
+              <p>Lv.30(약 4,312) → Lv.50(약 15,839)으로 필요량이 3배 넘게 뛴다. 음식 1회 최대 100이라 고레벨은 사실상 장기 숙제가 되고, 보유 사도가 많을수록 "다 못 챙긴다"는 피로가 생길 수 있다.</p>
+            </div>
+            <div class="an-box">
+              <h3>반응 콘텐츠의 소진</h3>
+              <p>대사 변화는 구간 단위(10·20 등)라 한 번 다 보면 새로움이 줄어든다. 운영 측도 Lv.50 확장과 차임벨·꽁냥콜 추가, 볼 당기기 대사 구간 추가(2026.01) 등으로 계속 보충해야 하는 구조다.</p>
+            </div>
+            <div class="an-box">
+              <h3>캐릭터 IP 의존</h3>
+              <p>시스템의 힘이 캐릭터 매력에서 나오기 때문에, 신규 사도의 디자인·연출이 기대에 못 미치면 루프 전체가 약해진다. 연출 퀄리티를 계속 유지하는 비용이 크다.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="an-sec" id="apply" aria-labelledby="apply-h">
+          <h2 id="apply-h">내 게임에 적용한다면</h2>
+          <p>게임 개발을 공부하는 입장에서 뽑은 설계 원칙이다.</p>
+          <ol class="an-list">
+            <li><strong>숫자를 태도로 바꿔 보여 주기.</strong> 수치가 오를 때 팝업 대신 캐릭터의 말투, 표정, 행동이 바뀌게 만든다.</li>
+            <li><strong>올리는 곳과 확인하는 곳을 나누기.</strong> 수치를 쌓는 콘텐츠와 그 결과를 느끼는 비용 0짜리 상호작용(메인 화면)을 분리하면 플레이어가 두 곳을 자연스럽게 오간다.</li>
+            <li><strong>애정과 효율을 같은 방향으로, 단 보상은 작게.</strong> 좋아하는 캐릭터에 쏟은 시간이 성장으로도 돌아오게 하되, 중심 보상은 감정 보상으로 남겨 숙제가 되지 않게 한다.</li>
+            <li><strong>탐색할 정보를 남겨두기.</strong> 선호 음식처럼 알아낼 거리가 있으면 그것만으로 몰입이 되고 커뮤니티 공략 거리가 된다.</li>
+            <li><strong>한 장면으로 설명되는 시스템.</strong> 공유하기 쉬운 순간이 곧 마케팅이다. 협동 게임(예: 내 프로젝트 Digestor)이라면 팀원끼리 주고받는 짧은 상호작용 연출이 같은 역할을 할 수 있다.</li>
+          </ol>
+        </section>
+
+        <section class="an-sec" aria-labelledby="src-h">
+          <h2 id="src-h">출처</h2>
+          <p class="an-note">수치와 업데이트 정보는 아래 자료 기준이며 최신 패치와 다를 수 있다.</p>
+          <ul class="an-src">
+            <li><a href="https://play.google.com/store/apps/details?id=com.epidgames.trickcalrevive">트릭컬 리바이브, Google Play</a></li>
+            <li><a href="https://namu.wiki/w/%ED%8A%B8%EB%A6%AD%EC%BB%AC%20%EB%A6%AC%EB%B0%94%EC%9D%B4%EB%B8%8C">나무위키, 트릭컬 리바이브</a></li>
+            <li><a href="https://namu.wiki/w/%ED%8A%B8%EB%A6%AD%EC%BB%AC%20%EB%A6%AC%EB%B0%94%EC%9D%B4%EB%B8%8C/%EC%BD%98%ED%85%90%EC%B8%A0">나무위키, 트릭컬 리바이브/콘텐츠 (연회장·친밀도)</a></li>
+            <li><a href="https://www.mumuplayer.com/kr/blog/trickcal-revive-september-character-guide.html">MuMu Player, 트릭컬 리바이브 초보자 가이드</a></li>
+          </ul>
+        </section>
+
+      </div>
+    </div>
+  </div>
+</main>
+<footer id="contact">
+  <section class="band band--ink" aria-labelledby="contact-h">
+    <div class="container g12 contact__grid">
+      <div class="c-6">
+        <h2 id="contact-h">연락처</h2>
+        <p class="lead">게임 개발 작업에 관해 연락 주세요.</p>
+      </div>
+      <dl class="contact__lines c-6">
+        <div>
+          <dt>이메일</dt>
+          <dd><a class="contact__big" href="mailto:j03j03j03@naver.com">j03j03j03@naver.com</a></dd>
+        </div>
+        <div>
+          <dt>전화</dt>
+          <dd><a class="contact__big" href="tel:01086163731">010-8616-3731</a></dd>
+        </div>
+      </dl>
+      <div class="actions c-6">
+        <a class="btn btn--primary" href="mailto:j03j03j03@naver.com">메일 보내기</a>
+        <a class="btn" href="../index.html">포트폴리오로 돌아가기</a>
+      </div>
+    </div>
+  </section>
+  <div class="colophon container">
+    <p class="colophon__line">
+      <span>© 2026 장성웅</span>
+      <span>Game Developer, Unity &amp; C#</span>
+      <span>마지막 업데이트: <time datetime="2026-12-09">2026-12-09</time></span>
+    </p>
+  </div>
+</footer>
+<script>
+  (function () {
+    var root = document.documentElement;
+    if (!root.classList.contains("js") || !("IntersectionObserver" in window)) return;
+    document.querySelectorAll("main h2, footer h2").forEach(function (h) { h.classList.add("rule-in"); });
+    var items = document.querySelectorAll("main .plate, main .table, main .an-chart, main .lead");
+    items.forEach(function (el) {
+      el.classList.add("rise");
+      var sibs = Array.prototype.filter.call(el.parentNode.children, function (c) { return c.classList.contains("rise"); });
+      el.style.setProperty("--rise-delay", Math.min(sibs.indexOf(el), 4) * 60 + "ms");
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("is-in");
+        io.unobserve(e.target);
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    document.querySelectorAll(".rise, h2.rule-in").forEach(function (el) { io.observe(el); });
+  })();
+</script>
+<script>
+  document.querySelectorAll(".nav__menu a").forEach(function (a) {
+    a.addEventListener("click", function () { a.closest("details").open = false; });
+  });
+</script>
+<script>
+(() => {
+  const cv = document.getElementById('cv');
+  const ctx = cv.getContext('2d');
+  const bubble = document.getElementById('bubble');
+  const $ = id => document.getElementById(id);
+  const MAX = 50;
+  const need = L => Math.round(20 + 8.6 * L);
+  const STAGES = ['아는 사이','같이 노는 사이','친한 사이','비밀을 아는 사이','기댈 수 있는 사이','영혼의 단짝'];
+  const stageOf = L => STAGES[Math.min(5, Math.max(0, Math.floor((L - 1) / 5)))];
+  let lv = 1, xp = 0;
+  const tier = () => lv >= 20 ? 2 : lv >= 10 ? 1 : 0;
+
+  const LINES = {
+    pull: [
+      ['아야! 누, 누구세요?!', '볼 놔! 처음 보는 사이잖아!', '으으… 교주라도 이건 아니지!'],
+      ['또 볼이야? …조금만이다?', '아프다니까~ 진짜 조금만!', '흥, 이번만 봐준다.'],
+      ['헤헤, 교주는 내 볼 진짜 좋아하네~', '늘어나는 거 재밌어? 나도 재밌어!', '반대쪽도 해도 돼!']
+    ],
+    hard: ['너무 세게 당기잖아!!', '야야야! 찢어진다고!', '으앗, 세다 세! …그래도 좋아.'],
+    pet: [
+      ['…뭐야, 갑자기.', '머리 만지지 마!'],
+      ['흠… 나쁘진 않네.', '칭찬해 주는 거야?'],
+      ['더 쓰다듬어 줘~', '교주 손 따뜻해…']
+    ],
+    food: [
+      ['…먹을 건 받아줄게.', '이걸로 친해질 수 있을 것 같아?'],
+      ['오, 맛있다! 고마워.', '이거 내가 좋아하는 거 어떻게 알았어?'],
+      ['역시 교주밖에 없어!', '같이 먹자, 응?']
+    ],
+    up: ['…조금 친해진 것 같기도?', '어? 우리 사이가 바뀐 느낌!']
+  };
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  function say(t) { bubble.textContent = t; bubble.style.opacity = 1; }
+
+  function renderUI() {
+    $('lvNum').textContent = 'Lv.' + lv;
+    $('stageName').textContent = stageOf(lv);
+    const n = lv >= MAX ? 1 : need(lv);
+    $('bar').style.width = (lv >= MAX ? 100 : (xp / n) * 100) + '%';
+    $('xpText').textContent = lv >= MAX ? 'MAX' : `${xp} / ${n}`;
+    [0,1,2].forEach(i => $('t' + i).classList.toggle('on', tier() === i));
+  }
+  function gain(amount) {
+    const before = { lv, tier: tier(), stage: stageOf(lv) };
+    xp += amount;
+    while (lv < MAX && xp >= need(lv)) { xp -= need(lv); lv++; }
+    if (lv >= MAX) xp = 0;
+    renderUI();
+    const msgs = [];
+    if (lv > before.lv) msgs.push(`Lv.${before.lv} → Lv.${lv}`);
+    if (stageOf(lv) !== before.stage) msgs.push(`관계: ${before.stage} → ${stageOf(lv)}`);
+    if (tier() !== before.tier) msgs.push('볼 당기기·쓰다듬기 대사가 바뀌었다. 당겨보자!');
+    return msgs;
+  }
+  document.querySelectorAll('[data-food]').forEach(b => b.addEventListener('click', () => {
+    const base = +b.dataset.food, bonus = 1 + Math.floor(Math.random() * 3);
+    const msgs = gain(base + bonus);
+    say(msgs.length > 1 ? pick(LINES.up) : pick(LINES.food[tier()]));
+    $('log').innerHTML = `${b.dataset.name} 대접: 친밀도 +${base} (음식) +${bonus} (대화)` + (msgs.length ? '<br>' + msgs.join('<br>') : '');
+    mood = 'happy'; moodT = 1.2;
+  }));
+  $('ff').addEventListener('click', () => {
+    const from = lv, fromTier = tier(), fromStage = stageOf(lv);
+    lv = Math.min(MAX, lv + 5); xp = 0; renderUI();
+    const m = [`빨리 감기: Lv.${from} → Lv.${lv}`];
+    if (stageOf(lv) !== fromStage) m.push(`관계: ${fromStage} → ${stageOf(lv)}`);
+    if (tier() !== fromTier) m.push('대사 구간이 바뀌었다. 다시 당겨보자!');
+    $('log').innerHTML = m.join('<br>');
+  });
+  $('reset').addEventListener('click', () => {
+    lv = 1; xp = 0; renderUI(); say('…누구세요?');
+    $('log').textContent = '처음 만난 사이로 돌아갔다.';
+  });
+  let W = 0, H = 0, dpr = 1;
+  function resize() {
+    dpr = window.devicePixelRatio || 1;
+    const r = cv.getBoundingClientRect();
+    W = r.width; H = r.height;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener('resize', resize);
+
+  const geo = () => {
+    const R = Math.min(W * 0.26, H * 0.3);
+    return { cx: W / 2, cy: H * 0.58, R };
+  };
+  const cheeks = [
+    { side: -1, dx: 0, dy: 0, vx: 0, vy: 0, held: false },
+    { side: 1, dx: 0, dy: 0, vx: 0, vy: 0, held: false }
+  ];
+  const anchor = (c, g) => ({ x: g.cx + c.side * g.R * 0.58, y: g.cy + g.R * 0.32 });
+  let mood = 'idle', moodT = 0, petT = 0, blinkT = 2.5, maxPull = 0;
+
+  function drawCheekLobe(c, g) {
+    const a = anchor(c, g);
+    const len = Math.hypot(c.dx, c.dy);
+    if (len < 2) return null;
+    const tx = a.x + c.dx, ty = a.y + c.dy;
+    const ang = Math.atan2(ty - g.cy, tx - g.cx);
+    const spread = 0.62;
+    const b1 = { x: g.cx + Math.cos(ang - spread) * g.R * 0.98, y: g.cy + Math.sin(ang - spread) * g.R * 0.98 };
+    const b2 = { x: g.cx + Math.cos(ang + spread) * g.R * 0.98, y: g.cy + Math.sin(ang + spread) * g.R * 0.98 };
+    const tr = Math.max(g.R * 0.2, g.R * 0.3 - len * 0.05);
+    const nx = -(ty - a.y) / len, ny = (tx - a.x) / len;
+    const p1 = { x: tx - nx * tr, y: ty - ny * tr }, p2 = { x: tx + nx * tr, y: ty + ny * tr };
+    const mx = (a.x + tx) / 2, my = (a.y + ty) / 2;
+    const neck = Math.max(0.35, 1 - len / (g.R * 2.2));
+    ctx.beginPath();
+    ctx.moveTo(b1.x, b1.y);
+    const w = 0.25 + neck * 0.55;
+    ctx.quadraticCurveTo(mx + (b1.x - mx) * w, my + (b1.y - my) * w, p1.x, p1.y);
+    ctx.lineTo(p2.x, p2.y);
+    ctx.quadraticCurveTo(mx + (b2.x - mx) * w, my + (b2.y - my) * w, b2.x, b2.y);
+    ctx.closePath();
+    ctx.fill();
+    ctx.beginPath(); ctx.arc(tx, ty, tr, 0, Math.PI * 2); ctx.fill();
+    return { x: tx, y: ty, r: tr };
+  }
+
+  function draw(t) {
+    const g = geo();
+    ctx.clearRect(0, 0, W, H);
+    const skin = '#ffe3cf', hair = '#7a5cc4', blush = '#ff9db3', ink = '#3a2a2a';
+    const pulling = cheeks.some(c => Math.hypot(c.dx, c.dy) > 6);
+    const bob = Math.sin(t * 2) * 2 + (petT > 0 ? Math.sin(petT * 25) * 2 : 0);
+    ctx.save(); ctx.translate(0, bob);
+    ctx.fillStyle = 'rgba(20,17,14,.12)';
+    ctx.beginPath(); ctx.ellipse(g.cx, g.cy + g.R * 1.12, g.R * 0.8, g.R * 0.14, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = hair;
+    ctx.beginPath(); ctx.ellipse(g.cx, g.cy - g.R * 0.05, g.R * 1.08, g.R * 1.05, 0, Math.PI * 0.95, Math.PI * 2.05); ctx.fill();
+    ctx.fillRect(g.cx - g.R * 1.08, g.cy - g.R * 0.05, g.R * 0.3, g.R * 0.75);
+    ctx.fillRect(g.cx + g.R * 0.78, g.cy - g.R * 0.05, g.R * 0.3, g.R * 0.75);
+    ctx.fillStyle = skin;
+    ctx.beginPath(); ctx.arc(g.cx, g.cy, g.R, 0, Math.PI * 2); ctx.fill();
+    const tips = cheeks.map(c => drawCheekLobe(c, g));
+    ctx.fillStyle = hair;
+    ctx.beginPath();
+    ctx.moveTo(g.cx - g.R * 1.0, g.cy - g.R * 0.1);
+    ctx.quadraticCurveTo(g.cx - g.R * 0.9, g.cy - g.R * 1.15, g.cx, g.cy - g.R * 1.08);
+    ctx.quadraticCurveTo(g.cx + g.R * 0.9, g.cy - g.R * 1.15, g.cx + g.R * 1.0, g.cy - g.R * 0.1);
+    ctx.quadraticCurveTo(g.cx + g.R * 0.55, g.cy - g.R * 0.62, g.cx + g.R * 0.2, g.cy - g.R * 0.42);
+    ctx.quadraticCurveTo(g.cx, g.cy - g.R * 0.7, g.cx - g.R * 0.22, g.cy - g.R * 0.4);
+    ctx.quadraticCurveTo(g.cx - g.R * 0.6, g.cy - g.R * 0.65, g.cx - g.R * 1.0, g.cy - g.R * 0.1);
+    ctx.fill();
+    ctx.strokeStyle = hair; ctx.lineWidth = g.R * 0.07; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(g.cx, g.cy - g.R * 1.06);
+    ctx.quadraticCurveTo(g.cx + g.R * 0.25, g.cy - g.R * 1.45 + Math.sin(t * 3) * 3, g.cx + g.R * 0.05, g.cy - g.R * 1.5); ctx.stroke();
+    ctx.fillStyle = blush;
+    cheeks.forEach((c, i) => {
+      const a = anchor(c, g), tp = tips[i];
+      const x = tp ? tp.x : a.x, y = tp ? tp.y : a.y;
+      const k = tier() === 2 ? 0.75 : 0.5;
+      ctx.globalAlpha = k;
+      ctx.beginPath(); ctx.ellipse(x, y, g.R * 0.16, g.R * 0.09, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = 1;
+    });
+    ctx.strokeStyle = ink; ctx.fillStyle = ink; ctx.lineWidth = g.R * 0.055;
+    const ey = g.cy - g.R * 0.02, ex = g.R * 0.36;
+    [-1, 1].forEach(s => {
+      const x = g.cx + s * ex;
+      ctx.beginPath();
+      if (pulling) {
+        ctx.moveTo(x - s * g.R * 0.1, ey - g.R * 0.09); ctx.lineTo(x + s * g.R * 0.06, ey); ctx.lineTo(x - s * g.R * 0.1, ey + g.R * 0.09);
+        ctx.stroke();
+      } else if (mood === 'happy' || petT > 0) {
+        ctx.moveTo(x - g.R * 0.1, ey + g.R * 0.04); ctx.quadraticCurveTo(x, ey - g.R * 0.1, x + g.R * 0.1, ey + g.R * 0.04); ctx.stroke();
+      } else if (blinkT < 0.12) {
+        ctx.moveTo(x - g.R * 0.09, ey); ctx.lineTo(x + g.R * 0.09, ey); ctx.stroke();
+      } else {
+        ctx.beginPath(); ctx.ellipse(x, ey, g.R * 0.075, g.R * 0.11, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x + g.R * 0.025, ey - g.R * 0.04, g.R * 0.028, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = ink;
+      }
+    });
+    ctx.beginPath(); ctx.lineWidth = g.R * 0.045;
+    const my = g.cy + g.R * 0.3;
+    if (pulling) {
+      const w = g.R * (0.22 + Math.min(0.2, Math.hypot(cheeks[0].dx, cheeks[1].dx) / g.R * 0.1));
+      ctx.moveTo(g.cx - w, my);
+      for (let i = 1; i <= 6; i++) ctx.lineTo(g.cx - w + (2 * w * i) / 6, my + (i % 2 ? -1 : 1) * g.R * 0.04);
+      ctx.stroke();
+    } else if (mood === 'happy' || petT > 0 || tier() === 2) {
+      ctx.moveTo(g.cx - g.R * 0.12, my - g.R * 0.02); ctx.quadraticCurveTo(g.cx, my + g.R * 0.14, g.cx + g.R * 0.12, my - g.R * 0.02); ctx.stroke();
+    } else if (mood === 'angry' || tier() === 0) {
+      ctx.moveTo(g.cx - g.R * 0.1, my + g.R * 0.04); ctx.quadraticCurveTo(g.cx, my - g.R * 0.05, g.cx + g.R * 0.1, my + g.R * 0.04); ctx.stroke();
+    } else {
+      ctx.moveTo(g.cx - g.R * 0.08, my); ctx.lineTo(g.cx + g.R * 0.08, my); ctx.stroke();
+    }
+    if (mood === 'angry') {
+      ctx.strokeStyle = '#e8577a'; ctx.lineWidth = 3;
+      const ax = g.cx + g.R * 0.75, ay = g.cy - g.R * 0.8;
+      ctx.beginPath();
+      [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([sx,sy]) => { ctx.moveTo(ax + sx*4, ay + sy*12); ctx.lineTo(ax + sx*4, ay + sy*4); ctx.lineTo(ax + sx*12, ay + sy*4); });
+      ctx.stroke();
+    }
+    if (mood === 'happy' || (petT > 0 && tier() > 0)) {
+      ctx.fillStyle = '#e8577a';
+      const hx = g.cx + g.R * 0.85, hy = g.cy - g.R * 0.85 - (1.2 - moodT) * 20, s = 7;
+      ctx.beginPath(); ctx.moveTo(hx, hy + s);
+      ctx.bezierCurveTo(hx - s*2, hy - s*0.5, hx - s*0.6, hy - s*2, hx, hy - s*0.6);
+      ctx.bezierCurveTo(hx + s*0.6, hy - s*2, hx + s*2, hy - s*0.5, hx, hy + s); ctx.fill();
+    }
+    ctx.restore();
+  }
+  let active = null, downAt = null;
+  function pos(e) { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+  cv.addEventListener('pointerdown', e => {
+    const p = pos(e), g = geo();
+    downAt = { ...p, t: performance.now() };
+    let best = null, bd = g.R * 0.5;
+    cheeks.forEach(c => { const a = anchor(c, g); const d = Math.hypot(p.x - a.x, p.y - a.y); if (d < bd) { bd = d; best = c; } });
+    if (best) {
+      active = best; best.held = true; best.grab = { x: p.x - best.dx, y: p.y - best.dy };
+      maxPull = 0; cv.classList.add('dragging'); cv.setPointerCapture(e.pointerId);
+    }
+  });
+  cv.addEventListener('pointermove', e => {
+    if (!active) return;
+    const p = pos(e), g = geo();
+    let dx = p.x - active.grab.x, dy = p.y - active.grab.y;
+    const len = Math.hypot(dx, dy), lim = g.R * 1.3;
+    if (len > 0) { const k = lim * (1 - Math.exp(-len / lim)) / len; dx *= k; dy *= k; }
+    active.dx = dx; active.dy = dy;
+    maxPull = Math.max(maxPull, Math.hypot(dx, dy));
+  });
+  function release(e) {
+    const g = geo();
+    if (active) {
+      active.held = false; cv.classList.remove('dragging');
+      if (maxPull > g.R * 0.15) {
+        const hard = maxPull > g.R * 0.9;
+        say(hard ? (tier() === 2 ? LINES.hard[2] : pick(LINES.hard.slice(0, 2))) : pick(LINES.pull[tier()]));
+        mood = tier() === 0 || (hard && tier() < 2) ? 'angry' : tier() === 2 ? 'happy' : 'idle'; moodT = 1.2;
+        $('log').innerHTML = `볼 당기기 (Lv.${lv}, ${['10 미만','10~19','20+'][tier()]} 구간 대사): 친밀도 변화 없음`;
+      }
+      active = null;
+      return;
+    }
+    if (downAt && e) {
+      const p = pos(e);
+      const short = performance.now() - downAt.t < 400 && Math.hypot(p.x - downAt.x, p.y - downAt.y) < 10;
+      if (short && Math.hypot(p.x - g.cx, p.y - (g.cy - g.R * 0.55)) < g.R * 0.7) {
+        petT = 0.6; say(pick(LINES.pet[tier()]));
+        $('log').innerHTML = `쓰다듬기 (Lv.${lv} 구간 대사): 친밀도 변화 없음`;
+      }
+    }
+    downAt = null;
+  }
+  cv.addEventListener('pointerup', release);
+  cv.addEventListener('pointercancel', () => release(null));
+  const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let visible = true, running = false;
+  let last = performance.now();
+  function start() { if (running) return; running = true; last = performance.now(); requestAnimationFrame(frame); }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) start(); }).observe(cv);
+  }
+  function frame(now) {
+    if (!visible) { running = false; return; }
+    const dt = Math.min(0.033, (now - last) / 1000); last = now;
+    cheeks.forEach(c => {
+      if (c.held) return;
+      const k = 260, damp = 11;
+      c.vx += (-k * c.dx - damp * c.vx) * dt; c.vy += (-k * c.dy - damp * c.vy) * dt;
+      c.dx += c.vx * dt; c.dy += c.vy * dt;
+      if (Math.abs(c.dx) + Math.abs(c.dy) + Math.abs(c.vx) + Math.abs(c.vy) < 0.3) c.dx = c.dy = c.vx = c.vy = 0;
+    });
+    if (moodT > 0) { moodT -= dt; if (moodT <= 0) mood = 'idle'; }
+    if (petT > 0) petT = Math.max(0, petT - dt);
+    blinkT -= dt; if (blinkT < 0) blinkT = 2 + Math.random() * 3;
+    draw(still ? 0 : now / 1000);
+    requestAnimationFrame(frame);
+  }
+  resize(); renderUI(); start();
+})();
+</script>
+</body>
+</html>

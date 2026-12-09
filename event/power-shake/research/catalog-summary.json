@@ -1,0 +1,103 @@
+{
+  "checked_date": "2026-11-19",
+  "source": "https://apis.roblox.com/developer-products/v2/universes/10766972131/developerproducts?limit=100",
+  "scope": "Public catalog; actual in-game placement and reward calculations unverified",
+  "items": [
+    {
+      "Name": "Gift x2 Training Power",
+      "DeveloperProductId": 78820198,
+      "ProductId": 3715669939,
+      "PriceInRobux": 149,
+      "Description": "Gift the x2 Training Power gamepass to another player (double XP on every pull up).",
+      "IsForSale": true
+    },
+    {
+      "Name": "Throw Power Pack 1",
+      "DeveloperProductId": 80492039,
+      "ProductId": 3721117418,
+      "PriceInRobux": 2,
+      "Description": "+5 Throw Power: your throws go further!",
+      "IsForSale": true
+    },
+    {
+      "Name": "Throw Power Pack 2",
+      "DeveloperProductId": 80492046,
+      "ProductId": 3721117432,
+      "PriceInRobux": 9,
+      "Description": "+30 Throw Power: your throws go further!",
+      "IsForSale": true
+    },
+    {
+      "Name": "Throw Power Pack 3",
+      "DeveloperProductId": 80492048,
+      "ProductId": 3721117452,
+      "PriceInRobux": 39,
+      "Description": "+150 Throw Power: your throws go further!",
+      "IsForSale": true
+    },
+    {
+      "Name": "Throw Power Pack 4",
+      "DeveloperProductId": 80492055,
+      "ProductId": 3721117466,
+      "PriceInRobux": 99,
+      "Description": "+500 Throw Power: your throws go further!",
+      "IsForSale": true
+    },
+    {
+      "Name": "5m of Training",
+      "DeveloperProductId": 81640840,
+      "ProductId": 3728045583,
+      "PriceInRobux": 39,
+      "Description": "Instantly get the strength of 5 minutes of training!",
+      "IsForSale": true
+    },
+    {
+      "Name": "15m of Training",
+      "DeveloperProductId": 81640841,
+      "ProductId": 3728045585,
+      "PriceInRobux": 99,
+      "Description": "Instantly get the strength of 15 minutes of training!",
+      "IsForSale": true
+    },
+    {
+      "Name": "30m of Training",
+      "DeveloperProductId": 81640843,
+      "ProductId": 3728045588,
+      "PriceInRobux": 179,
+      "Description": "Instantly get the strength of 30 minutes of training!",
+      "IsForSale": true
+    },
+    {
+      "Name": "2m Training Pack",
+      "DeveloperProductId": 81810550,
+      "ProductId": 3728547759,
+      "PriceInRobux": 39,
+      "Description": "Instantly get the strength of 2 minutes of training!",
+      "IsForSale": true
+    },
+    {
+      "Name": "5m Training Pack",
+      "DeveloperProductId": 81810552,
+      "ProductId": 3728547761,
+      "PriceInRobux": 99,
+      "Description": "Instantly get the strength of 5 minutes of training!",
+      "IsForSale": true
+    },
+    {
+      "Name": "15m Training Pack",
+      "DeveloperProductId": 81810554,
+      "ProductId": 3728547765,
+      "PriceInRobux": 179,
+      "Description": "Instantly get the strength of 15 minutes of training!",
+      "IsForSale": true
+    },
+    {
+      "Name": "2x Training Boost (30s)",
+      "DeveloperProductId": 82383404,
+      "ProductId": 3730449066,
+      "PriceInRobux": 49,
+      "Description": "",
+      "IsForSale": true
+    }
+  ]
+}

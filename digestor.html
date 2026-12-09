@@ -16,17 +16,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@700&display=swap" rel="stylesheet">
 <style>
-/* Hallmark · reworded "155,469" to "218,741", "1,217" to "1,608" · kept · Stove 출시, 2026-11-03 재집계 */
-/* Hallmark · shape: Workbench · genre: playful · theme: Werkstatt (deal 3/3, seed 7a25·a181b94c·2026-11-02·r0) · redesign: full
- * hero: Stage · nav: edge-aligned, name left, links and the resume button right, details menu under 60rem · footer: ink contact band and colophon · imagery: the product (real Digestor game screens, in colour) · signature: the play-order wall of real Digestor screens in ruled plates, with the server cell inked in the authority flow · werkstatt: putty
- * axes: mid/geometric-sans/cool · posture: full-palette · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V3 · weakest: V, the detail pages share one locked system by design; this one leads with its real screens and a weekly commit chart the other pages lack */
-/* Hallmark · answered F4 · the ink contact band inverts the one primary to putty, Werkstatt's own control rule for an ink band */
-/* Hallmark · dropped https://cdn.tailwindcss.com, .rise, barlabels, bartable, 07-1307-2708-1008-2409-0709-2110-05, 07-134107-209207-279108-0311608-105108-173408-249108-3111109-0712709-149009-2111209-288910-0513310-123907-15 · Tailwind CDN and the scroll-in entrance motion are gone (FINAL-PLAN 11), and every week label now sits under its own bar in #bars instead of every other week in #barlabels, and each bar carries its own week and count label so the screen-reader copy in #bartable is no longer needed */
-/* Hallmark · reworded "보스 그로기 — 팀이 딜 창을 만든다" to "보스 그로기: 팀이 딜 창을 만든다" · 19 names the em dash inside the Digestor heading */
-/* Theme notes (not hallmark gates, 기록용): game art stays in colour, Werkstatt mono photo rule set aside because the Digestor screenshots are the work itself; nothing on this page moves, the weekly commit tips are plain CSS hover and focus with every value also printed under each bar */
 /* == SHARED v1 == */
-/* 공통 블록: 4페이지가 바이트 그대로 붙인다. 근거 theme.mjs scaffold werkstatt (putty). 수정은 코디네이터 ask 후 시스템 워커만. */
+/* 공통 블록 */
 :root {
   color-scheme: light;
   --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
@@ -47,8 +38,7 @@
   --color-status-released: oklch(50% 0.19 31); --color-status-released-ink: oklch(96% 0.012 82);
   --color-status-dev: oklch(85% 0.165 92); --color-status-dev-ink: oklch(18% 0.008 60);
   --font-display: "Jost", "Pretendard", "Apple SD Gothic Neo", sans-serif; --font-body: "Pretendard", "Apple SD Gothic Neo", system-ui, sans-serif;
-  --font-code: ui-monospace, "SF Mono", Menlo, monospace; /* taste-skill-ignore: <code> 안의 실제 클래스명 전용 토큰 */
-  --weight-body: 400; --weight-strong: 700; --display-weight: 700; --tracking-display: -0.005em;
+  --font-code: ui-monospace, "SF Mono", Menlo, monospace;   --weight-body: 400; --weight-strong: 700; --display-weight: 700; --tracking-display: -0.005em;
   --radius-card: 0; --radius-pill: 0; --rule-bar: 2px; --rule-box: 3px;
   --shadow-card: none;
 }

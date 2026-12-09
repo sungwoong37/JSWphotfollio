@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>운빨존많겜 과금 분석 · 장성웅</title>
+<meta name="description" content="운빨존많겜의 과금 상품을 조사해 종류별로 나누고, 판 결과를 바꾸지 않는 과금 아이디어 3개를 정리했다.">
+<meta property="og:title" content="운빨존많겜 과금 분석 · 장성웅">
+<meta property="og:description" content="운빨존많겜의 과금 상품을 조사해 종류별로 나누고, 판 결과를 바꾸지 않는 과금 아이디어 3개를 정리했다.">
+<meta property="og:type" content="article">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@700&display=swap" rel="stylesheet">
+<style>
+/* == SHARED v1 == */
+
+:root {
+  color-scheme: light;
+  --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.9375rem; --text-md: 1.0625rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 3vw + 1rem, 3.5rem); --text-display: clamp(2.5rem, 4vw + 1rem, 4.5rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --text-contact: clamp(1.25rem, 2.5vw + 0.5rem, 2.441rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --nav-h: 64px; --control-h: 48px; --control-min: 44px; --measure: 65ch;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300;
+  --color-paper: oklch(84% 0.024 82); --color-paper-2: oklch(79.5% 0.028 80); --color-paper-3: oklch(89.5% 0.018 84);
+  --color-ink: oklch(18% 0.008 60); --color-ink-2: oklch(27% 0.01 60); --color-muted: oklch(39% 0.014 62);
+  --color-rule: oklch(18% 0.008 60); --color-rule-soft: oklch(79.5% 0.028 80);
+  --color-accent: oklch(46% 0.2 264); --color-accent-2-deep: oklch(50% 0.19 31); --color-accent-3: oklch(85% 0.165 92);
+  --color-accent-ink: oklch(96% 0.012 82); --color-focus: oklch(46% 0.2 264);
+  --color-band-ink: oklch(18% 0.008 60); --color-band-text: oklch(84% 0.024 82); --color-band-muted: oklch(79.5% 0.028 80); --color-band-focus: oklch(84% 0.024 82);
+  --color-status-released: oklch(50% 0.19 31); --color-status-released-ink: oklch(96% 0.012 82);
+  --color-status-dev: oklch(85% 0.165 92); --color-status-dev-ink: oklch(18% 0.008 60);
+  --font-display: "Jost", "Pretendard", "Apple SD Gothic Neo", sans-serif; --font-body: "Pretendard", "Apple SD Gothic Neo", system-ui, sans-serif;
+  --font-code: ui-monospace, "SF Mono", Menlo, monospace;   --weight-body: 400; --weight-strong: 700; --display-weight: 700; --tracking-display: -0.005em;
+  --radius-card: 0; --radius-pill: 0; --rule-bar: 2px; --rule-box: 3px;
+  --shadow-card: none;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scrollbar-color: var(--color-muted) var(--color-paper); scroll-padding-top: calc(var(--nav-h) + var(--space-lg)); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-weight: var(--weight-body); font-size: var(--text-md); line-height: 1.6; word-break: keep-all; -webkit-font-smoothing: antialiased; caret-color: var(--color-accent); }
+::selection { background: var(--color-accent-3); color: var(--color-ink); }
+:focus-visible { outline: var(--rule-bar) solid var(--color-focus); outline-offset: var(--rule-bar); }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight); font-synthesis: none; letter-spacing: var(--tracking-display); line-height: 1.1; text-transform: uppercase; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h1 { max-width: 20ch; font-size: var(--text-display); }
+h2 { max-width: 30ch; font-size: var(--text-section); }
+h3 { max-width: 40ch; font-size: var(--text-title); line-height: 1.2; }
+h4, h5, h6 { margin: 0; font-size: var(--text-md); font-weight: var(--weight-strong); }
+p { margin: 0; text-wrap: pretty; }
+p:not([class]) { max-width: var(--measure); }
+.lead { font-size: var(--text-lead); line-height: 1.5; max-width: 52ch; }
+.muted { color: var(--color-muted); }
+strong, b { font-weight: var(--weight-strong); }
+ul, ol, dl, dd, figure, blockquote { margin: 0; }
+ul, ol { padding: 0; }
+img, video, canvas { max-width: 100%; height: auto; display: block; }
+svg { display: block; }
+[hidden] { display: none !important; }
+button, input, select, textarea { font: inherit; color: inherit; }
+code { font-family: var(--font-code); font-size: 0.9em; overflow-wrap: break-word; }
+.num { font-variant-numeric: tabular-nums; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: var(--space-md); top: var(--space-xs); z-index: var(--z-sticky-nav); padding: var(--space-sm) var(--space-md); background: var(--color-ink); color: var(--color-paper); transform: translateY(-200%); }
+.skip:focus-visible { transform: none; }
+
+.container { width: 100%; max-width: var(--container); margin-left: auto; margin-right: auto; padding-left: var(--gutter); padding-right: var(--gutter); }
+.g12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap-columns); }
+.c-4 { grid-column: span 4; } .c-5 { grid-column: span 5; } .c-6 { grid-column: span 6; } .c-7 { grid-column: span 7; } .c-8 { grid-column: span 8; } .c-12 { grid-column: 1 / -1; }
+.section { padding-top: var(--section-gap-s); padding-bottom: var(--section-gap-s); }
+.ruled { border-block: var(--rule-box) solid var(--color-rule); }
+
+a { color: inherit; text-decoration-line: underline; text-decoration-thickness: var(--rule-bar); text-decoration-color: var(--color-accent); text-underline-offset: 0.22em; }
+a:hover { text-decoration-thickness: var(--rule-box); }
+a:active { color: var(--color-ink-2); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: var(--control-h); padding: var(--space-sm) var(--space-lg); border: var(--rule-bar) solid var(--color-ink); border-radius: 0; background: transparent; color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-sm); font-weight: var(--weight-strong); line-height: 1.2; text-decoration: none; white-space: nowrap; cursor: pointer; }
+.btn:hover { background: var(--color-paper-3); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; transform: none; }
+.btn--primary { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
+.btn--primary:hover { background: var(--color-ink-2); border-color: var(--color-ink-2); }
+.actions { display: flex; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; gap: var(--space-sm); }
+
+.nav { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper); border-bottom: var(--rule-bar) solid var(--color-rule); }
+.nav__in { display: flex; align-items: center; gap: var(--space-lg); min-height: var(--nav-h); }
+.nav__brand { font-family: var(--font-display); font-size: var(--text-lg); font-weight: var(--display-weight); text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; min-height: var(--control-min); }
+.nav__links { display: flex; align-items: center; gap: var(--space-lg); margin: 0 0 0 auto; list-style: none; }
+.nav__links a, .nav__menu a { display: inline-flex; align-items: center; min-height: var(--control-min); font-size: var(--text-sm); font-weight: var(--weight-strong); text-decoration-color: transparent; white-space: nowrap; }
+.nav__links a:hover, .nav__menu a:hover, .nav a[aria-current="page"] { text-decoration-color: var(--color-accent); }
+.nav__cta { flex-shrink: 0; }
+.nav__menu { display: none; }
+.nav__menu > summary { display: inline-flex; align-items: center; min-height: var(--control-min); padding: 0 var(--space-md); border: var(--rule-bar) solid var(--color-ink); font-size: var(--text-sm); font-weight: var(--weight-strong); list-style: none; cursor: pointer; white-space: nowrap; }
+.nav__menu > summary::-webkit-details-marker { display: none; }
+.nav__menu > summary:hover { background: var(--color-paper-3); }
+.nav__menu > summary:active { transform: translateY(1px); }
+.nav__menu[open] > summary { background: var(--color-ink); color: var(--color-paper); }
+.nav__menu ul { position: absolute; left: 0; right: 0; top: 100%; display: grid; gap: var(--space-2xs); padding: var(--space-sm) var(--gutter) var(--space-lg); list-style: none; background: var(--color-paper); border-bottom: var(--rule-box) solid var(--color-rule); }
+.nav__menu a { min-height: var(--control-h); font-size: var(--text-md); }
+.nav__menu:not([open]) > ul { display: none; }
+
+.table-scroll { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; border-block: var(--rule-box) solid var(--color-rule); font-variant-numeric: tabular-nums; }
+.table caption { caption-side: bottom; padding: var(--space-sm) 0 0; text-align: left; font-size: var(--text-sm); color: var(--color-muted); }
+.table th, .table td { padding: var(--space-sm) var(--space-md); text-align: left; vertical-align: top; }
+.table thead th { border-bottom: var(--rule-bar) solid var(--color-rule); font-size: var(--text-sm); font-weight: var(--weight-strong); }
+.table tbody th { font-size: var(--text-sm); font-weight: var(--weight-strong); }
+.table tbody tr + tr > * { border-top: var(--rule-bar) solid var(--color-rule-soft); }
+.table tfoot > tr > * { border-top: var(--rule-bar) solid var(--color-rule); font-weight: var(--weight-strong); }
+.table .num, .table td.num { text-align: right; }
+
+.chip { display: inline-flex; align-items: center; padding: var(--space-xs) var(--space-sm); border: var(--rule-bar) solid var(--color-ink); background: transparent; color: var(--color-ink); font-size: var(--text-sm); font-weight: var(--weight-strong); line-height: 1.2; white-space: nowrap; }
+.chip--released { background: var(--color-status-released); color: var(--color-status-released-ink); }
+.chip--dev { background: var(--color-status-dev); color: var(--color-status-dev-ink); }
+
+.band { padding-top: var(--section-gap-s); padding-bottom: var(--section-gap-s); }
+.band--paper { background: var(--color-paper-2); }
+.band--ink { background: var(--color-band-ink); color: var(--color-band-text); }
+.band--ink .muted, .band--ink .table caption { color: var(--color-band-muted); }
+.band--ink a { text-decoration-color: var(--color-band-text); }
+.band--ink a:active { color: var(--color-band-muted); }
+.band--ink :focus-visible { outline-color: var(--color-band-focus); }
+.band--ink ::selection { background: var(--color-accent-3); color: var(--color-ink); }
+.band--ink .btn { border-color: var(--color-band-text); color: var(--color-band-text); }
+.band--ink .btn:hover { background: var(--color-ink-2); }
+.band--ink .btn--primary { background: var(--color-band-text); border-color: var(--color-band-text); color: var(--color-band-ink); }
+.band--ink .btn--primary:hover { background: var(--color-paper-3); border-color: var(--color-paper-3); }
+.band--ink .table, .band--ink .table thead th, .band--ink .table tfoot > tr > * { border-color: var(--color-band-text); }
+
+.contact__grid { row-gap: var(--space-xl); }
+.contact__grid h2 { margin-bottom: var(--space-md); }
+.contact__lines { display: grid; gap: var(--space-md); }
+.contact__lines dt { font-size: var(--text-sm); color: var(--color-band-muted); }
+.contact__big { font-family: var(--font-display); font-size: var(--text-contact); font-weight: var(--display-weight); line-height: 1.15; overflow-wrap: break-word; min-width: 0; }
+.contact__more { display: grid; gap: var(--space-2xs); list-style: none; }
+.contact__more a { display: inline-flex; align-items: center; min-height: var(--control-min); }
+
+.colophon { padding-top: var(--space-lg); padding-bottom: var(--space-xl); }
+.colophon__line { display: flex; flex-wrap: wrap; column-gap: var(--space-lg); row-gap: var(--space-2xs); max-width: none; font-size: var(--text-sm); color: var(--color-muted); }
+
+.plate { min-width: 0; border: var(--rule-bar) solid var(--color-rule); background: var(--color-paper-3); }
+.plate > img, .plate > canvas { width: 100%; height: auto; aspect-ratio: var(--plate-ratio, auto); object-fit: cover; }
+.plate > figcaption { padding: var(--space-sm) var(--space-md); border-top: var(--rule-bar) solid var(--color-rule); font-size: var(--text-sm); color: var(--color-muted); }
+.plate-grid { --plate-ratio: 16 / 10; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--rule-box); padding: var(--rule-box); background: var(--color-rule); }
+.plate-grid > .plate { border: 0; }
+
+h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule-box); margin-top: var(--space-sm); background: currentColor; transform-origin: left center; }
+.js h2.rule-in::after { transform: scaleX(0); transition: transform 0.9s var(--ease-out) 0.15s; }
+.js h2.rule-in.is-in::after { transform: scaleX(1); }
+.js .rise { opacity: 0; transform: translateY(20px); transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out); transition-delay: var(--rise-delay, 0ms); }
+.js .rise.is-in { opacity: 1; transform: none; }
+.plate { transition: transform 0.35s var(--ease-out); }
+@media (hover: hover) { .plate:hover { transform: translateY(-4px); } }
+
+@media (max-width: 60rem) {
+  :root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; }
+  .g12 > * { grid-column: 1 / -1; }
+  .nav__links { display: none; }
+  .nav__menu { display: block; }
+  .nav__cta { margin-left: auto; padding-left: var(--space-md); padding-right: var(--space-md); }
+  .table--stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .table--stack, .table--stack tbody, .table--stack tfoot, .table--stack tr, .table--stack th, .table--stack td { display: block; width: 100%; }
+  .table--stack tbody tr + tr > * { border-top: 0; }
+  .table--stack tr + tr { border-top: var(--rule-bar) solid var(--color-rule); }
+  .table--stack tbody th { padding-top: var(--space-md); font-size: var(--text-md); }
+  .table--stack caption { display: block; }
+  .table--stack td { display: grid; grid-template-columns: minmax(0, 8rem) minmax(0, 1fr); justify-items: start; align-items: start; gap: var(--space-md); padding-top: var(--space-xs); padding-bottom: var(--space-xs); }
+  .table--stack td::before { content: attr(data-label); font-size: var(--text-sm); font-weight: var(--weight-strong); color: var(--color-muted); }
+  .band--ink .table--stack td::before { color: var(--color-band-muted); }
+  .table--stack .num, .table--stack td.num { text-align: left; }
+}
+@media (max-width: 40rem) {
+  :root { --gutter: 16px; --section-gap-s: 56px; --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 16px; }
+  .plate-grid--fold { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *:not(.keep-motion), *:not(.keep-motion)::before, *:not(.keep-motion)::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .btn:active, .nav__menu > summary:active { transform: none; }
+  .js .rise, .js h2.rule-in::after, .plate:hover { opacity: 1; transform: none; }
+}
+/* == /SHARED == */
+.an-head { padding-top: var(--space-xl); padding-bottom: var(--space-2xl); border-bottom: var(--rule-box) solid var(--color-rule); }
+.an-head__in { display: grid; gap: var(--space-lg); justify-items: start; }
+.an-head h1 { max-width: 22ch; font-size: var(--text-display-s); }
+.an-back { display: inline-flex; align-items: center; min-height: var(--control-min); font-size: var(--text-sm); font-weight: var(--weight-strong); }
+.an-meta { display: flex; flex-wrap: wrap; column-gap: var(--space-lg); row-gap: var(--space-2xs); font-size: var(--text-sm); color: var(--color-muted); }
+.an-toc { display: flex; flex-wrap: wrap; column-gap: var(--space-lg); row-gap: var(--space-2xs); list-style: none; font-size: var(--text-sm); font-weight: var(--weight-strong); }
+.an-toc a { display: inline-flex; align-items: center; min-height: var(--control-min); }
+.an-doc { padding-top: var(--space-2xl); padding-bottom: var(--section-gap-s); }
+.an-doc__in { display: grid; gap: var(--space-3xl); max-width: 64rem; }
+.an-sec { display: grid; gap: var(--space-lg); min-width: 0; align-content: start; }
+.an-sec > * { min-width: 0; }
+.an-sec h2 { font-size: var(--text-2xl); max-width: none; }
+.an-sec h3 { padding-top: var(--space-md); }
+.an-part { display: grid; gap: var(--space-md); padding-top: var(--space-xl); border-top: var(--rule-box) solid var(--color-rule); }
+.an-part h2 { font-size: var(--text-section); max-width: 24ch; }
+.an-list { display: grid; gap: var(--space-xs); padding-left: var(--space-lg); max-width: var(--measure); }
+.an-list > li { padding-left: var(--space-2xs); }
+.an-box { display: grid; gap: var(--space-sm); padding: var(--space-lg); border: var(--rule-box) solid var(--color-rule); max-width: 52rem; }
+.an-box p { max-width: none; }
+.an-note { font-size: var(--text-sm); color: var(--color-muted); }
+.an-flag { font-size: var(--text-sm); font-weight: var(--weight-strong); color: var(--color-muted); }
+.an-cite { font-size: var(--text-xs); white-space: nowrap; }
+@media (min-width: 60.0625rem) {
+  .an-wide { min-width: 40rem; }
+  .an-xwide { min-width: 52rem; }
+}
+.an-src { display: grid; gap: var(--space-sm); list-style: none; font-size: var(--text-sm); max-width: none; }
+.an-src a { overflow-wrap: anywhere; }
+.an-src b { display: inline-block; min-width: 3em; }
+.an-chart { display: grid; gap: var(--space-sm); min-width: 0; }
+.an-chart svg { width: 100%; height: auto; font-family: var(--font-body); }
+.an-chart > svg { max-width: 42rem; }
+.an-chart figcaption { font-size: var(--text-sm); color: var(--color-muted); max-width: var(--measure); }
+.an-chart h3 { padding-top: 0; font-size: var(--text-lg); }
+.an-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl); }
+.an-legend { display: flex; flex-wrap: wrap; column-gap: var(--space-lg); row-gap: var(--space-xs); list-style: none; font-size: var(--text-sm); }
+.an-legend li { display: inline-flex; align-items: center; gap: var(--space-xs); }
+.an-legend svg { width: 36px; height: 12px; }
+.ch-grid { stroke: var(--color-rule-soft); stroke-width: 2; }
+.ch-axis { fill: var(--color-muted); font-size: 12px; }
+.ch-lab { fill: var(--color-ink); font-size: 12px; font-weight: var(--weight-strong); }
+.ch-mark { stroke: var(--color-muted); stroke-width: 2; stroke-dasharray: 3 3; }
+.ch-marklab { fill: var(--color-muted); font-size: 11px; }
+.ch-s { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.ch-s--a { stroke: var(--color-ink); stroke-width: 3; }
+.ch-s--b { stroke: var(--color-ink); stroke-width: 2; stroke-dasharray: 7 4; }
+.ch-s--c { stroke: var(--color-muted); stroke-width: 2; stroke-dasharray: 1 5; }
+.ch-s--d { stroke: var(--color-muted); stroke-width: 2; stroke-dasharray: 12 5; }
+.ch-dash { stroke-dasharray: 7 5; }
+.ch-p--a { fill: var(--color-ink); }
+.ch-p--b { fill: var(--color-paper); stroke: var(--color-ink); stroke-width: 2; }
+.ch-p--c { fill: var(--color-paper); stroke: var(--color-muted); stroke-width: 2; }
+.ch-p--d { fill: var(--color-muted); }
+.an-fig { margin: 0; }
+@media (max-width: 60rem) {
+  .an-charts { grid-template-columns: minmax(0, 1fr); }
+  .an-stack-top td { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#top">본문으로 건너뛰기</a>
+<nav id="nav" class="nav" aria-label="주 메뉴">
+  <div class="nav__in container">
+    <a class="nav__brand" href="../index.html">장성웅</a>
+    <ul class="nav__links">
+      <li><a href="../index.html">포트폴리오</a></li>
+      <li><a href="../works.html">전체 목록</a></li>
+    </ul>
+    <a class="btn btn--primary nav__cta" href="../resume.pdf" target="_blank" rel="noopener">이력서 PDF</a>
+    <details class="nav__menu">
+      <summary>메뉴</summary>
+      <ul>
+        <li><a href="../index.html">포트폴리오</a></li>
+        <li><a href="../works.html">전체 목록</a></li>
+      </ul>
+    </details>
+  </div>
+</nav>
+<main id="top">
+  <header class="an-head">
+    <div class="container an-head__in">
+      <a class="an-back" href="../works.html">← 전체 목록</a>
+      <h1>운빨존많겜 과금 분석</h1>
+      <p class="an-meta"><span><time datetime="2026-10-29">2026-10-29</time></span><span>작성 장성웅</span></p>
+    </div>
+  </header>
+  <div class="an-doc">
+    <div class="container">
+      <div class="an-doc__in">
+        <section class="an-sec" aria-labelledby="intro-h">
+          <h2 id="intro-h" class="visually-hidden">개요</h2>
+          <p class="lead">운빨존많겜에 어떤 과금 상품이 있는지 조사해 종류별로 나누고, 과금 아이디어를 정리했다. 대상은 111퍼센트가 2024년 5월에 출시한 2인 협동 랜덤 디펜스다.</p>
+          <ul class="an-list">
+            <li>이전 분석: <a href="data-mobileindex.html">모바일인덱스 매출 순위 분석과 분석 게임 선정</a></li>
+            <li>출처는 [S번호]로 표시했다. 목록은 맨 아래에 있고, 모두 2026-10-29에 접속했다.</li>
+            <li><span class="an-flag">[미확인]</span>은 공개 자료로 확인하지 못한 것, <span class="an-flag">[추정]</span>은 내가 추론한 것, <span class="an-flag">[커뮤니티]</span>는 이용자 글이 출처인 것이다.</li>
+            <li>조사 한계: 구글플레이·앱스토어 상품 페이지를 직접 열어 확인하지 못했다. 그래서 가격은 공략 글과 검색 요약으로 확인한 과거 시점 값이다. 현재 가격은 게임 안 상점을 캡처해서 다시 확인해야 한다.</li>
+          </ul>
+        </section>
+
+        <section class="an-sec" aria-labelledby="sum-h">
+          <h2 id="sum-h">한눈에 보기</h2>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="요약 표">
+            <table class="table table--stack an-stack-top an-wide">
+              <thead><tr><th scope="col">항목</th><th scope="col">내용</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">게임</th><td data-label="내용"><span>운빨존많겜 (해외명 Lucky Defense). 코인으로 영웅을 무작위 소환하고 합성해서 몬스터를 막는 2인 협동 디펜스<a class="an-cite" href="#s1">[S1]</a><a class="an-cite" href="#s8">[S8]</a></span></td></tr>
+                <tr><th scope="row">출시</th><td data-label="내용"><span>2024-05-23<a class="an-cite" href="#s1">[S1]</a>. 2025-05-20 1주년 업데이트로 신화보다 위인 '불멸' 등급이 추가됐다<a class="an-cite" href="#s9">[S9]</a></span></td></tr>
+                <tr><th scope="row">매출 순위</th><td data-label="내용"><span>9/3 G15·A7 → 9/17 G11·A5 → 10/1 G10·A7 → 10/29 G11·A6 (모바일인덱스 실시간 순위. G = 구글, A = 앱스토어). 4개 시점 모두 앱스토어 TOP7</span></td></tr>
+                <tr><th scope="row">과금 구조</th><td data-label="내용"><span><strong>편의 뱃지(VIP/VVIP) → 사냥패스 → 성장 패키지 → 다이아와 확률형 뽑기</strong> 순서로 단계가 올라간다</span></td></tr>
+                <tr><th scope="row">가장 큰 이슈</th><td data-label="내용"><span>2026-02-05 펫·룬 뽑기 확률 편향 오류를 인정했다<a class="an-cite" href="#s11">[S11]</a><a class="an-cite" href="#s12">[S12]</a>. 2026-02-13 한국게임이용자협회가 공정위·게임위에 신고했다<a class="an-cite" href="#s13">[S13]</a></span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="an-sec" aria-labelledby="list-h">
+          <h2 id="list-h">과금 상품 목록</h2>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="과금 상품 표">
+            <table class="table table--stack an-stack-top an-xwide">
+              <thead><tr><th scope="col">상품</th><th scope="col">가격</th><th scope="col">구성</th><th scope="col">확인 수준</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">VVIP 뱃지</th><td data-label="가격"><span>17,000원<a class="an-cite" href="#s6">[S6]</a><a class="an-cite" href="#s18">[S18]</a></span></td><td data-label="구성"><span>2배속 + 광고 제거<a class="an-cite" href="#s1">[S1]</a>. 보석 2만 개 지급<a class="an-cite" href="#s18">[S18]</a>. 커뮤니티에서는 "월정액, 하루 약 600원"으로 계산한다<a class="an-cite" href="#s5">[S5]</a></span></td><td data-label="확인 수준"><span>가격 2개 출처 일치 (2024~2025 초 글)</span></td></tr>
+                <tr><th scope="row">VIP 뱃지</th><td data-label="가격"><span>6,600원<a class="an-cite" href="#s6">[S6]</a><a class="an-cite" href="#s19">[S19]</a></span></td><td data-label="구성"><span>"다이아 효율이 좋아 불멸석 사기 좋다"는 평가<a class="an-cite" href="#s7">[S7]</a>. 정확한 구성은 <span class="an-flag">[미확인]</span></span></td><td data-label="확인 수준"><span>가격 2개 출처 일치</span></td></tr>
+                <tr><th scope="row">사냥패스</th><td data-label="가격"><span>12,000원 <span class="an-flag">[미확인]</span><a class="an-cite" href="#s6">[S6]</a></span></td><td data-label="구성"><span>잘 안 나오는 열쇠 37개<a class="an-cite" href="#s7">[S7]</a>, 신화석. 에너지 배수와 같이 쓰면 약 2.5일마다 다시 살 수 있다는 글이 있다<a class="an-cite" href="#s5">[S5]</a></span></td><td data-label="확인 수준"><span>구성은 커뮤니티, 가격은 출처 1개(원문 미열람)</span></td></tr>
+                <tr><th scope="row">에너지 3배 (배수팩)</th><td data-label="가격"><span><span class="an-flag">[미확인]</span></span></td><td data-label="구성"><span>기간 제한 없이 계속 쓰고 피로도를 약 50% 줄인다는 설명<a class="an-cite" href="#s5">[S5]</a></span></td><td data-label="확인 수준"><span>커뮤니티</span></td></tr>
+                <tr><th scope="row">츄르팩, 보물 오픈 패키지</th><td data-label="가격"><span><span class="an-flag">[미확인]</span></span></td><td data-label="구성"><span>성장 재화 패키지<a class="an-cite" href="#s5">[S5]</a></span></td><td data-label="확인 수준"><span>커뮤니티</span></td></tr>
+                <tr><th scope="row">월간 한정팩, 월간/주간 상품, 돌파</th><td data-label="가격"><span><span class="an-flag">[미확인]</span></span></td><td data-label="구성"><span>중·고과금 성장용<a class="an-cite" href="#s4">[S4]</a></span></td><td data-label="확인 수준"><span>커뮤니티</span></td></tr>
+                <tr><th scope="row">다이아 직접 구매</th><td data-label="가격"><span><span class="an-flag">[미확인]</span></span></td><td data-label="구성"><span>다이아는 이벤트·길드·도전 모드 상점 말고는 주로 과금으로 얻는다. 길드 코인과 1:1이다<a class="an-cite" href="#s5">[S5]</a></span></td><td data-label="확인 수준"><span>커뮤니티</span></td></tr>
+                <tr><th scope="row">이벤트 한정 패키지</th><td data-label="가격"><span>예: 사생대회 희망 패키지 6,600원 (2025-01-15~19)</span></td><td data-label="구성"><span>구매하면 전용 프로필을 준다<a class="an-cite" href="#s1">[S1]</a></span></td><td data-label="확인 수준"><span>확인</span></td></tr>
+                <tr><th scope="row">확률형 뽑기</th><td data-label="가격"><span>재화로 진행</span></td><td data-label="구성"><span>펫(배터리), 룬(룬 스톤), 영웅·유물. 펫은 등급을 먼저 정하고 그 등급 안에서 펫을 고르는 2단계 구조다<a class="an-cite" href="#s11">[S11]</a>. 이용자협회는 제단·유물·피규어에도 의혹을 제기했다<a class="an-cite" href="#s13">[S13]</a></span></td><td data-label="확인 수준"><span>확인</span></td></tr>
+                <tr><th scope="row">스킨</th><td data-label="가격"><span>판매 여부 <span class="an-flag">[미확인]</span></span></td><td data-label="구성"><span>업데이트로 신규 스킨이 추가됐다(예: 빵 블롭)<a class="an-cite" href="#s14">[S14]</a></span></td><td data-label="확인 수준"><span>확인 (판매 방식은 미확인)</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>과금 외 수익</h3>
+          <ul class="an-list">
+            <li>광고 시청 보상: 무과금 이용자가 재화를 얻는 경로다<a class="an-cite" href="#s4">[S4]</a>. VVIP를 사면 광고가 사라진다<a class="an-cite" href="#s1">[S1]</a>.</li>
+            <li>오프라인 콜라보: 해태 바밤바·과자 4종, 농심켈로그 기획팩에 다이아·한정 스킨·프로필 쿠폰을 넣었다<a class="an-cite" href="#s1">[S1]</a>. 스타필드 팝업에서는 굿즈를 사면 한정 스킨 쿠폰을 줬다(2025-04~06)<a class="an-cite" href="#s15">[S15]</a>.</li>
+          </ul>
+          <h3>과금 수준별 추천 구매 (커뮤니티 글 1개<a class="an-cite" href="#s4">[S4]</a> 기준, 2025-05)</h3>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="과금 수준별 추천 표">
+            <table class="table table--stack">
+              <thead><tr><th scope="col">수준</th><th scope="col">추천 구매</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">무과금</th><td data-label="추천 구매"><span>일일 상점, 광고 보기, 무료 열쇠</span></td></tr>
+                <tr><th scope="row">소과금</th><td data-label="추천 구매"><span>VVIP, 사냥패스</span></td></tr>
+                <tr><th scope="row">중과금</th><td data-label="추천 구매"><span>+ 배수팩, 츄르팩, 월간 한정팩</span></td></tr>
+                <tr><th scope="row">고과금</th><td data-label="추천 구매"><span>+ 돌파, 월간·주간 상품</span></td></tr>
+                <tr><th scope="row">최고과금</th><td data-label="추천 구매"><span>+ 다이아 직접 구매</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>나무위키에도 "현질은 사냥 패스 + VVIP, 에너지 3배수 정도로 해두는 걸 추천"이라고 적혀 있다<a class="an-cite" href="#s1">[S1]</a>.</p>
+        </section>
+
+        <section class="an-sec" aria-labelledby="type-h">
+          <h2 id="type-h">과금 종류 분류</h2>
+          <p>상품을 무엇을 주는가와 어떻게 파는가, 두 기준으로 나눴다.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="과금 종류 분류 표">
+            <table class="table table--stack an-xwide">
+              <thead><tr><th scope="col">무엇을 주는가 / 어떻게 파는가</th><th scope="col">상시</th><th scope="col">기간 한정</th><th scope="col">반복 구매</th><th scope="col">기간형 뱃지</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">시간·편의 (배속, 광고 제거)</th><td data-label="상시" class="muted"><span>-</span></td><td data-label="기간 한정" class="muted"><span>-</span></td><td data-label="반복 구매" class="muted"><span>-</span></td><td data-label="기간형 뱃지"><span>VVIP</span></td></tr>
+                <tr><th scope="row">진행 속도 (에너지, 보상 배수)</th><td data-label="상시"><span>에너지 3배</span></td><td data-label="기간 한정" class="muted"><span>-</span></td><td data-label="반복 구매" class="muted"><span>-</span></td><td data-label="기간형 뱃지" class="muted"><span>-</span></td></tr>
+                <tr><th scope="row">성장 재화 (열쇠, 신화석, 츄르, 다이아)</th><td data-label="상시"><span>다이아, 츄르팩</span></td><td data-label="기간 한정"><span>월간 한정팩, 돌파</span></td><td data-label="반복 구매"><span>사냥패스</span></td><td data-label="기간형 뱃지"><span>VIP</span></td></tr>
+                <tr><th scope="row">확률형</th><td data-label="상시"><span>펫·룬·영웅·유물 뽑기</span></td><td data-label="기간 한정" class="muted"><span>-</span></td><td data-label="반복 구매" class="muted"><span>-</span></td><td data-label="기간형 뱃지" class="muted"><span>-</span></td></tr>
+                <tr><th scope="row">표현 (프로필, 스킨)</th><td data-label="상시" class="muted"><span>-</span></td><td data-label="기간 한정"><span>이벤트 패키지, 콜라보 쿠폰</span></td><td data-label="반복 구매" class="muted"><span>-</span></td><td data-label="기간형 뱃지" class="muted"><span>-</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="an-list">
+            <li>VIP·VVIP가 자동 갱신 구독인지, 30일짜리 기간 상품을 매번 다시 사는 것인지는 <span class="an-flag">[미확인]</span>이다. 스토어 목록에는 "VIP Package"·"VVIP Package"로 나온다<a class="an-cite" href="#s2">[S2]</a>.</li>
+            <li>시즌패스나 광고 제거만 따로 파는 상품은 찾지 못했다 <span class="an-flag">[미확인]</span>.</li>
+          </ul>
+        </section>
+
+        <section class="an-sec" aria-labelledby="struct-h">
+          <h2 id="struct-h">과금 구조 분석</h2>
+          <h3>특징</h3>
+          <ol class="an-list">
+            <li><strong>첫 결제는 편의 상품이다.</strong> 가장 많이 추천되는 첫 결제는 VVIP다. 2배속과 광고 제거가 중심이라 한 판을 짧게 만들어 준다<a class="an-cite" href="#s1">[S1]</a><a class="an-cite" href="#s5">[S5]</a>. 다만 보석 2만 개도 함께 준다<a class="an-cite" href="#s18">[S18]</a>. 시간만 파는 상품이라기보다 편의와 재화를 묶은 상품이다.</li>
+            <li><strong>판 밖에서 키운 성장이 판 안의 운을 보정한다.</strong> 판 안에서는 소환·합성이 운으로 정해진다. 판 밖에서는 신화·불멸 레벨과 유물(금고·머니건·행운석)을 키운다<a class="an-cite" href="#s5">[S5]</a>. 과금이 깊어지는 건 이 판 밖 성장 때문이다. 랜덤 디펜스 장르에서 흔한 구조다 <span class="an-flag">[추정]</span>.</li>
+            <li><strong>위 등급이 계속 열린다.</strong> 1주년에 '불멸' 등급이 생겼다. 각성 재화는 길드전·대전 상점·이벤트 상점에서 나온다<a class="an-cite" href="#s9">[S9]</a><a class="an-cite" href="#s10">[S10]</a>. 새 등급이 생기면 새 성장 목표도 생긴다.</li>
+            <li><strong>무과금 경로도 많다.</strong> 광고, 일일 상점, 길드·대전 상점이 있다. 1주년 때는 "1만 보석 상당" 접속 보상, "최대 2만 보석 상당" 출석 보상, 신화 영웅 헤일리 무료 지급 이벤트가 있었다<a class="an-cite" href="#s10">[S10]</a>.</li>
+          </ol>
+          <h3>강점</h3>
+          <ul class="an-list">
+            <li><strong>입구가 싸다.</strong> VIP 6,600원, VVIP 17,000원<a class="an-cite" href="#s6">[S6]</a><a class="an-cite" href="#s18">[S18]</a>이라 첫 결제 부담이 작다.</li>
+            <li><strong>패스를 반복해서 산다.</strong> 사냥패스를 에너지 배수와 같이 쓰면 며칠마다 다시 살 수 있다는 글이 있다<a class="an-cite" href="#s5">[S5]</a>. 같은 상품으로 소과금과 고과금을 모두 받는 구조다 <span class="an-flag">[추정]</span>.</li>
+            <li><strong>오프라인으로 IP를 넓힌다.</strong> 과자·시리얼·팝업 행사로 쿠폰을 뿌려 신규 유입과 브랜드를 같이 얻는다<a class="an-cite" href="#s1">[S1]</a><a class="an-cite" href="#s15">[S15]</a>.</li>
+            <li><strong>순위가 안정적이다.</strong> 4시점 8개 표에서 G10~15·A5~7 범위였다. 다만 두 달 동안 점이 4개뿐이라 "구조가 안정적"이라고 단정할 근거는 아니다.</li>
+          </ul>
+          <h3>약점과 리스크</h3>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="약점과 리스크 표">
+            <table class="table table--stack an-stack-top an-wide">
+              <thead><tr><th scope="col">약점</th><th scope="col">근거</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">확률형 신뢰 훼손</th><td data-label="근거"><span>펫·룬 뽑기 셔플 로직 오류로 목록 앞쪽 항목이 더 자주 나왔다. 약 10개월 동안 이어졌고, 신화 '고래킹'이 의도보다 높은 28.68%로 나왔다<a class="an-cite" href="#s11">[S11]</a><a class="an-cite" href="#s12">[S12]</a>. 영웅·유물은 정상이라고 밝혔다<a class="an-cite" href="#s12">[S12]</a>. 확률 표시는 2024-03-22부터 의무다<a class="an-cite" href="#s17">[S17]</a></span></td></tr>
+                <tr><th scope="row">보상에 대한 반발</th><td data-label="근거"><span>보상은 배터리·룬 스톤과 3가지 선택지(초기화 후 환급 / 수량 보정 / 유지)였고 현금 환불은 없었다<a class="an-cite" href="#s11">[S11]</a>. 같은 시기 넥슨 '메이플 키우기'의 전액 환불과 비교됐다<a class="an-cite" href="#s11">[S11]</a></span></td></tr>
+                <tr><th scope="row">규제·분쟁</th><td data-label="근거"><span>이용자협회가 863명의 위임을 받아 공정위(전자상거래법)·게임위에 신고했다. 제단·유물·피규어에도 의혹을 제기했다<a class="an-cite" href="#s13">[S13]</a>. 개정 게임산업법의 3배 징벌적 배상은 고의 위반이 대상이고, 단순 시스템 오류는 제외된다는 보도도 있다<a class="an-cite" href="#s20">[S20]</a></span></td></tr>
+                <tr><th scope="row">과금 격차</th><td data-label="근거"><span>다이아는 과금 외 수급처가 적다<a class="an-cite" href="#s5">[S5]</a>. 협동 게임이라 파트너의 스펙이 내 판에 영향을 줄 수 있다 <span class="an-flag">[추정, 플레이로 확인 필요]</span></span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>반대로 보면, 사건(2026-02) 이후에도 10월 순위는 G10~15·A5~7을 유지했다. 신뢰 문제는 컸지만 매출 타격은 크지 않았을 수 있다.</p>
+        </section>
+
+        <section class="an-sec" aria-labelledby="idea-h">
+          <h2 id="idea-h">과금 아이디어</h2>
+          <h3>원칙: 이기는 힘은 팔지 않는다</h3>
+          <p>과금한 사람과 안 한 사람 사이에 상대적 박탈감이 생기는 상품은 아이디어에서 뺐다. 경험치·성장 재화·강한 유닛처럼 판 결과를 바꾸는 수치를 파는 상품이 여기에 해당한다. 협동 게임에서는 내가 산 힘이 파트너와의 격차로 바로 보이기 때문이다. 아래 아이디어는 모두 외형, 연출, 표현만 판다.</p>
+          <h3>정한 방법</h3>
+          <p>초안에는 아이디어가 5개 있었다. 다시 검토하면서 위 원칙에 맞춰 아래처럼 정리했다.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="아이디어 판정 표">
+            <table class="table table--stack an-stack-top an-wide">
+              <thead><tr><th scope="col">초안 아이디어</th><th scope="col">판정</th><th scope="col">이유</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">듀오 패스 (2인 공동 패스)</th><td data-label="판정"><span><strong>고침 → 아이디어 2</strong></span></td><td data-label="이유"><span>새 패스를 만들면 사냥패스 매출을 깎는다. 친구가 없는 유저가 손해를 본다</span></td></tr>
+                <tr><th scope="row">협동 캐리 보상 (멘토 코인)</th><td data-label="판정"><span><strong>버림</strong></span></td><td data-label="이유"><span>"캐리 대상"으로 분류되는 것 자체가 낙인이 된다. 과금 유저 = 멘토라는 공식이 생겨 격차가 오히려 눈에 띈다</span></td></tr>
+                <tr><th scope="row">천장 + 검증 로그</th><td data-label="판정"><span><strong>과금 아이디어에서 빼고 개발자 제언으로</strong></span></td><td data-label="이유"><span>매출 상품이 아니라 신뢰 회복 정책이다. 과금 아이디어 자리는 아이디어 3으로 바꿨다</span></td></tr>
+                <tr><th scope="row">시즌 꾸미기 패스</th><td data-label="판정"><span><strong>고침 → 아이디어 1</strong></span></td><td data-label="이유"><span>격차를 만들지 않고 확률형 규제 밖이다. 다만 시즌 정기 상품으로 만들면 한정성이 사라진다</span></td></tr>
+                <tr><th scope="row">VVIP 체험권</th><td data-label="판정"><span><strong>버림</strong></span></td><td data-label="이유"><span>스토어 구독의 무료 체험 기능과 겹칠 수 있다. 광고를 많이 보는 유저에게 광고 제거를 주면 광고 수익이 줄어든다. 체험이 끝난 뒤 불편을 느끼게 만드는 구조다</span></td></tr>
+                <tr><th scope="row">(검토 중 나온 대안) 펫 교환 포인트</th><td data-label="판정"><span><strong>버림 → 아이디어 3으로 교체</strong></span></td><td data-label="이유"><span>원하는 펫을 확정으로 얻게 하고 포인트를 팔면 사실상 전투력을 파는 상품이 된다. 위 원칙에 어긋난다</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="an-box">
+            <p>아이디어 1·2는 "협동에서 파트너가 서로 영향을 준다"는 전제가 필요하다. 이 전제는 아직 <span class="an-flag">[추정]</span>이다. 실제로 몇 판 플레이해서 확인한 뒤 우선순위를 확정한다. 가격은 기존 상품 가격대에 맞춘 가정이다.</p>
+          </div>
+
+          <h3>아이디어 1. 협동 표현 팩</h3>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="아이디어 1 표">
+            <table class="table an-wide">
+              <tbody>
+                <tr><th scope="row">목적</th><td>전투력 격차 없이 돈을 쓰는 방법을 만든다. 협동이라는 정체성을 과금에 담는다</td></tr>
+                <tr><th scope="row">구성</th><td>2인 세트 이모트, 합성 이펙트, 클리어 연출, 파트너 프로필 프레임을 단품이나 세트로 판다. 상시 판매와 콜라보 시즌 한정 세트로 나눈다</td></tr>
+                <tr><th scope="row">가격 가정</th><td>단품 3,300원대, 세트 6,600원대 <span class="an-flag">[추정]</span></td></tr>
+                <tr><th scope="row">근거</th><td>이벤트 패키지 전용 프로필<a class="an-cite" href="#s1">[S1]</a>과 콜라보 한정 스킨<a class="an-cite" href="#s1">[S1]</a><a class="an-cite" href="#s15">[S15]</a>을 보면 꾸미기 수요는 이미 있다</td></tr>
+                <tr><th scope="row">리스크</th><td>화면이 작고 유닛이 많아서 꾸미기가 상대에게 잘 안 보일 수 있다. 실제 노출 면적을 플레이로 확인해야 한다</td></tr>
+                <tr><th scope="row">기존 구조와의 관계</th><td>성장 상품과 겹치지 않는다. 확률형이 아니라 규제 부담도 적다</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>아이디어 2. 듀오 보너스 (사냥패스 부가 효과)</h3>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="아이디어 2 표">
+            <table class="table an-wide">
+              <tbody>
+                <tr><th scope="row">목적</th><td>과금 유저를 "같이 하면 좋은 파트너"로 만든다</td></tr>
+                <tr><th scope="row">구성</th><td>새 상품을 만들지 않는다. 사냥패스를 가진 유저가 매칭 파트너와 클리어하면 파트너(무과금 포함)가 꾸미기 조각을 받는다. 조각을 모으면 프로필 프레임·칭호로 바꾼다. 경험치나 성장 재화는 주지 않는다. 받은 쪽은 감사 이모트를 보낼 수 있다</td></tr>
+                <tr><th scope="row">가격 가정</th><td>없음 (기존 사냥패스 가치를 높인다)</td></tr>
+                <tr><th scope="row">기대 효과</th><td>과금 유저와 매칭되는 것이 이득이 된다. 무과금 유저도 손해 보지 않는다</td></tr>
+                <tr><th scope="row">리스크</th><td>부계정으로 상자를 모으는 악용이 생길 수 있어 하루 상한이 필요하다. 사냥패스 가치가 오르면 가격을 다시 정해야 할 수도 있다</td></tr>
+                <tr><th scope="row">개발자로서</th><td>보상 지급 여부는 클라이언트가 아니라 서버가 판정해야 한다. SoulSync·Digestor를 서버 권위 구조로 만들 때 따른 원칙과 같다</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>아이디어 3. 펫 외형 스킨 (직접 구매)</h3>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="아이디어 3 표">
+            <table class="table an-wide">
+              <tbody>
+                <tr><th scope="row">목적</th><td>펫에 쓰는 돈의 일부를 확률형 뽑기에서 확률 없는 외형 구매로 옮긴다</td></tr>
+                <tr><th scope="row">구성</th><td>이미 가진 펫에 입히는 외형 스킨을 상점에서 고정 가격으로 판다. 능력치는 바뀌지 않는다. 뽑기가 아니라 보고 고르는 방식이다</td></tr>
+                <tr><th scope="row">가격 가정</th><td>스킨 1종 3,300~6,600원대 <span class="an-flag">[추정]</span></td></tr>
+                <tr><th scope="row">근거</th><td>2026-02 확률 오류 대상이 바로 펫·룬 뽑기였다<a class="an-cite" href="#s11">[S11]</a><a class="an-cite" href="#s12">[S12]</a>. 확률이 없는 상품은 같은 논란이 생길 여지가 없다. 스킨 추가 기록도 이미 있다<a class="an-cite" href="#s14">[S14]</a></td></tr>
+                <tr><th scope="row">리스크</th><td>펫이 화면에서 잘 보이지 않으면 사고 싶은 마음이 약하다. 펫이 전투에서 얼마나 보이는지 플레이로 확인해야 한다</td></tr>
+                <tr><th scope="row">기존 구조와의 관계</th><td>펫 뽑기 매출을 일부 깎을 수 있다. 대신 확률 논란 이후 뽑기를 꺼리는 유저에게 다른 소비처가 생긴다</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="an-sec" aria-labelledby="dev-h">
+          <h2 id="dev-h">개발자 관점 제언: 확률 버그를 막는 방법</h2>
+          <p>이번 확률 오류는 기획 문제가 아니라 셔플 로직 구현 오류였다<a class="an-cite" href="#s11">[S11]</a><a class="an-cite" href="#s12">[S12]</a>. 개발자로서 제안할 수 있는 건 이렇다.</p>
+          <ul class="an-list">
+            <li>뽑기 코드를 수십만 번 돌려서 결과 분포가 공시 확률과 맞는지 검사하는 테스트를 만들고, 빌드할 때마다 자동으로 실행한다.</li>
+            <li>목록 순서를 바꿔도 결과 분포가 같은지 확인하는 테스트를 넣는다. 이번 오류(목록 앞쪽 항목이 더 자주 나옴)를 바로 잡아낼 수 있다.</li>
+            <li>확률표를 바꿀 때는 공지 문서와 코드 값이 같은지 자동으로 비교한다.</li>
+          </ul>
+        </section>
+
+        <section class="an-sec" aria-labelledby="todo-h">
+          <h2 id="todo-h">확인할 것</h2>
+          <ol class="an-list">
+            <li>게임 안 상점 캡처: 현재 상품명·가격, VIP/VVIP가 자동 갱신 구독인지, 시즌패스가 있는지, 사냥패스 가격</li>
+            <li>확률 정보 화면 캡처: 펫·룬·영웅·유물. 천장이나 교환 기능이 이미 있는지</li>
+            <li>협동 판 2~3판 녹화: 파트너 스펙이 내 판 결과에 얼마나 영향을 주는지, 꾸미기가 상대에게 보이는지 (아이디어 1·2의 전제)</li>
+          </ol>
+        </section>
+
+        <section class="an-sec" aria-labelledby="fix-h">
+          <h2 id="fix-h">검토하며 고친 점</h2>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="검토 표">
+            <table class="table table--stack an-stack-top an-wide">
+              <thead><tr><th scope="col">단계</th><th scope="col">결과</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">초안</th><td data-label="결과"><span>상품 15종, 분류 9종, 아이디어 5개, 출처 17개로 작성했다</span></td></tr>
+                <tr><th scope="row">사실 확인</th><td data-label="결과"><span>사실 주장 약 55개를 다시 확인했다. 확률 사건·1주년 업데이트·콜라보·순위·VIP/VVIP 가격은 맞았다. 틀린 곳도 있었다. 해외 앱스토어 가격이 확인된 값과 달라서 지웠고, 2025-07 매출 반등 보도는 찾지 못해 지웠다. 사냥패스 12,000원은 확인하지 못해 [미확인]으로 표시했고, VVIP 구성에서 빠져 있던 보석 2만 개를 넣었다</span></td></tr>
+                <tr><th scope="row">반대 입장에서 따져 보기</th><td data-label="결과"><span>① 천장은 과금 아이디어가 아니라 정책이다. ② 협동 외부효과는 검증되지 않은 전제다. ③ 듀오 패스는 사냥패스 매출을 깎는다. 그래서 아이디어 2개는 버리고 2개는 고치고 1개는 다른 장으로 옮기기로 했다. 대안도 3개 나왔다</span></td></tr>
+                <tr><th scope="row">최종</th><td data-label="결과"><span>위 판정을 받아들이고, "판 결과를 바꾸는 힘은 팔지 않는다"는 원칙을 더해 대안 중 펫 교환 포인트도 뺐다. 아이디어는 협동 표현 팩, 듀오 보너스(꾸미기 보상), 펫 외형 스킨 3개로 정리했다. 천장·확률 검증은 개발자 제언으로 옮겼다</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="an-sec" aria-labelledby="src-h">
+          <h2 id="src-h">출처</h2>
+          <p class="an-note">모두 2026-10-29에 접속했다.</p>
+          <ul class="an-src">
+            <li id="s1"><b>S1</b> 나무위키 「운빨존많겜」 (이용자 편집) <a href="https://namu.wiki/w/운빨존많겜">https://namu.wiki/w/운빨존많겜</a></li>
+            <li id="s2"><b>S2</b> App Store 「운빨존많겜」 (KR, 검색 요약 경유) <a href="https://apps.apple.com/kr/app/id6482291732">https://apps.apple.com/kr/app/id6482291732</a></li>
+            <li id="s4"><b>S4</b> 디시 운빨존많겜 갤러리 「카스트별 과금 유형 추천」 (2025-05-22) [커뮤니티] <a href="https://gall.dcinside.com/mgallery/board/view/?id=onlyluckygame&amp;no=1024233">https://gall.dcinside.com/mgallery/board/view/?id=onlyluckygame&amp;no=1024233</a></li>
+            <li id="s5"><b>S5</b> 디시 운빨존많겜 갤러리 「뉴비 초반 가이드」 (2025-11-30) [커뮤니티] <a href="https://gall.dcinside.com/mgallery/board/view/?id=onlyluckygame&amp;no=1113840">https://gall.dcinside.com/mgallery/board/view/?id=onlyluckygame&amp;no=1113840</a></li>
+            <li id="s6"><b>S6</b> summerfallwinter 신화석 수급 공략 (2024-10, 원문 미열람·검색 요약 경유) <a href="https://summerfallwinter.com/">https://summerfallwinter.com/</a></li>
+            <li id="s7"><b>S7</b> 디시 운빨존많겜 갤러리 「vip뱃지 vs 사냥패스」 (2025-10-31) [커뮤니티] <a href="https://gall.dcinside.com/mgallery/board/view/?id=onlyluckygame&amp;no=1100447">https://gall.dcinside.com/mgallery/board/view/?id=onlyluckygame&amp;no=1100447</a></li>
+            <li id="s8"><b>S8</b> 아시아경제 (2024-06-27) <a href="https://core.asiae.co.kr/article/2024062617130303382">https://core.asiae.co.kr/article/2024062617130303382</a></li>
+            <li id="s9"><b>S9</b> 게임메카 「불멸 등급 열린다, 1주년 업데이트」 (2025-05-16) <a href="https://www.gamemeca.com/view.php?gid=1761500">https://www.gamemeca.com/view.php?gid=1761500</a></li>
+            <li id="s10"><b>S10</b> 아이뉴스24 「출시 1주년 운빨존많겜」 (2025-05-16) <a href="https://www.inews24.com/view/1845193">https://www.inews24.com/view/1845193</a></li>
+            <li id="s11"><b>S11</b> 게임뷰 「확률 논란, 재화로 보상에 유저 분노」 (2026-02-05) <a href="https://www.gamevu.co.kr/news/articleView.html?idxno=55627">https://www.gamevu.co.kr/news/articleView.html?idxno=55627</a></li>
+            <li id="s12"><b>S12</b> 다음뉴스(게임동아) 「펫·룬 뽑기 확률 편향 오류」 (2026-02-05), 뉴스웨이 <a href="https://v.daum.net/v/20260205143603755">https://v.daum.net/v/20260205143603755</a> <a href="https://www.newsway.co.kr/news/view?ud=2026020508393678634">https://www.newsway.co.kr/news/view?ud=2026020508393678634</a></li>
+            <li id="s13"><b>S13</b> 다음뉴스(전자신문) 「게임이용자협회, 5개 게임물 신고」 (2026-02-13) <a href="https://v.daum.net/v/20260213163142625">https://v.daum.net/v/20260213163142625</a></li>
+            <li id="s14"><b>S14</b> App Store 업데이트 노트 (빵 블롭 스킨, 검색 요약 경유) <a href="https://apps.apple.com/kr/app/id6482291732">https://apps.apple.com/kr/app/id6482291732</a></li>
+            <li id="s15"><b>S15</b> 바이라인네트워크 「스타필드 팝업」 (2025-04-08) <a href="https://byline.network/2025/04/8-311/">https://byline.network/2025/04/8-311/</a></li>
+            <li id="s17"><b>S17</b> 아주경제 「확률형 아이템 확률 공개 의무화」 (2024-01-02) <a href="https://www.ajunews.com/view/20240102104711033">https://www.ajunews.com/view/20240102104711033</a></li>
+            <li id="s18"><b>S18</b> 비공식센터 「운빨존많겜 2배속 모드 하는법」 (VVIP 17,000원·보석 2만) <a href="https://begchi.com/운빨존많겜-2배속-모드-하는법">https://begchi.com/운빨존많겜-2배속-모드-하는법</a></li>
+            <li id="s19"><b>S19</b> YouTube 「운빨존많겜의 과금형 패키지는 어떤 것들이 있을까?」 (검색 요약 경유) <a href="https://www.youtube.com/watch?v=I9PdyBOmQg0">https://www.youtube.com/watch?v=I9PdyBOmQg0</a></li>
+            <li id="s20"><b>S20</b> 법률신문 등 확률형 아이템 징벌적 배상 보도 <a href="https://www.lawtimes.co.kr/news/articleView.html?idxno=210245">https://www.lawtimes.co.kr/news/articleView.html?idxno=210245</a></li>
+            <li><b>내부</b> 모바일인덱스 실시간 순위 수기 정리 (9/3, 9/17, 10/1, 10/29)</li>
+          </ul>
+        </section>
+
+      </div>
+    </div>
+  </div>
+</main>
+<footer id="contact">
+  <section class="band band--ink" aria-labelledby="contact-h">
+    <div class="container g12 contact__grid">
+      <div class="c-6">
+        <h2 id="contact-h">연락처</h2>
+        <p class="lead">게임 개발 작업에 관해 연락 주세요.</p>
+      </div>
+      <dl class="contact__lines c-6">
+        <div>
+          <dt>이메일</dt>
+          <dd><a class="contact__big" href="mailto:j03j03j03@naver.com">j03j03j03@naver.com</a></dd>
+        </div>
+        <div>
+          <dt>전화</dt>
+          <dd><a class="contact__big" href="tel:01086163731">010-8616-3731</a></dd>
+        </div>
+      </dl>
+      <div class="actions c-6">
+        <a class="btn btn--primary" href="mailto:j03j03j03@naver.com">메일 보내기</a>
+        <a class="btn" href="../index.html">포트폴리오로 돌아가기</a>
+      </div>
+    </div>
+  </section>
+  <div class="colophon container">
+    <p class="colophon__line">
+      <span>© 2026 장성웅</span>
+      <span>Game Developer, Unity &amp; C#</span>
+      <span>마지막 업데이트: <time datetime="2026-12-09">2026-12-09</time></span>
+    </p>
+  </div>
+</footer>
+<script>
+  (function () {
+    var root = document.documentElement;
+    if (!root.classList.contains("js") || !("IntersectionObserver" in window)) return;
+    document.querySelectorAll("main h2, footer h2").forEach(function (h) { h.classList.add("rule-in"); });
+    var items = document.querySelectorAll("main .plate, main .table, main .an-chart, main .lead");
+    items.forEach(function (el) {
+      el.classList.add("rise");
+      var sibs = Array.prototype.filter.call(el.parentNode.children, function (c) { return c.classList.contains("rise"); });
+      el.style.setProperty("--rise-delay", Math.min(sibs.indexOf(el), 4) * 60 + "ms");
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("is-in");
+        io.unobserve(e.target);
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    document.querySelectorAll(".rise, h2.rule-in").forEach(function (el) { io.observe(el); });
+  })();
+</script>
+<script>
+  document.querySelectorAll(".nav__menu a").forEach(function (a) {
+    a.addEventListener("click", function () { a.closest("details").open = false; });
+  });
+</script>
+</body>
+</html>
