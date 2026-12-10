@@ -34,7 +34,9 @@ const ZF = -2.3, ZB = 1.3;
 const FAR = -950;
 const NEAR = 40;
 const BOOST_KMH = 320;
-const GRAZE = 1.3;
+const GRAZE = 1.9;
+// 충돌 판정은 눈에 보이는 크기보다 작게 잡는다
+const HIT_SLACK = 0.55, CAR_HIT_L = 3.2;
 // 다른 차
 const LANES = [-6.6, -2.2, 2.2, 6.6];
 const TRAFFIC_KMH = 190, TRAFFIC_MS = TRAFFIC_KMH / 3.6;
@@ -1186,17 +1188,18 @@ function updatePlay(dt) {
     const zPrev = c.z - (dz - c.ms * dt);
     if (c.z + CAR_L / 2 > pf && zPrev - CAR_L / 2 < pb) {
       const gap = Math.abs(px - c.x) - (CAR_HW + PW);
-      if (gap < 0 && invT <= 0) {
+      const zHit = c.z + CAR_HIT_L / 2 > pf + 0.4 && zPrev - CAR_HIT_L / 2 < pb - 0.3;
+      if (gap < -HIT_SLACK && zHit && invT <= 0) {
         hitCar(c);
         if (state !== 'play') return;
         continue;
       }
       if (gap < c.minGap) { c.minGap = gap; c.side = c.x > px ? 1 : -1; }
-      if (gap >= 0 && gap < GRAZE && rnd() < 0.6) emitSpark(px + c.side * PW, rand(0.3, 0.8), playerZ + rand(-1.5, 1), c.side);
+      if (gap < GRAZE && rnd() < 0.6) emitSpark(px + c.side * PW, rand(0.3, 0.8), playerZ + rand(-1.5, 1), c.side);
     }
     if (!c.judged && c.z - CAR_L / 2 > pb) {
       c.judged = true;
-      if (c.minGap >= 0 && c.minGap < GRAZE && invT <= 0) nearMiss(c);
+      if (c.minGap < GRAZE && invT <= 0) nearMiss(c);
     }
   }
 
