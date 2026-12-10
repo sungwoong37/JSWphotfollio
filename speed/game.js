@@ -49,6 +49,8 @@ const GRADES = [
 // 콤보 단계 이름
 const COMBO_TIERS = [[20, 'UNSTOPPABLE'], [10, 'ON FIRE'], [5, 'HEATING UP'], [0, '콤보']];
 const COMBO_WINDOW = 3.5, COMBO_MAX_KMH = 900;
+// 콤보 부스트: 스칠 때마다 쌓이고, 다 차면 잠깐 엄청난 속도로 앞차를 날리며 달린다
+const OD_TIME = 4, OD_KMH = 1500;
 // 다른 차
 const LANES = [-6.6, -2.2, 2.2, 6.6];
 const TRAFFIC_KMH = 190, TRAFFIC_MS = TRAFFIC_KMH / 3.6;
@@ -514,7 +516,7 @@ function newCar() {
   const c = carPool.pop() || {};
   Object.assign(c, {
     x: 0, y: 0, z: 0, ms: TRAFFIC_MS, lane: 0, tx: 0, change: 0, changing: false, color: CAR_COLORS[0], spoiler: false,
-    minGap: 99, side: 1, judged: false, hit: false, hitT: 0, vx: 0, vy: 0, yaw: 0, roll: 0, wy: 0, wr: 0,
+    minGap: 99, side: 1, judged: false, hit: false, smashed: false, hitT: 0, vx: 0, vy: 0, yaw: 0, roll: 0, wy: 0, wr: 0,
   });
   return c;
 }
@@ -577,7 +579,7 @@ function moveCars(dz, dt) {
       c.vy -= 24 * dt; c.y += c.vy * dt;
       if (c.y < 0) { c.y = 0; c.vy *= -0.3; c.vx *= 0.6; c.wy *= 0.6; c.wr *= 0.4; }
       c.yaw += c.wy * dt; c.roll += c.wr * dt;
-      if (Math.abs(c.x) > RAIL_X - 1.2) { c.x = Math.sign(c.x) * (RAIL_X - 1.2); c.vx *= -0.4; }
+      if (!c.smashed && Math.abs(c.x) > RAIL_X - 1.2) { c.x = Math.sign(c.x) * (RAIL_X - 1.2); c.vx *= -0.4; }
     } else if (c.change) {
       if (!c.changing && c.z > -240) { c.changing = true; c.tx = LANES[c.lane + c.change]; }
       if (c.changing) {
@@ -841,6 +843,16 @@ const audio = {
   },
   whoosh(s = 1) { this.noiseHit(0.35, 'bandpass', 3200, 380, 0.5 * s, 1.4); },
   boost() { this.jump = 1.35; this.noiseHit(0.6, 'bandpass', 300, 2600, 0.45, 0.9); this.tone('sawtooth', 90, 45, 0.35, 0.12); },
+  overdrive() {
+    this.jump = 1.6;
+    this.noiseHit(1.3, 'bandpass', 180, 4200, 0.7, 0.8);
+    this.tone('sawtooth', 55, 220, 0.9, 0.16);
+    this.tone('square', 440, 880, 0.25, 0.08, 0.05);
+  },
+  smash() {
+    this.noiseHit(0.35, 'lowpass', 4200, 200, 0.6, 0.8);
+    this.tone('square', 180, 60, 0.18, 0.12);
+  },
   boom() { this.noiseHit(0.9, 'lowpass', 2400, 120, 0.8, 0.7); this.tone('sine', 70, 32, 0.7, 0.5); },
   bump() {
     this.noiseHit(0.55, 'lowpass', 3200, 140, 0.85, 0.8);
@@ -907,6 +919,21 @@ function drawFx(dt, inten, split) {
     pass('rgba(80,210,255,1)', 4 * split);
   }
   pass('rgba(255,244,228,1)', 0);
+  // 콤보 부스트: 화면 가운데로 모이는 굵은 집중선
+  if (odAmt > 0.05) {
+    fxc.globalAlpha = clamp(odAmt * 0.55, 0, 0.6);
+    fxc.lineWidth = 2 + odAmt * 3;
+    fxc.strokeStyle = 'rgba(255,220,160,1)';
+    fxc.beginPath();
+    for (const s of streaks) {
+      if (s.on > odAmt) continue;
+      const r0 = s.r * 0.72 * R, r1 = r0 + s.len * 2.4 * R;
+      const ca = Math.cos(s.a), sa = Math.sin(s.a);
+      fxc.moveTo(cx + ca * r0, cy + sa * r0);
+      fxc.lineTo(cx + ca * r1, cy + sa * r1);
+    }
+    fxc.stroke();
+  }
   fxc.globalAlpha = 1;
 }
 
@@ -915,6 +942,7 @@ function drawFx(dt, inten, split) {
 let state = 'title';
 let runT = 0, dist = 0, kmh = 240, topKmh = 0, nearCount = 0;
 let combo = 0, comboT = 0, comboKmh = 0, comboBoost = 0, bestCombo = 0;
+let od = 0, odT = 0, odAmt = 0, smash = 0, smashTotal = 0;
 let px = 0, vx = 0, playerZ = 0, gauge = 0.35, boostAmt = 0, boosting = false, boostHeld = false;
 let slowT = 0, hitstop = 0, dyingT = 0, flashA = 0, tierIdx = 0, prevKmhShown = -1;
 let hits = 0, pen = 0, invT = 0, scrapeT = 0, brakeAmt = 0;
@@ -959,6 +987,7 @@ function reset() {
   runT = AUTO && qs.has('warp') ? parseFloat(qs.get('warp')) || 0 : 0;
   dist = 0; topKmh = 0; nearCount = 0;
   combo = 0; comboT = 0; comboKmh = 0; comboBoost = 0; bestCombo = 0;
+  od = AUTO && qs.has('od') ? 0.97 : 0; odT = 0; odAmt = 0; smash = 0; smashTotal = 0;
   showCombo();
   px = 0; vx = 0; playerZ = 0; gauge = 0.35; boostAmt = 0; boosting = false;
   slowT = 0; hitstop = 0; dyingT = 0; tierIdx = 0;
@@ -1028,6 +1057,7 @@ function crash() {
   $('oTop').textContent = `${fmt(topKmh)} km/h`;
   $('oNear').textContent = `${nearCount}회`;
   $('oCombo').textContent = `×${bestCombo}`;
+  $('oSmash').textContent = `${smashTotal}대`;
   $('oBest').textContent = `${fmt(Math.max(dist, b.dist))} m`;
   $('oNew').hidden = !isNew;
 }
@@ -1082,6 +1112,10 @@ function nearMiss(r) {
   const gain = gr.gauge + 0.01 * Math.min(combo, 10);
   gauge = Math.min(1, gauge + gain);
   const power = 1 - gi / (GRADES.length - 1);
+  if (odT <= 0) {
+    od = Math.min(1, od + (0.05 + 0.04 * power) * (1 + 0.08 * Math.min(combo, 15)));
+    if (od >= 1) startOD();
+  }
   slowT = 0.1 + 0.08 * power;
   flashA = Math.max(flashA, (reduced ? 0.06 : 0.16) + 0.14 * power);
   $('flash').style.background = gi <= 1 ? '#fff3d6' : '#e9f7ff';
@@ -1093,6 +1127,43 @@ function nearMiss(r) {
   $('hudNear').textContent = String(nearCount);
   showCombo(true);
   for (let i = 0; i < 10 + 10 * power; i++) emitSpark(px + r.side * PW, rand(0.3, 0.8), playerZ + rand(-1.5, 1), r.side);
+}
+
+function startOD() {
+  odT = OD_TIME; od = 1; smash = 0;
+  invT = 0;
+  fireShock(true);
+  flashA = reduced ? 0.3 : 0.9;
+  $('flash').style.background = '#ffe3a8';
+  camState.trauma = Math.min(1, camState.trauma + 0.6);
+  camState.punch += 14;
+  audio.overdrive();
+  const t = $('tier');
+  $('tierNum').textContent = 'COMBO BOOST';
+  $('tierName').textContent = `+${fmt(OD_KMH)} km/h · 앞차를 날려라`;
+  t.classList.remove('on');
+  void t.offsetWidth;
+  t.classList.add('on');
+}
+function endOD() {
+  odT = 0; od = 0;
+  invT = 1;
+  popText('COMBO BOOST 끝', `${smash}대 날림`, 'g1');
+}
+// 콤보 부스트 중 닿은 차는 멀리 날아간다
+function smashCar(c) {
+  const side = c.x >= px ? 1 : -1;
+  c.hit = true; c.judged = true; c.smashed = true;
+  c.vx = side * rand(22, 40); c.vy = rand(10, 20);
+  c.wy = rand(-10, 10); c.wr = side * rand(4, 9);
+  c.ms = TRAFFIC_MS * 0.5;
+  smash++; smashTotal++;
+  for (let i = 0; i < 18; i++) emitSpark(c.x - side * 0.8, rand(0.3, 1.2), c.z + rand(-1, 1), side);
+  camState.trauma = Math.min(1, camState.trauma + 0.25);
+  camState.punch += 2;
+  flashA = Math.max(flashA, reduced ? 0.08 : 0.25);
+  audio.smash();
+  popText(`SMASH ×${smash}`, '', 'gx');
 }
 
 // 다른 차와 부딪힘: 두 번까지는 크게 느려지기만 한다
@@ -1207,8 +1278,15 @@ function updatePlay(dt) {
   else gauge = Math.min(1, gauge + dt * 0.012);
   boostAmt = damp(boostAmt, boosting ? 1 : 0, boosting ? 5 : 2.2, dt);
   pen = damp(pen, 0, 0.6, dt);
+  if (odT > 0) {
+    odT -= dt;
+    od = Math.max(0, odT / OD_TIME);
+    pen = 0;
+    if (odT <= 0) endOD();
+  }
+  odAmt = damp(odAmt, odT > 0 ? 1 : 0, odT > 0 ? 3.5 : 1.2, dt);
   comboBoost = damp(comboBoost, comboKmh, comboKmh > comboBoost ? 2.5 : 1.2, dt);
-  kmh = Math.max((base + boostAmt * BOOST_KMH + comboBoost) * (1 - pen) * (1 - 0.3 * brakeAmt), Math.min(base, TRAFFIC_KMH + 60));
+  kmh = Math.max((base + boostAmt * BOOST_KMH + comboBoost + odAmt * OD_KMH) * (1 - pen) * (1 - 0.3 * brakeAmt), Math.min(base, TRAFFIC_KMH + 60));
   topKmh = Math.max(topKmh, kmh);
   const ms = kmh / 3.6;
   const dz = ms * dt;
@@ -1222,7 +1300,7 @@ function updatePlay(dt) {
   let wall = 0;
   if (px > LIMIT) { px = LIMIT; vx = Math.min(vx, 0); wall = 1; }
   if (px < -LIMIT) { px = -LIMIT; vx = Math.max(vx, 0); wall = -1; }
-  if (wall && (drift * wall > 1.5 || steer * wall > 0.5)) {
+  if (wall && odT <= 0 && (drift * wall > 1.5 || steer * wall > 0.5)) {
     // 벽을 긁으면 조금씩 느려진다
     pen = Math.min(0.3, pen + dt * 0.35);
     camState.trauma = Math.min(0.5, camState.trauma + dt * 1.5);
@@ -1237,6 +1315,10 @@ function updatePlay(dt) {
   const pf = playerZ + ZF, pb = playerZ + ZB;
   for (const c of cars) {
     if (c.hit) continue;
+    if (odT > 0) {
+      if (c.z + CAR_L / 2 > pf - 30 && c.z - CAR_L / 2 < pb + 1) smashCar(c);
+      continue;
+    }
     const zPrev = c.z - (dz - c.ms * dt);
     if (c.z + CAR_L / 2 > pf && zPrev - CAR_L / 2 < pb) {
       const gap = Math.abs(px - c.x) - (CAR_HW + PW);
@@ -1255,13 +1337,13 @@ function updatePlay(dt) {
     }
   }
 
-  if (comboT > 0) {
+  if (comboT > 0 && odT <= 0) {
     comboT -= dt;
     if (comboT <= 0) breakCombo();
   }
   while (tierIdx < TIERS.length && kmh >= TIERS[tierIdx][0]) {
     const [v, name] = TIERS[tierIdx++];
-    tierPop(v, name);
+    if (odT <= 0) tierPop(v, name);
     if (v >= 1225) { fireShock(true); flashA = Math.max(flashA, reduced ? 0.15 : 0.6); audio.boom(); camState.trauma = Math.min(1, camState.trauma + 0.5); }
   }
 }
@@ -1405,20 +1487,20 @@ function updateCamera(dtR) {
   const kf = Math.min(k, 1);
   // 세로 화면이면 시야를 넓히고 뒤로 뺀다
   const portrait = clamp((1.2 - camera.aspect) / 0.75, 0, 1);
-  const fovT = (reduced ? 65 + 18 * kf : 65 + 28 * kf) + 12 * boostAmt + camState.punch * rm + 22 * portrait;
+  const fovT = (reduced ? 65 + 18 * kf : 65 + 28 * kf) + 12 * boostAmt + 22 * odAmt * rm + camState.punch * rm + 22 * portrait;
   camState.fov = damp(camState.fov, Math.min(fovT, 110 + 14 * portrait), 5, dtR);
   camera.fov = camState.fov;
   camera.updateProjectionMatrix();
 
   camState.x = damp(camState.x, px * lerp(0.85, 0.98, portrait), 6, dtR);
-  camState.back = damp(camState.back, 6.0 + 0.5 * k + 0.6 * boostAmt + 3.2 * portrait, 3, dtR);
+  camState.back = damp(camState.back, 6.0 + 0.5 * k + 0.6 * boostAmt + 1.2 * odAmt + 3.2 * portrait, 3, dtR);
   const up = 2.6 + 0.15 * k - 0.75 * boostAmt + 0.9 * portrait;
 
   camState.t += dtR;
   camState.trauma = Math.max(0, camState.trauma - 1.3 * dtR);
   const tr = camState.trauma * camState.trauma;
   const st = camState.t * 34;
-  const amp = (state === 'play' || state === 'dying' ? 0.008 + 0.05 * k * k + 0.035 * boostAmt : 0.004) + tr * 0.6;
+  const amp = (state === 'play' || state === 'dying' ? 0.008 + 0.05 * k * k + 0.035 * boostAmt + 0.07 * odAmt : 0.004) + tr * 0.6;
   const sx = pnoise(st, 1) * amp * rm, sy = pnoise(st * 1.13, 2) * amp * rm;
   // 코너에서는 노면 기울기만큼 카메라도 기운다
   const k0 = curvAt(trackS);
@@ -1431,6 +1513,7 @@ function updateCamera(dtR) {
 
 /* ---------- loop ---------- */
 
+const odFill = $('odFill'), odTxt = $('odTxt'), odGauge = $('odGauge'), odFrame = $('odFrame');
 const hudKmh = $('hudKmh'), hudDist = $('hudDist'), kmhBox = $('kmhBox'), gaugeFill = $('gaugeFill'), gaugeTxt = $('gaugeTxt'), flashEl = $('flash'), speedBox = $('speedBox'), gaugeEl = $('gauge'), hud = $('hud');
 let last = performance.now();
 let slowFrames = 0, quality = lowEnd ? 1 : 2, perfT = 0, perfN = 0;
@@ -1474,7 +1557,7 @@ function frame(now) {
     const flick = 0.85 + Math.random() * 0.3;
     flames.forEach((f) => {
       const r = f.userData.r * (1 + boostAmt * 0.5);
-      f.scale.set(r, r, (0.7 + ms * 0.005 + boostAmt * 1.8) * flick);
+      f.scale.set(r, r, (0.7 + ms * 0.005 + boostAmt * 1.8 + odAmt * 3) * flick);
     });
     flameMat.uniforms.uAlpha.value = 0.7 + boostAmt * 0.2;
     const tl = 1 + ms * 0.06;
@@ -1497,10 +1580,10 @@ function frame(now) {
 
   // 화면 효과 세기
   const rm = reduced ? 0.35 : 1;
-  const inten = (clamp((kmh - 450) / 750, 0, 1) * 0.65 + boostAmt * 0.5) * rm;
+  const inten = (clamp((kmh - 450) / 750, 0, 1) * 0.65 + boostAmt * 0.5 + odAmt * 0.7) * rm;
   const allowBlur = quality >= 2 && !reduced;
-  SU.uBlur.value = allowBlur ? clamp(k * 0.05 + boostAmt * 0.06, 0, 0.12) : 0;
-  SU.uCA.value = allowBlur ? boostAmt * 0.006 + (slowT > 0 ? 0.008 : 0) : 0;
+  SU.uBlur.value = allowBlur ? clamp(k * 0.05 + boostAmt * 0.06 + odAmt * 0.08, 0, 0.2) : 0;
+  SU.uCA.value = allowBlur ? boostAmt * 0.006 + odAmt * 0.012 + (slowT > 0 ? 0.008 : 0) : 0;
   SU.uVig.value = 0.25 + 0.25 * k + 0.15 * boostAmt;
   SU.uVigR.value = 0.6 - 0.25 * k - 0.1 * boostAmt;
   const V = toWorld(camState.x, 1.2, 400);
@@ -1515,7 +1598,7 @@ function frame(now) {
   } else SU.uShockAmt.value = 0;
   bloom.enabled = quality >= 1;
 
-  drawFx(dtR, state === 'pause' ? 0 : inten, allowBlur ? boostAmt : 0);
+  drawFx(dtR, state === 'pause' ? 0 : inten, allowBlur ? Math.max(boostAmt, odAmt) : 0);
   flashA = damp(flashA, 0, 9, dtR);
   flashEl.style.opacity = flashA.toFixed(3);
 
@@ -1523,7 +1606,7 @@ function frame(now) {
     const shown = Math.round(kmh);
     if (shown !== prevKmhShown) { hudKmh.textContent = fmt(shown); prevKmhShown = shown; }
     hudDist.textContent = `${dist.toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} m`;
-    const j = reduced ? 0 : (k * k * 2.2 + boostAmt * 1.5);
+    const j = reduced ? 0 : (k * k * 2.2 + boostAmt * 1.5 + odAmt * 5);
     kmhBox.style.transform = j > 0.05 ? `translate(${((Math.random() - 0.5) * j).toFixed(2)}px, ${((Math.random() - 0.5) * j).toFixed(2)}px)` : '';
     speedBox.classList.toggle('hot', kmh >= 1000);
     hud.classList.toggle('split', boostAmt > 0.4 && !reduced);
@@ -1531,6 +1614,16 @@ function frame(now) {
     gaugeFill.style.transform = `scaleX(${gauge.toFixed(3)})`;
     gaugeEl.classList.toggle('full', gauge > 0.99);
     gaugeTxt.textContent = `${Math.round(gauge * 100)}%`;
+    odFill.style.transform = `scaleX(${od.toFixed(3)})`;
+    odTxt.textContent = odT > 0 ? `${odT.toFixed(1)}초` : `${Math.round(od * 100)}%`;
+    odGauge.classList.toggle('full', odT > 0);
+    // 콤보 부스트 중에는 UI도 같이 달린다
+    const on = odAmt > 0.25 && state === 'play';
+    hud.classList.toggle('od', on);
+    speedBox.classList.toggle('od', on);
+    odFrame.style.opacity = (odAmt * (reduced ? 0.4 : 1)).toFixed(3);
+    const hj = reduced ? 0 : odAmt * 3;
+    hud.style.transform = hj > 0.1 ? `translate(${((Math.random() - 0.5) * hj).toFixed(2)}px, ${((Math.random() - 0.5) * hj).toFixed(2)}px)` : '';
   }
 
   audio.update(kmh, boostAmt, state === 'play' ? 1 : state === 'title' ? 0.35 : state === 'dying' ? 0.2 : 0, dtR);

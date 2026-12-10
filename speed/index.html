@@ -74,7 +74,7 @@ html, body {
 .gauge.full i { background: #f6f1e9; }
 .gauge-row { display: flex; justify-content: space-between; margin-top: 4px; }
 .pop {
-  position: absolute; left: 50%; bottom: calc(150px + env(safe-area-inset-bottom)); transform: translate(-50%, 0);
+  position: absolute; left: 50%; bottom: calc(176px + env(safe-area-inset-bottom)); transform: translate(-50%, 0);
   color: var(--ink); background: var(--cool);
   padding: 6px 12px; opacity: 0; white-space: nowrap; text-align: center;
 }
@@ -103,6 +103,36 @@ html, body {
 .combo.hot .cbar i { background: #f6f1e9; }
 .combo.bump { animation: bump .25s ease-out; }
 @keyframes bump { 0% { transform: scale(1.18); } 100% { transform: scale(1); } }
+/* 콤보 부스트 게이지: 노랑, 찰수록 밝게 */
+.gauge.od-g { border-color: #ffd27a; }
+.gauge.od-g i { background: #ffd27a; }
+.gauge.od-g.full i { background: #fff3cf; animation: odpulse .16s linear infinite alternate; }
+@keyframes odpulse { from { opacity: .65; } to { opacity: 1; } }
+/* 콤보 부스트 중: 화면 가장자리 번쩍임 */
+#odFrame {
+  position: fixed; inset: 0; pointer-events: none; z-index: 9; opacity: 0;
+  box-shadow: inset 0 0 0 4px rgba(255, 210, 122, .95), inset 0 0 160px rgba(255, 160, 50, .6);
+  animation: framepulse .14s linear infinite alternate;
+}
+@keyframes framepulse { from { filter: brightness(.8); } to { filter: brightness(1.25); } }
+/* 콤보 부스트 중: UI도 달린다 (기울기, 흐르는 속도선, 잔상, 색 번짐, 켜질 때 늘어나는 스미어) */
+.hud.od .plate, .hud.od .combo, .speed.od {
+  background-image: repeating-linear-gradient(90deg, transparent 0 20px, rgba(255, 210, 122, .25) 20px 23px, transparent 23px 46px);
+  background-size: 46px 100%;
+  animation: rush .1s linear infinite;
+}
+.hud.od .plate, .hud.od .combo { transform: skewX(-14deg) scaleX(1.06); }
+.speed.od { transform: translateX(-50%) skewX(-14deg) scaleX(1.06); }
+@keyframes rush { from { background-position: 0 0; } to { background-position: -46px 0; } }
+.hud.od .kmh b, .hud.od .combo b {
+  text-shadow: -7px 0 rgba(255, 214, 140, .45), -16px 0 rgba(255, 214, 140, .2), -2px 0 rgba(255, 60, 40, .85), 2px 0 rgba(90, 210, 255, .85);
+}
+.hud.od .val { text-shadow: -4px 0 rgba(255, 214, 140, .3), -1px 0 rgba(255, 60, 40, .7), 1px 0 rgba(90, 210, 255, .7); }
+.hud.od .top { animation: smear .35s ease-out; }
+@keyframes smear {
+  0% { transform: translateX(-50%) scaleX(1.9) skewX(-30deg); filter: blur(3px); }
+  100% { transform: translateX(-50%) scaleX(1) skewX(0); filter: none; }
+}
 @keyframes pop {
   0% { opacity: 1; transform: translate(-50%, 10px) scale(1.35); }
   25% { opacity: 1; transform: translate(-50%, 0) scale(1); }
@@ -180,7 +210,9 @@ kbd { font: 700 12px/1 var(--font); border: 2px solid currentColor; padding: 3px
 @keyframes soft { 0% { opacity: 0; } 15% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   .tier.on, .pop.on { animation: soft 1.2s linear forwards; }
-  .combo.bump { animation: none; }
+  .combo.bump, .hud.od .top, #odFrame, .gauge.od-g.full i { animation: none; }
+  .hud.od .plate, .hud.od .combo, .speed.od { animation: none; transform: none; }
+  .speed.od { transform: translateX(-50%); }
 }
 @media (min-width: 900px) {
   .screen { place-items: end start; padding: 64px; }
@@ -194,6 +226,7 @@ kbd { font: 700 12px/1 var(--font); border: 2px solid currentColor; padding: 3px
   .touch .speed { left: 16px; transform: none; width: calc(100% - 132px); }
   .combo { top: calc(120px + env(safe-area-inset-top)); min-width: 118px; padding: 6px 10px 8px; }
   .combo b { font-size: 34px; }
+  .touch .speed.od { transform: skewX(-14deg) scaleX(1.04); }
 }
 </style>
 </head>
@@ -201,6 +234,7 @@ kbd { font: 700 12px/1 var(--font); border: 2px solid currentColor; padding: 3px
 <canvas id="scene" aria-label="게임 화면"></canvas>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="flash" aria-hidden="true"></div>
+<div id="odFrame" aria-hidden="true"></div>
 
 <a class="back" href="../works.html">← 포트폴리오로</a>
 <div class="tools">
@@ -226,6 +260,8 @@ kbd { font: 700 12px/1 var(--font); border: 2px solid currentColor; padding: 3px
     <div class="kmh" id="kmhBox"><b id="hudKmh">0</b><small>km/h</small></div>
     <div class="gauge" id="gauge"><i id="gaugeFill"></i></div>
     <div class="gauge-row"><span class="label">부스트</span><span class="label" id="gaugeTxt">0%</span></div>
+    <div class="gauge od-g" id="odGauge"><i id="odFill"></i></div>
+    <div class="gauge-row"><span class="label">콤보 부스트</span><span class="label" id="odTxt">0%</span></div>
   </div>
 </div>
 <button class="boost-btn" id="btnBoost" type="button">부스트</button>
@@ -234,7 +270,7 @@ kbd { font: 700 12px/1 var(--font); border: 2px solid currentColor; padding: 3px
   <div class="panel">
     <p class="kicker">간단한 게임 · 3D 속도감</p>
     <h1 id="titleH">스침<span lang="en">GRAZE</span></h1>
-    <p class="lead">해 질 녘 협곡 서킷을 달린다. 앞차를 가까이 스칠수록 부스트가 많이 차고, 연달아 스치면 콤보가 쌓여 계속 빨라진다. 부딪히면 크게 느려지고, 세 번 부딪히면 끝.</p>
+    <p class="lead">해 질 녘 협곡 서킷을 달린다. 앞차를 가까이 스칠수록 부스트가 많이 차고, 연달아 스치면 콤보가 쌓여 계속 빨라지고, 콤보 부스트가 가득 차면 앞차를 전부 날리며 질주한다. 부딪히면 크게 느려지고, 세 번 부딪히면 끝.</p>
     <dl class="keys key-only">
       <div><dt>A D 또는 ← →</dt><dd>좌우 이동</dd></div>
       <div><dt>Space, W 또는 ↑</dt><dd>부스트</dd></div>
@@ -268,6 +304,7 @@ kbd { font: 700 12px/1 var(--font); border: 2px solid currentColor; padding: 3px
       <div><dt>최고 속도</dt><dd id="oTop">0 km/h</dd></div>
       <div><dt>스침</dt><dd id="oNear">0회</dd></div>
       <div><dt>최고 콤보</dt><dd id="oCombo">×0</dd></div>
+      <div><dt>날린 차</dt><dd id="oSmash">0대</dd></div>
       <div><dt>최고 기록</dt><dd id="oBest">0 m</dd></div>
     </dl>
     <p class="new" id="oNew" hidden>신기록</p>
