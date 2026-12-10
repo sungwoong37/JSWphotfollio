@@ -227,6 +227,8 @@ const SpeedShader = {
     uShock: { value: 0 },
     uShockAmt: { value: 0 },
     uShockC: { value: new THREE.Vector2(0.5, 0.4) },
+    uDark: { value: 0 },
+    uDarkC: { value: new THREE.Vector2(0.5, 0.3) },
   },
   vertexShader: /* glsl */ `
     varying vec2 vUv;
@@ -234,7 +236,8 @@ const SpeedShader = {
   fragmentShader: /* glsl */ `
     uniform sampler2D tDiffuse;
     uniform vec2 uCenter, uShockC;
-    uniform float uAspect, uBlur, uCA, uVig, uVigR, uShock, uShockAmt;
+    uniform float uAspect, uBlur, uCA, uVig, uVigR, uShock, uShockAmt, uDark;
+    uniform vec2 uDarkC;
     varying vec2 vUv;
     void main() {
       vec2 uv = vUv;
@@ -269,6 +272,10 @@ const SpeedShader = {
       }
       float v = smoothstep(uVigR, uVigR + 0.7, r);
       col *= 1.0 - v * uVig;
+      if (uDark > 0.001) {
+        float dd = length((vUv - uDarkC) * vec2(uAspect, 1.0));
+        col *= 1.0 - uDark * smoothstep(0.04, 0.22, dd);
+      }
       gl_FragColor = vec4(col, 1.0);
     }`,
 };
@@ -509,6 +516,12 @@ const SPOILER = 7;
 // 미등 [x, y, z, 폭, 높이, 길이]
 const CAR_LIGHTS = [[-0.6, 0.62, 2.21, 0.5, 0.13, 0.06], [0.6, 0.62, 2.21, 0.5, 0.13, 0.06], [0, 0.64, 2.215, 0.7, 0.04, 0.05]];
 
+// 충돌 기회 회복 아이템 (초록 십자)
+const itemMesh = instanced(unitBoxC, new THREE.MeshBasicMaterial({ color: new THREE.Color(1.6, 3.4, 2.0) }), 8);
+const itemGlowMesh = instanced(unitBoxC, new THREE.MeshBasicMaterial({ color: new THREE.Color(0.35, 1.5, 0.7), transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending, depthWrite: false }), 8);
+const items = [];
+let itemTimer = 15;
+
 const cars = [];
 const carPool = [];
 let waveZ = -90, prevFree = [0, 1, 2, 3];
@@ -564,11 +577,20 @@ function makeWave(z, d, reach) {
     if (!title && occ.length === 1 && d > 0.05 && rnd() < 0.3) c.change = l === 0 ? 1 : l === 3 ? -1 : rnd() < 0.5 ? -1 : 1;
     cars.push(c);
   }
+  if (!title && itemTimer <= 0 && items.length < 2 && free.length) {
+    const l = free[(rnd() * free.length) | 0];
+    items.push({ x: LANES[l], z: z + rand(-3, 3), t: rnd() * 6 });
+    itemTimer = hits > 0 ? rand(10, 16) : rand(20, 30);
+  }
   prevFree = free;
 }
 
 function moveCars(dz, dt) {
   waveZ += dz - TRAFFIC_MS * dt;
+  for (let i = items.length - 1; i >= 0; i--) {
+    items[i].z += dz;
+    if (items[i].z > NEAR) items.splice(i, 1);
+  }
   for (let i = cars.length - 1; i >= 0; i--) {
     const c = cars[i];
     c.z += dz - c.ms * dt;
@@ -684,6 +706,39 @@ const trails = [-1.52, 1.52].map((x) => {
   t.position.set(x, 0.44, -0.8);
   craft.add(t);
   return t;
+});
+
+// 콤보 부스트 충전: 노즐로 빛이 모인다
+const CHARGE_TIME = 0.9;
+const NOZZLES = [[-0.98, 0.42, 1.31], [0.98, 0.42, 1.31], [0, 0.5, 1.58]];
+const CHG_N = 72;
+const chargeMesh = new THREE.InstancedMesh(unitBoxC, new THREE.MeshBasicMaterial({ color: new THREE.Color(3.4, 2.5, 1.1), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }), CHG_N);
+chargeMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+chargeMesh.frustumCulled = false;
+chargeMesh.count = 0;
+craft.add(chargeMesh);
+const chg = Array.from({ length: CHG_N }, (_, i) => ({ n: i % 3, x: 0, y: 0, z: 0, s: 1 }));
+function seedChg(p) {
+  const [nx, ny, nz] = NOZZLES[p.n];
+  const a = rand(0, Math.PI * 2), r = rand(1.4, 3.4);
+  p.x = nx + Math.cos(a) * r;
+  p.y = Math.max(0.1, ny + Math.sin(a) * r * 0.7);
+  p.z = nz + rand(0.2, 2.2);
+  p.s = rand(0.6, 1.2);
+}
+const chargeGlows = NOZZLES.map(([x, y, z]) => {
+  const m = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 10), new THREE.MeshBasicMaterial({ color: new THREE.Color(4, 3, 1.5), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+  m.position.set(x, y, z + 0.05);
+  m.visible = false;
+  craft.add(m);
+  return m;
+});
+const chargeRings = [0, 1].map(() => {
+  const m = new THREE.Mesh(new THREE.RingGeometry(0.92, 1, 48), new THREE.MeshBasicMaterial({ color: new THREE.Color(2.6, 2.0, 1.0), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
+  m.position.set(0, 0.45, 1.7);
+  m.visible = false;
+  craft.add(m);
+  return m;
 });
 
 /* ---------- fx particles ---------- */
@@ -849,6 +904,16 @@ const audio = {
     this.tone('sawtooth', 55, 220, 0.9, 0.16);
     this.tone('square', 440, 880, 0.25, 0.08, 0.05);
   },
+  charge() {
+    this.tone('sawtooth', 70, 520, 0.9, 0.14);
+    this.tone('sine', 600, 1900, 0.85, 0.08);
+    this.noiseHit(0.9, 'bandpass', 300, 5000, 0.35, 1.2);
+  },
+  heal() {
+    this.tone('triangle', 660, 660, 0.1, 0.14);
+    this.tone('triangle', 880, 880, 0.1, 0.14, 0.08);
+    this.tone('triangle', 1320, 1320, 0.18, 0.14, 0.16);
+  },
   smash() {
     this.noiseHit(0.35, 'lowpass', 4200, 200, 0.6, 0.8);
     this.tone('square', 180, 60, 0.18, 0.12);
@@ -943,6 +1008,7 @@ let state = 'title';
 let runT = 0, dist = 0, kmh = 240, topKmh = 0, nearCount = 0;
 let combo = 0, comboT = 0, comboKmh = 0, comboBoost = 0, bestCombo = 0;
 let od = 0, odT = 0, odAmt = 0, smash = 0, smashTotal = 0;
+let chargeT = 0, releaseT = 0, darkAmt = 0;
 let px = 0, vx = 0, playerZ = 0, gauge = 0.35, boostAmt = 0, boosting = false, boostHeld = false;
 let slowT = 0, hitstop = 0, dyingT = 0, flashA = 0, tierIdx = 0, prevKmhShown = -1;
 let hits = 0, pen = 0, invT = 0, scrapeT = 0, brakeAmt = 0;
@@ -988,6 +1054,8 @@ function reset() {
   dist = 0; topKmh = 0; nearCount = 0;
   combo = 0; comboT = 0; comboKmh = 0; comboBoost = 0; bestCombo = 0;
   od = AUTO && qs.has('od') ? 0.97 : 0; odT = 0; odAmt = 0; smash = 0; smashTotal = 0;
+  chargeT = 0; releaseT = 0; darkAmt = 0;
+  items.length = 0; itemTimer = AUTO && qs.has('item') ? 0 : rand(12, 18);
   showCombo();
   px = 0; vx = 0; playerZ = 0; gauge = 0.35; boostAmt = 0; boosting = false;
   slowT = 0; hitstop = 0; dyingT = 0; tierIdx = 0;
@@ -1112,9 +1180,9 @@ function nearMiss(r) {
   const gain = gr.gauge + 0.01 * Math.min(combo, 10);
   gauge = Math.min(1, gauge + gain);
   const power = 1 - gi / (GRADES.length - 1);
-  if (odT <= 0) {
+  if (odT <= 0 && chargeT <= 0) {
     od = Math.min(1, od + (0.05 + 0.04 * power) * (1 + 0.08 * Math.min(combo, 15)));
-    if (od >= 1) startOD();
+    if (od >= 1) startCharge();
   }
   slowT = 0.1 + 0.08 * power;
   flashA = Math.max(flashA, (reduced ? 0.06 : 0.16) + 0.14 * power);
@@ -1125,10 +1193,47 @@ function nearMiss(r) {
   if (gi <= 1) audio.tone('triangle', 880, gi === 0 ? 1760 : 1320, 0.14, 0.1);
   popText(gr.name, `${gi === 0 ? '접촉' : `${g.toFixed(2)} m`} · 부스트 +${Math.round(gain * 100)}%${combo > 1 ? ` · 콤보 ×${combo}` : ''}`, gr.cls);
   $('hudNear').textContent = String(nearCount);
+  if (chargeT > 0) popText('COMBO BOOST', '충전 중', 'g0');
   showCombo(true);
   for (let i = 0; i < 10 + 10 * power; i++) emitSpark(px + r.side * PW, rand(0.3, 0.8), playerZ + rand(-1.5, 1), r.side);
 }
 
+// 발동 직전: 슬로우, 화면 어둡게, 노즐로 빛이 모인다
+function startCharge() {
+  chargeT = CHARGE_TIME; od = 1;
+  invT = Math.max(invT, 0.6);
+  chg.forEach(seedChg);
+  audio.charge();
+}
+// 모은 빛을 터뜨리며 튀어 나간다
+function launchOD() {
+  startOD();
+  releaseT = 0.35;
+  for (const [nx, ny, nz] of NOZZLES) {
+    for (let i = 0; i < 16; i++) emitSpark(px + nx, ny, playerZ + nz, rnd() < 0.5 ? -1 : 1);
+  }
+  camState.back += 3.5;
+  playerZ -= 2.5;
+  hitstop = 0.05;
+}
+function pickLife() {
+  audio.heal();
+  flashA = Math.max(flashA, reduced ? 0.12 : 0.4);
+  $('flash').style.background = '#d8ffe4';
+  camState.punch += 3;
+  if (hits > 0) {
+    hits--;
+    updateLives();
+    popText('기회 +1', `남은 기회 ${LIVES - hits}`, 'life');
+  } else {
+    gauge = 1;
+    popText('기회 가득', '대신 부스트 100%', 'life');
+  }
+  const lv = $('hudLives').parentElement;
+  lv.classList.remove('gain');
+  void lv.offsetWidth;
+  lv.classList.add('gain');
+}
 function startOD() {
   odT = OD_TIME; od = 1; smash = 0;
   invT = 0;
@@ -1227,6 +1332,10 @@ function autopilot() {
     let nz = 1e9;
     for (const c of cars) if (!c.hit && c.z < playerZ && -c.z < nz) { nz = -c.z; target = c.x + (c.x > 0 ? -1 : 1) * (CAR_HW + PW + parseFloat(qs.get('graze'))); }
   }
+  if (qs.get('item') === '1') {
+    let nz = 400;
+    for (const it of items) if (it.z < playerZ && -it.z < nz) { nz = -it.z; target = it.x; }
+  }
   if (qs.has('ram')) {
     let nz = 1e9;
     for (const c of cars) if (!c.hit && c.z < playerZ && -c.z < nz) { nz = -c.z; target = c.x; }
@@ -1308,11 +1417,19 @@ function updatePlay(dt) {
     scrapeT -= dt;
     if (scrapeT <= 0) { audio.scrape(); scrapeT = 0.09; }
   }
-  playerZ = damp(playerZ, -boostAmt * 0.9, 4, dt);
+  playerZ = damp(playerZ, -boostAmt * 0.9 - odAmt * 2, 4, dt);
 
   moveWorld(dz, dt);
 
   const pf = playerZ + ZF, pb = playerZ + ZB;
+  itemTimer -= dt;
+  for (let i = items.length - 1; i >= 0; i--) {
+    const it = items[i];
+    if (it.z > pf - 1.2 && it.z - dz < pb + 1.2 && Math.abs(px - it.x) < 1.8) {
+      items.splice(i, 1);
+      pickLife();
+    }
+  }
   for (const c of cars) {
     if (c.hit) continue;
     if (odT > 0) {
@@ -1337,7 +1454,7 @@ function updatePlay(dt) {
     }
   }
 
-  if (comboT > 0 && odT <= 0) {
+  if (comboT > 0 && odT <= 0 && chargeT <= 0) {
     comboT -= dt;
     if (comboT <= 0) breakCombo();
   }
@@ -1415,6 +1532,27 @@ function drawWorld() {
   finish(lampMesh, l);
 
   drawCars();
+  drawItems();
+}
+
+function drawItems() {
+  let n = 0, g = 0;
+  for (const it of items) {
+    if (it.z < FAR - 40) continue;
+    const y = 1.3 + Math.sin(camState.t * 3 + it.t) * 0.15;
+    ce.set(0, camState.t * 2.4 + it.t, 0);
+    cq.setFromEuler(ce);
+    cv.set(it.x, y, it.z);
+    cm.compose(cv, cq, ONE);
+    pm.makeScale(0.38, 1.3, 0.38).premultiply(cm);
+    pm.toArray(itemMesh.instanceMatrix.array, n++ * 16);
+    pm.makeScale(1.3, 0.38, 0.38).premultiply(cm);
+    pm.toArray(itemMesh.instanceMatrix.array, n++ * 16);
+    put(itemGlowMesh, g++, it.x, 0.03, it.z, 2.4, 0.04, 2.4);
+    put(itemGlowMesh, g++, it.x, 3.5, it.z, 0.12, 7, 0.12);
+  }
+  finish(itemMesh, n);
+  finish(itemGlowMesh, g);
 }
 
 const cm = new THREE.Matrix4(), pm = new THREE.Matrix4(), cq = new THREE.Quaternion(), ce = new THREE.Euler(), cv = new THREE.Vector3(), ONE = new THREE.Vector3(1, 1, 1);
@@ -1527,6 +1665,11 @@ function frame(now) {
   if (hitstop > 0) hitstop -= dtR;
   let ts = 1;
   if (slowT > 0) { slowT -= dtR; ts = lerp(1, 0.35, clamp(slowT / 0.15, 0, 1)); }
+  if (chargeT > 0 && state === 'play') {
+    chargeT -= dtR;
+    ts = Math.min(ts, 0.18);
+    if (chargeT <= 0) { chargeT = 0; launchOD(); }
+  }
   if (hitstop > 0) ts = 0;
   const dt = dtR * ts;
 
@@ -1548,7 +1691,7 @@ function frame(now) {
 
   // 기체 자세
   const alive = state !== 'dying' && state !== 'over';
-  craft.visible = alive && !(invT > 0 && state === 'play' && ((invT / 0.08) | 0) % 2 === 0);
+  craft.visible = alive && !(invT > 0 && chargeT <= 0 && odT <= 0 && state === 'play' && ((invT / 0.08) | 0) % 2 === 0);
   if (alive) {
     craft.position.set(px, 0.16 + Math.sin(now / 160) * 0.03 + (state === 'play' ? Math.sin(now / 9) * 0.012 * k : 0), playerZ);
     craft.rotation.z = damp(craft.rotation.z, clamp(-vx * 0.025, -0.45, 0.45), 10, dtR);
@@ -1567,6 +1710,34 @@ function frame(now) {
     glowCard.position.set(px, 0.03, playerZ + 0.8);
     glowCard.material.opacity = 0.22 + boostAmt * 0.35;
   } else glowCard.visible = false;
+
+  // 충전: 노즐로 빛 알갱이가 모이고, 고리가 좁혀 들어온다
+  const ca = chargeT > 0 ? 1 - chargeT / CHARGE_TIME : 0;
+  if (chargeT > 0) {
+    let n = 0;
+    for (const p of chg) {
+      const [nx, ny, nz] = NOZZLES[p.n];
+      const ddx = nx - p.x, ddy = ny - p.y, ddz = nz - p.z, d = Math.hypot(ddx, ddy, ddz);
+      const sp = (5 + 22 * ca) * p.s * dtR;
+      if (d < 0.12 || sp >= d) seedChg(p);
+      else { p.x += (ddx / d) * sp; p.y += (ddy / d) * sp; p.z += (ddz / d) * sp; }
+      put(chargeMesh, n++, p.x, p.y, p.z, 0.035, 0.035, 0.06 + 0.18 * ca);
+    }
+    finish(chargeMesh, n);
+  } else if (chargeMesh.count) finish(chargeMesh, 0);
+  if (releaseT > 0) releaseT -= dtR;
+  chargeGlows.forEach((m) => {
+    m.visible = ca > 0 || releaseT > 0;
+    const sc = ca > 0 ? (0.06 + 0.42 * ca * ca) * (0.85 + Math.random() * 0.3) : 0.6 * Math.max(0, releaseT / 0.35);
+    m.scale.setScalar(Math.max(sc, 0.001));
+  });
+  chargeRings.forEach((m, i) => {
+    m.visible = ca > 0;
+    const ph = (ca * 2.5 + i * 0.5) % 1;
+    m.scale.setScalar(0.2 + 2.8 * (1 - ph));
+    m.material.opacity = ph * 0.8;
+  });
+  darkAmt = damp(darkAmt, chargeT > 0 ? 0.8 * (reduced ? 0.6 : 1) : 0, chargeT > 0 ? 12 : 6, dtR);
 
   buildTrack();
   if (state !== 'pause') {
@@ -1589,6 +1760,13 @@ function frame(now) {
   const V = toWorld(camState.x, 1.2, 400);
   vp.set(V.x, V.y, V.z).project(camera);
   SU.uCenter.value.set(vp.x * 0.5 + 0.5, vp.y * 0.5 + 0.5);
+  SU.uDark.value = darkAmt;
+  if (darkAmt > 0.001) {
+    const C = toWorld(px, 0.5, -(playerZ + 1.4));
+    vp.set(C.x, C.y, C.z).project(camera);
+    SU.uDarkC.value.set(vp.x * 0.5 + 0.5, vp.y * 0.5 + 0.5);
+  }
+  fx.style.opacity = (1 - darkAmt).toFixed(3);
   if (screenShock < 1) {
     screenShock += dtR / 0.55;
     vp.set(px, 0.6, playerZ).project(camera);
@@ -1615,8 +1793,8 @@ function frame(now) {
     gaugeEl.classList.toggle('full', gauge > 0.99);
     gaugeTxt.textContent = `${Math.round(gauge * 100)}%`;
     odFill.style.transform = `scaleX(${od.toFixed(3)})`;
-    odTxt.textContent = odT > 0 ? `${odT.toFixed(1)}초` : `${Math.round(od * 100)}%`;
-    odGauge.classList.toggle('full', odT > 0);
+    odTxt.textContent = chargeT > 0 ? 'READY' : odT > 0 ? `${odT.toFixed(1)}초` : `${Math.round(od * 100)}%`;
+    odGauge.classList.toggle('full', odT > 0 || chargeT > 0);
     // 콤보 부스트 중에는 UI도 같이 달린다
     const on = odAmt > 0.25 && state === 'play';
     hud.classList.toggle('od', on);
@@ -1743,7 +1921,7 @@ if (qs.get('test') === '1') {
     },
   };
   Object.defineProperty(window, '__THREE_GAME_DIAGNOSTICS__', {
-    get: () => ({ state, kmh: Math.round(kmh), dist: Math.round(dist), cars: cars.length, hits, curv: curvAt(trackS), bend300: Math.round(toWorld(0, 0, 300).x), quality, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }),
+    get: () => ({ state, kmh: Math.round(kmh), dist: Math.round(dist), cars: cars.length, hits, items: items.length, charge: chargeT > 0, curv: curvAt(trackS), bend300: Math.round(toWorld(0, 0, 300).x), quality, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }),
   });
 }
 

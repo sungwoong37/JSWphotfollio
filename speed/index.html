@@ -86,6 +86,9 @@ html, body {
 .pop.g0 { background: #f6f1e9; color: var(--hot); }
 .pop.g0 b { font-size: 30px; }
 .pop.g2 { background: #cfe9f6; }
+.pop.life { background: #8ff0b0; color: var(--ink); }
+.plate.gain { animation: gain .6s ease-out; }
+@keyframes gain { 0% { background: #8ff0b0; color: var(--ink); transform: scale(1.15); } 100% { background: var(--ink); transform: scale(1); } }
 .pop.g3 { background: var(--paper); }
 .pop.bad { background: var(--hot); color: #f6f1e9; }
 .pop.on { animation: pop .7s ease-out forwards; }
@@ -210,7 +213,7 @@ kbd { font: 700 12px/1 var(--font); border: 2px solid currentColor; padding: 3px
 @keyframes soft { 0% { opacity: 0; } 15% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   .tier.on, .pop.on { animation: soft 1.2s linear forwards; }
-  .combo.bump, .hud.od .top, #odFrame, .gauge.od-g.full i { animation: none; }
+  .combo.bump, .hud.od .top, #odFrame, .gauge.od-g.full i, .plate.gain { animation: none; }
   .hud.od .plate, .hud.od .combo, .speed.od { animation: none; transform: none; }
   .speed.od { transform: translateX(-50%); }
 }
@@ -270,7 +273,7 @@ kbd { font: 700 12px/1 var(--font); border: 2px solid currentColor; padding: 3px
   <div class="panel">
     <p class="kicker">간단한 게임 · 3D 속도감</p>
     <h1 id="titleH">스침<span lang="en">GRAZE</span></h1>
-    <p class="lead">해 질 녘 협곡 서킷을 달린다. 앞차를 가까이 스칠수록 부스트가 많이 차고, 연달아 스치면 콤보가 쌓여 계속 빨라지고, 콤보 부스트가 가득 차면 앞차를 전부 날리며 질주한다. 부딪히면 크게 느려지고, 세 번 부딪히면 끝.</p>
+    <p class="lead">해 질 녘 협곡 서킷을 달린다. 앞차를 가까이 스칠수록 부스트가 많이 차고, 연달아 스치면 콤보가 쌓여 계속 빨라지고, 콤보 부스트가 가득 차면 앞차를 전부 날리며 질주한다. 부딪히면 크게 느려지고, 세 번 부딪히면 끝. 초록 십자를 먹으면 기회가 하나 돌아온다.</p>
     <dl class="keys key-only">
       <div><dt>A D 또는 ← →</dt><dd>좌우 이동</dd></div>
       <div><dt>Space, Shift, W 또는 ↑</dt><dd>부스트</dd></div>
@@ -317,6 +320,6 @@ kbd { font: 700 12px/1 var(--font); border: 2px solid currentColor; padding: 3px
 <script type="importmap">
 { "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
 </script>
-<script type="module" src="./game.js?v=20261210c"></script>
+<script type="module" src="./game.js?v=20261210d"></script>
 </body>
 </html>
