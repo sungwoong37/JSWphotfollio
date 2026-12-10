@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>스침 GRAZE · 속도 게임</title>
-<meta name="description" content="해 질 녘 협곡을 끝없이 달리는 3인칭 속도 게임. 부딪히면 끝, 스치면 부스트가 찬다.">
+<meta name="description" content="해 질 녘 협곡 서킷을 달리는 3인칭 속도 게임. 앞차를 스치면 부스트가 차고, 세 번 부딪히면 끝난다.">
 <meta name="theme-color" content="#14110e">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css">
@@ -55,7 +55,7 @@ html, body {
 .hud { position: fixed; inset: 0; pointer-events: none; z-index: 10; }
 .plate { background: var(--ink); color: var(--paper); padding: 6px 10px; }
 .top { position: absolute; top: calc(var(--gap) + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); display: flex; gap: 8px; align-items: stretch; }
-.label { display: block; font-size: 11px; font-weight: 700; color: #c6bba8; line-height: 1.2; }
+.label { display: block; font-size: 11px; font-weight: 700; color: #c6bba8; line-height: 1.2; white-space: nowrap; }
 .val { display: block; font-size: 18px; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .dist .val { min-width: 8.5ch; text-align: right; }
 .speed {
@@ -78,7 +78,9 @@ html, body {
   font-size: 22px; font-weight: 700; color: var(--ink); background: var(--cool);
   padding: 4px 10px; opacity: 0; white-space: nowrap;
 }
+.pop.bad { background: var(--hot); color: #f6f1e9; }
 .pop.on { animation: pop .7s ease-out forwards; }
+.lives { letter-spacing: .12em; }
 @keyframes pop {
   0% { opacity: 1; transform: translate(-50%, 10px) scale(1.35); }
   25% { opacity: 1; transform: translate(-50%, 0) scale(1); }
@@ -163,6 +165,8 @@ kbd { font: 700 12px/1 var(--font); border: 2px solid currentColor; padding: 3px
 @media (max-width: 600px) {
   .top { top: calc(58px + env(safe-area-inset-top)); }
   .val { font-size: 16px; }
+  .plate { padding: 5px 8px; }
+  .dist .val { min-width: 7.5ch; }
   .speed { bottom: calc(16px + env(safe-area-inset-bottom)); }
   .touch .speed { left: 16px; transform: none; width: calc(100% - 132px); }
 }
@@ -183,6 +187,7 @@ kbd { font: 700 12px/1 var(--font); border: 2px solid currentColor; padding: 3px
   <div class="top">
     <div class="plate dist"><span class="label">+거리</span><span class="val" id="hudDist">0.0 m</span></div>
     <div class="plate"><span class="label">스침</span><span class="val" id="hudNear">0</span></div>
+    <div class="plate"><span class="label">기회</span><span class="val lives" id="hudLives" aria-label="남은 기회">●●●</span></div>
   </div>
   <div class="tier" id="tier"><b id="tierNum">500</b><span id="tierName">가속</span></div>
   <div class="pop" id="pop">스침</div>
@@ -198,7 +203,7 @@ kbd { font: 700 12px/1 var(--font); border: 2px solid currentColor; padding: 3px
   <div class="panel">
     <p class="kicker">간단한 게임 · 3D 속도감</p>
     <h1 id="titleH">스침<span lang="en">GRAZE</span></h1>
-    <p class="lead">해 질 녘 협곡을 끝까지 달린다. 부딪히면 끝, 가까이 스칠수록 부스트가 찬다.</p>
+    <p class="lead">해 질 녘 협곡 서킷을 달린다. 앞차를 가까이 스칠수록 부스트가 차고, 부딪히면 크게 느려진다. 세 번 부딪히면 끝.</p>
     <dl class="keys key-only">
       <div><dt>A D 또는 ← →</dt><dd>좌우 이동</dd></div>
       <div><dt>Shift, W 또는 ↑</dt><dd>부스트</dd></div>

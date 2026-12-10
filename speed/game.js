@@ -35,10 +35,131 @@ const FAR = -950;
 const NEAR = 40;
 const BOOST_KMH = 320;
 const GRAZE = 1.3;
+// 다른 차
+const LANES = [-6.6, -2.2, 2.2, 6.6];
+const TRAFFIC_KMH = 190, TRAFFIC_MS = TRAFFIC_KMH / 3.6;
+const CAR_HW = 0.95, CAR_L = 4.4;
+const LIVES = 3;
+// 코너
+const BANK = 40;
+const DRIFT = 13;
+const RAIL_X = 11.3;
 
 const baseKmh = (t) => 300 + 820 * (1 - Math.exp(-t / 55)) + 2.2 * t;
 const latSpeed = (kmh) => 20 + (kmh / 3.6) * 0.035;
-const rowInterval = (d) => lerp(1.15, 0.55, d);
+const waveInterval = (d) => lerp(1.7, 0.8, d);
+
+/* ---------- 코너: 직선 트랙 좌표를 곡선 트랙으로 ---------- */
+// 물체는 모두 곧은 트랙 위에 두고 정점 셰이더에서 굽힌다.
+// 표 한 칸 = 플레이어 기준 거리 d 에서 (중심선 x, 직선 대비 z 차이, 진행 방향, 곡률)
+const TR_N = 80, TR_D0 = -60, TR_STEP = 15;
+const BU = { uTr: { value: new Float32Array(TR_N * 4) }, uBank: { value: BANK } };
+const BEND_GLSL = /* glsl */ `
+uniform vec4 uTr[${TR_N}];
+uniform float uBank;
+vec4 bendW(vec4 wp) {
+  float f = (-wp.z - (${TR_D0.toFixed(1)})) / ${TR_STEP.toFixed(1)};
+  float fc = clamp(f, 0.0, ${(TR_N - 1.001).toFixed(3)});
+  int i = int(fc);
+  vec4 a = mix(uTr[i], uTr[i + 1], fc - float(i));
+  float ex = (f - fc) * ${TR_STEP.toFixed(1)};
+  float dc = ${TR_D0.toFixed(1)} + fc * ${TR_STEP.toFixed(1)};
+  float c = cos(a.z), s = sin(a.z);
+  float xl = wp.x;
+  wp.x = a.x + ex * s + xl * c;
+  wp.z = -dc + a.y - ex * c + xl * s;
+  wp.y -= uBank * a.w * clamp(xl, -14.0, 14.0);
+  return wp;
+}
+`;
+{
+  const C = THREE.ShaderChunk;
+  const pv = C.project_vertex.replace('mvPosition = modelViewMatrix * mvPosition;', 'mvPosition = viewMatrix * bendW( modelMatrix * mvPosition );');
+  const wv = C.worldpos_vertex.replace('worldPosition = modelMatrix * worldPosition;', 'worldPosition = bendW( modelMatrix * worldPosition );');
+  if (pv === C.project_vertex || wv === C.worldpos_vertex) throw new Error('three 셰이더 조각이 바뀌었다');
+  C.project_vertex = pv;
+  C.worldpos_vertex = wv;
+  C.batching_pars_vertex += BEND_GLSL;
+}
+function bindBend(sh) { sh.uniforms.uTr = BU.uTr; sh.uniforms.uBank = BU.uBank; }
+const bendDepth = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
+bendDepth.onBeforeCompile = bindBend;
+
+// 코스: 직선과 코너 구간을 앞으로 계속 이어 붙인다
+const course = [];
+let courseEnd = 0, turnSign = 1, trackS = 0, heading = 0;
+const sstep = (t) => t * t * (3 - 2 * t);
+function courseReset(s) {
+  course.length = 0;
+  course.push({ s0: s - 600, s1: s + 260, K: 0 });
+  courseEnd = s + 260;
+  turnSign = rnd() < 0.5 ? -1 : 1;
+  extendCourse(s);
+}
+function extendCourse(s) {
+  const ms = Math.max(kmh, 260) / 3.6;
+  const d = clamp((kmh - 300) / 900, 0, 1);
+  while (courseEnd < s + 1300) {
+    const prev = course[course.length - 1];
+    let len, K = 0;
+    if (prev.K !== 0) len = clamp(ms * rand(1.4, 2.8), 140, 800);
+    else {
+      len = clamp(ms * rand(3.2, 5.5), 380, 2200);
+      if (rnd() < 0.75) turnSign = -turnSign;
+      K = turnSign / rand(lerp(340, 235, d), lerp(500, 340, d));
+    }
+    course.push({ s0: courseEnd, s1: courseEnd + len, K });
+    courseEnd += len;
+  }
+  while (course.length > 3 && course[1].s1 < s - 400) course.shift();
+}
+function curvAt(s) {
+  for (const c of course) {
+    if (s >= c.s1) continue;
+    if (s < c.s0 || c.K === 0) return 0;
+    const u = (s - c.s0) / (c.s1 - c.s0);
+    return c.K * sstep(Math.min(u / 0.3, 1)) * sstep(Math.min((1 - u) / 0.3, 1));
+  }
+  return 0;
+}
+const TR = BU.uTr.value;
+function buildTrack() {
+  const i0 = -TR_D0 / TR_STEP;
+  let th = 0, x = 0, z = 0;
+  TR.fill(0, i0 * 4, i0 * 4 + 3);
+  TR[i0 * 4 + 3] = curvAt(trackS);
+  for (let i = i0; i < TR_N - 1; i++) {
+    const d = TR_D0 + i * TR_STEP, k = curvAt(trackS + d + TR_STEP / 2);
+    const tm = th + k * TR_STEP / 2;
+    th += k * TR_STEP;
+    x += TR_STEP * Math.sin(tm); z -= TR_STEP * Math.cos(tm);
+    const o = (i + 1) * 4, dn = d + TR_STEP;
+    TR[o] = x; TR[o + 1] = z + dn; TR[o + 2] = th; TR[o + 3] = curvAt(trackS + dn);
+  }
+  th = 0; x = 0; z = 0;
+  for (let i = i0; i > 0; i--) {
+    const d = TR_D0 + i * TR_STEP, k = curvAt(trackS + d - TR_STEP / 2);
+    const tm = th - k * TR_STEP / 2;
+    th -= k * TR_STEP;
+    x -= TR_STEP * Math.sin(tm); z += TR_STEP * Math.cos(tm);
+    const o = (i - 1) * 4, dn = d - TR_STEP;
+    TR[o] = x; TR[o + 1] = z + dn; TR[o + 2] = th; TR[o + 3] = curvAt(trackS + dn);
+  }
+}
+// 셰이더와 같은 변환 (카메라 조준용)
+const tp = { x: 0, y: 0, z: 0 };
+function toWorld(xl, y, d) {
+  const f = (d - TR_D0) / TR_STEP;
+  const fc = clamp(f, 0, TR_N - 1.001);
+  const i = fc | 0, t = fc - i, o = i * 4;
+  const ax = lerp(TR[o], TR[o + 4], t), az = lerp(TR[o + 1], TR[o + 5], t);
+  const th = lerp(TR[o + 2], TR[o + 6], t), k = lerp(TR[o + 3], TR[o + 7], t);
+  const ex = (f - fc) * TR_STEP, dc = TR_D0 + fc * TR_STEP, c = Math.cos(th), sn = Math.sin(th);
+  tp.x = ax + ex * sn + xl * c;
+  tp.z = -dc + az - ex * c + xl * sn;
+  tp.y = y - BANK * k * clamp(xl, -14, 14);
+  return tp;
+}
 
 /* ---------- renderer / post ---------- */
 
@@ -219,10 +340,11 @@ const sandTex = canvasTex(256, 512, (g, w, h) => {
     g.fillRect(rnd() * w, rnd() * h, 2, 2);
   }
 }, 6, GROUND_LEN / 60);
-const ground = new THREE.Mesh(new THREE.PlaneGeometry(600, GROUND_LEN), new THREE.MeshLambertMaterial({ map: sandTex }));
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(400, GROUND_LEN, 34, 260), new THREE.MeshLambertMaterial({ map: sandTex }));
 ground.rotation.x = -Math.PI / 2;
 ground.position.set(0, -0.02, NEAR - GROUND_LEN / 2);
 ground.receiveShadow = true;
+ground.frustumCulled = false;
 scene.add(ground);
 
 const TRACK_TILE = 32;
@@ -239,10 +361,11 @@ const trackTex = canvasTex(256, 512, (g, w, h) => {
   g.fillStyle = '#c8321e';
   for (let y = 0; y < h; y += 64) { g.fillRect(0, y, 6, 32); g.fillRect(w - 6, y, 6, 32); }
 }, 1, GROUND_LEN / TRACK_TILE);
-const track = new THREE.Mesh(new THREE.PlaneGeometry(TRACK * 2 + 2.6, GROUND_LEN), new THREE.MeshLambertMaterial({ map: trackTex }));
+const track = new THREE.Mesh(new THREE.PlaneGeometry(TRACK * 2 + 2.6, GROUND_LEN, 2, 260), new THREE.MeshLambertMaterial({ map: trackTex }));
 track.rotation.x = -Math.PI / 2;
 track.position.set(0, 0, NEAR - GROUND_LEN / 2);
 track.receiveShadow = true;
+track.frustumCulled = false;
 scene.add(track);
 
 /* ---------- instanced helpers ---------- */
@@ -278,26 +401,6 @@ function finish(m, n) {
   m.count = n;
   m.instanceMatrix.needsUpdate = true;
   if (m.instanceColor) m.instanceColor.needsUpdate = true;
-}
-
-// 월드 좌표 기준 사선 경고 줄무늬
-function hazardStripes(mat, scale) {
-  mat.onBeforeCompile = (sh) => {
-    sh.vertexShader = sh.vertexShader
-      .replace('#include <common>', '#include <common>\nvarying vec3 vW;')
-      .replace('#include <begin_vertex>', `#include <begin_vertex>
-        vec4 wq = vec4(transformed, 1.0);
-        #ifdef USE_INSTANCING
-          wq = instanceMatrix * wq;
-        #endif
-        vW = (modelMatrix * wq).xyz;`);
-    sh.fragmentShader = sh.fragmentShader
-      .replace('#include <common>', '#include <common>\nvarying vec3 vW;')
-      .replace('vec4 diffuseColor = vec4( diffuse, opacity );',
-        `float st = step(0.5, fract((vW.x + vW.y) * ${scale.toFixed(2)}));
-        vec4 diffuseColor = vec4(mix(diffuse, vec3(0.012, 0.01, 0.009), st), opacity);`);
-  };
-  return mat;
 }
 
 /* ---------- canyon ---------- */
@@ -345,128 +448,134 @@ const ARCH_SP = 120, ARCH_N = Math.ceil((NEAR - FAR + 120) / ARCH_SP);
 const structMesh = instanced(unitBox, new THREE.MeshLambertMaterial({ color: 0x2a2326 }), POST_N * 2 + ARCH_N * 3, { shadow: true });
 const lampMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 2.7, 3.0) });
 const lampMesh = instanced(unitBoxC, lampMat, POST_N * 2 + ARCH_N);
-let postPhase = 0, archPhase = 0;
+let postPhase = 0, postTotal = 0, archPhase = 0;
 
-/* ---------- obstacles & pads ---------- */
+// 가드레일 (빨강·흰색 번갈아)
+const railMesh = instanced(unitBox, new THREE.MeshLambertMaterial({ color: 0xffffff }), POST_N * 2, { shadow: true, color: true });
+const RAIL_C = [new THREE.Color('#b8301c'), new THREE.Color('#e6dccb')];
 
-const bodyMat = new THREE.MeshLambertMaterial({ color: 0xffffff });
-const OBS_MAX = 320;
-const obsMesh = instanced(unitBox, bodyMat, OBS_MAX, { shadow: true, color: true });
-const capMat = hazardStripes(new THREE.MeshBasicMaterial({ color: 0xf0e2c6 }), 0.9);
-const capMesh = instanced(unitBox, capMat, OBS_MAX * 2);
-const seamMesh = instanced(unitBoxC, new THREE.MeshBasicMaterial({ color: new THREE.Color(3.0, 1.2, 0.45) }), OBS_MAX);
-const padMesh = instanced(unitBoxC, new THREE.MeshBasicMaterial({ color: new THREE.Color(1.1, 2.2, 3.2) }), 64);
-const WALL_C = new THREE.Color('#3b3236'), PILLAR_C = new THREE.Color('#1e1a1d'), BEAM_C = new THREE.Color('#2a2326');
-
-const rows = [];
-const rowPool = [];
-function newRow() {
-  let r = rowPool.pop();
-  if (!r) {
-    r = { items: [], n: 0, gaps: [], z: 0, d: 3, minGap: 99, side: 1, judged: false, pad: false, padX: 0, padHit: false };
-    for (let i = 0; i < 26; i++) r.items.push({ x: 0, w: 0, h: 0, y0: 0, solid: true, kind: 0 });
+// 코너 바깥쪽 화살표 표지
+const chevTex = canvasTex(128, 64, (g, w, h) => {
+  g.fillStyle = '#c8321e'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#f6efe2';
+  for (const x0 of [14, 54, 94]) {
+    g.beginPath();
+    g.moveTo(x0, 8); g.lineTo(x0 + 14, 8); g.lineTo(x0 + 30, 32); g.lineTo(x0 + 14, 56); g.lineTo(x0, 56); g.lineTo(x0 + 16, 32);
+    g.closePath(); g.fill();
   }
-  r.n = 0; r.gaps.length = 0; r.open = false; r.minGap = 99; r.judged = false; r.pad = false; r.padHit = false;
-  return r;
-}
-function block(r, x0, x1, h, kind = 0, y0 = 0, solid = true) {
-  if (x1 - x0 < 0.3 || r.n >= r.items.length) return;
-  const it = r.items[r.n++];
-  it.x = (x0 + x1) / 2; it.w = x1 - x0; it.h = h; it.y0 = y0; it.solid = solid; it.kind = kind;
-}
-function pillars(r, a, b) {
-  let x = a;
-  while (x < b - 0.3) {
-    let w = rand(1.4, 3.2);
-    if (x + w > b) w = b - x;
-    block(r, x, x + w, rand(4, 15), 1);
-    x += w + rand(0.3, 1.2);
-  }
-}
+}, 1, 1);
+chevTex.wrapS = chevTex.wrapT = THREE.ClampToEdgeWrapping;
+const chevMesh = instanced(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: chevTex, side: THREE.DoubleSide, color: new THREE.Color(1.25, 1.25, 1.25) }), 64);
+const SIGN_SP = 22;
 
-let cursorZ = -200, pathC = 0, lastGaps = [0], rowCount = 0, seq = null;
+/* ---------- traffic ---------- */
 
-function spawnRows() {
-  while (cursorZ > FAR) {
-    const kmh = baseKmh(runT);
+const CARS_MAX = 72;
+const carBodyMesh = instanced(unitBox, new THREE.MeshLambertMaterial({ color: 0xffffff }), CARS_MAX * 2, { shadow: true, color: true });
+const carDarkMesh = instanced(unitBox, new THREE.MeshLambertMaterial({ color: 0xffffff }), CARS_MAX * 7, { shadow: true, color: true });
+const carLightMesh = instanced(unitBoxC, new THREE.MeshBasicMaterial({ color: 0xffffff }), CARS_MAX * 3, { color: true });
+const CAR_COLORS = ['#e8e1d3', '#1f2126', '#2c5d8a', '#d0a63a', '#56653f', '#8f2a20', '#7c7f86', '#e06a2c'].map((c) => new THREE.Color(c));
+const GLASS_C = new THREE.Color('#1c2630'), TIRE_C = new THREE.Color('#121012');
+const TAIL_C = new THREE.Color(5, 0.32, 0.18), TAIL_DIM = new THREE.Color(1.6, 0.1, 0.06), SIGNAL_C = new THREE.Color(5, 2.4, 0.3);
+// [0 차체 / 1 어두운 부분, x, 바닥 y, z, 폭, 높이, 길이], 차 뒤쪽이 +z
+const CAR_PARTS = [
+  [0, 0, 0.2, 0, 1.9, 0.58, 4.4],
+  [0, 0, 1.22, 0.35, 1.42, 0.07, 1.75],
+  [1, 0, 0.76, 0.3, 1.56, 0.48, 2.15],
+  [1, -0.84, 0, -1.4, 0.34, 0.64, 0.72],
+  [1, 0.84, 0, -1.4, 0.34, 0.64, 0.72],
+  [1, -0.84, 0, 1.4, 0.34, 0.64, 0.72],
+  [1, 0.84, 0, 1.4, 0.34, 0.64, 0.72],
+  [1, 0, 0.98, 2.0, 1.8, 0.06, 0.4],
+  [1, 0, 0.08, 2.18, 1.75, 0.14, 0.08],
+];
+const SPOILER = 7;
+// 미등 [x, y, z, 폭, 높이, 길이]
+const CAR_LIGHTS = [[-0.6, 0.62, 2.21, 0.5, 0.13, 0.06], [0.6, 0.62, 2.21, 0.5, 0.13, 0.06], [0, 0.64, 2.215, 0.7, 0.04, 0.05]];
+
+const cars = [];
+const carPool = [];
+let waveZ = -90, prevFree = [0, 1, 2, 3];
+function newCar() {
+  const c = carPool.pop() || {};
+  Object.assign(c, {
+    x: 0, y: 0, z: 0, ms: TRAFFIC_MS, lane: 0, tx: 0, change: 0, changing: false, color: CAR_COLORS[0], spoiler: false,
+    minGap: 99, side: 1, judged: false, hit: false, hitT: 0, vx: 0, vy: 0, yaw: 0, roll: 0, wy: 0, wr: 0,
+  });
+  return c;
+}
+function clearCars() {
+  while (cars.length) carPool.push(cars.pop());
+}
+function spawnTraffic() {
+  while (waveZ > FAR) {
     const d = clamp((kmh - 300) / 900, 0, 1);
-    let interval = rowInterval(d);
-    if (seq) interval *= 0.85;
-    cursorZ -= (kmh / 3.6) * interval;
-    makeRow(cursorZ, d, interval, kmh);
+    const interval = waveInterval(d);
+    waveZ -= Math.max(kmh / 3.6 - TRAFFIC_MS, 15) * interval;
+    makeWave(waveZ, d, latSpeed(kmh) * interval * 0.6);
   }
 }
-
-function makeRow(z, d, interval, kmh) {
-  const r = newRow();
-  r.z = z;
-  const reach = latSpeed(kmh) * interval * 0.55;
-  let G = lerp(7, 4.4, d) * rand(1, 1.12);
-  if (rowCount < 2) G = 8;
-  const lo = -TRACK + G / 2 + 0.4, hi = TRACK - G / 2 - 0.4;
-  let a = lo, b = hi;
-  for (const g of lastGaps) { a = Math.max(a, g - reach); b = Math.min(b, g + reach); }
-  if (a > b) { a = clamp(pathC - reach, lo, hi); b = clamp(pathC + reach, lo, hi); }
-
-  let kind;
-  const roll = rnd();
-  if (seq) kind = 'slalom';
-  else if (rowCount < 3) kind = 'wall';
-  else if (d > 0.2 && roll < 0.09) { seq = { left: 3 + ((rnd() * 3) | 0), side: rnd() < 0.5 ? -1 : 1 }; kind = 'slalom'; }
-  else if (roll < 0.34) kind = 'wall';
-  else if (roll < 0.62) kind = 'forest';
-  else if (roll < 0.8 && d > 0.1) kind = 'split';
-  else kind = 'slab';
-
-  let c = rand(a, b);
-  if (kind === 'slalom') {
-    c = clamp(seq.side * Math.min(reach * 0.45, hi), a, b);
-    seq.side *= -1;
-    if (--seq.left <= 0) seq = null;
-    kind = 'wall';
+function makeWave(z, d, reach) {
+  const title = state === 'title';
+  const pool = title ? [0, 3] : [0, 1, 2, 3];
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = (rnd() * (i + 1)) | 0;
+    [pool[i], pool[j]] = [pool[j], pool[i]];
   }
+  const r = rnd();
+  const n = title ? 1 : r < lerp(0.55, 0.2, d) ? 1 : r < lerp(0.92, 0.62, d) ? 2 : 3;
+  const occ = pool.slice(0, n);
+  let free = [0, 1, 2, 3].filter((l) => !occ.includes(l));
+  // 바로 앞 무리의 빈 차선에서 닿을 수 있는 빈 차선이 꼭 하나는 있게
+  const reachable = () => free.some((f) => prevFree.some((p) => Math.abs(LANES[f] - LANES[p]) <= reach));
+  if (!title && !reachable()) {
+    let bi = 0, bd = 1e9;
+    occ.forEach((l, i) => {
+      const dd = Math.min(...prevFree.map((p) => Math.abs(LANES[l] - LANES[p])));
+      if (dd < bd) { bd = dd; bi = i; }
+    });
+    occ.splice(bi, 1);
+    free = [0, 1, 2, 3].filter((l) => !occ.includes(l));
+  }
+  for (const l of occ) {
+    if (cars.length >= CARS_MAX) break;
+    const c = newCar();
+    c.lane = l;
+    c.x = LANES[l] + rand(-0.3, 0.3);
+    c.z = z + rand(-5, 5);
+    c.color = CAR_COLORS[(rnd() * CAR_COLORS.length) | 0];
+    c.spoiler = rnd() < 0.4;
+    if (!title && occ.length === 1 && d > 0.05 && rnd() < 0.3) c.change = l === 0 ? 1 : l === 3 ? -1 : rnd() < 0.5 ? -1 : 1;
+    cars.push(c);
+  }
+  prevFree = free;
+}
 
-  if (kind === 'split') {
-    let dir = rnd() < 0.5 ? -1 : 1;
-    let c2 = c + dir * rand(G + 1.6, Math.max(G + 1.8, reach * 0.9));
-    if (c2 < lo || c2 > hi) { dir = -dir; c2 = c + dir * rand(G + 1.6, Math.max(G + 1.8, reach * 0.9)); }
-    if (c2 < lo || c2 > hi) kind = 'wall';
-    else {
-      r.d = 3;
-      const g1 = Math.min(c, c2), g2 = Math.max(c, c2);
-      block(r, -TRACK - 1.5, g1 - G / 2, rand(2.6, 5));
-      block(r, g1 + G / 2, g2 - G / 2, rand(3, 9), 1);
-      block(r, g2 + G / 2, TRACK + 1.5, rand(2.6, 5));
-      r.gaps.push(c, c2);
+function moveCars(dz, dt) {
+  waveZ += dz - TRAFFIC_MS * dt;
+  for (let i = cars.length - 1; i >= 0; i--) {
+    const c = cars[i];
+    c.z += dz - c.ms * dt;
+    if (c.hit) {
+      c.hitT += dt;
+      c.ms = damp(c.ms, TRAFFIC_MS, 0.8, dt);
+      c.x += c.vx * dt; c.vx *= Math.exp(-1.2 * dt);
+      c.vy -= 24 * dt; c.y += c.vy * dt;
+      if (c.y < 0) { c.y = 0; c.vy *= -0.3; c.vx *= 0.6; c.wy *= 0.6; c.wr *= 0.4; }
+      c.yaw += c.wy * dt; c.roll += c.wr * dt;
+      if (Math.abs(c.x) > RAIL_X - 1.2) { c.x = Math.sign(c.x) * (RAIL_X - 1.2); c.vx *= -0.4; }
+    } else if (c.change) {
+      if (!c.changing && c.z > -240) { c.changing = true; c.tx = LANES[c.lane + c.change]; }
+      if (c.changing) {
+        const dx = c.tx - c.x, step = 4.2 * dt;
+        c.x += clamp(dx, -step, step);
+        c.yaw = -Math.sign(dx) * Math.min(Math.abs(dx), 1) * 0.06;
+        if (Math.abs(dx) < 0.01) { c.lane += c.change; c.change = 0; c.changing = false; c.yaw = 0; }
+      }
     }
+    if (c.z - CAR_L > NEAR || c.z < FAR - 600 || c.hitT > 3.5) { carPool.push(c); cars.splice(i, 1); }
   }
-  if (kind === 'wall') {
-    r.d = rand(2.5, 3.5);
-    const gate = rnd() < 0.35;
-    const h = gate ? 7.6 : rand(2.6, 4.8);
-    block(r, -TRACK - 1.5, c - G / 2, h);
-    block(r, c + G / 2, TRACK + 1.5, h);
-    if (gate) block(r, -TRACK - 1.5, TRACK + 1.5, 1.3, 2, 7.6, false);
-    r.gaps.push(c);
-  } else if (kind === 'forest') {
-    r.d = rand(2, 3.4);
-    pillars(r, -TRACK - 1.5, c - G / 2);
-    pillars(r, c + G / 2, TRACK + 1.5);
-    r.gaps.push(c);
-  } else if (kind === 'slab') {
-    r.d = rand(3, 6);
-    const h = rand(5, 10);
-    if (c >= 0) { block(r, -TRACK - 1.5, c - G / 2, h, 1); r.gaps.push(c - G / 2 + PW + 0.2, LIMIT); }
-    else { block(r, c + G / 2, TRACK + 1.5, h, 1); r.gaps.push(-LIMIT, c + G / 2 - PW - 0.2); }
-    r.open = true;
-  }
-
-  if (rowCount % 6 === 4) { r.pad = true; r.padX = c; }
-  pathC = c;
-  lastGaps.length = 0;
-  for (const g of r.gaps) lastGaps.push(g);
-  rowCount++;
-  rows.push(r);
+  spawnTraffic();
 }
 
 /* ---------- craft ---------- */
@@ -537,8 +646,8 @@ scene.add(glowCard);
 
 const flameMat = new THREE.ShaderMaterial({
   transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-  uniforms: { uCore: { value: new THREE.Color(3.2, 3.6, 4.0) }, uEdge: { value: new THREE.Color(0.2, 0.6, 2.2) }, uAlpha: { value: 1 } },
-  vertexShader: /* glsl */ `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+  uniforms: { uCore: { value: new THREE.Color(3.2, 3.6, 4.0) }, uEdge: { value: new THREE.Color(0.2, 0.6, 2.2) }, uAlpha: { value: 1 }, uTr: BU.uTr, uBank: BU.uBank },
+  vertexShader: BEND_GLSL + /* glsl */ `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * viewMatrix * bendW(modelMatrix * vec4(position,1.0)); }`,
   fragmentShader: /* glsl */ `
     uniform vec3 uCore, uEdge; uniform float uAlpha; varying vec2 vUv;
     void main(){ float t = clamp(vUv.y, 0.0, 1.0); float a = (1.0 - t); a *= a; gl_FragColor = vec4(mix(uCore, uEdge, t), a * uAlpha); }`,
@@ -607,14 +716,16 @@ const dummy = new THREE.Object3D();
 // 음속 돌파 링: 앞으로 벌어지는 원뿔 껍질
 const shockMat = new THREE.ShaderMaterial({
   transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
-  uniforms: { uA: { value: 0 }, uCol: { value: new THREE.Color(1.1, 1.35, 1.7) } },
-  vertexShader: /* glsl */ `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+  uniforms: { uA: { value: 0 }, uCol: { value: new THREE.Color(1.1, 1.35, 1.7) }, uTr: BU.uTr, uBank: BU.uBank },
+  vertexShader: BEND_GLSL + /* glsl */ `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * viewMatrix * bendW(modelMatrix * vec4(position,1.0)); }`,
   fragmentShader: /* glsl */ `
     uniform float uA; uniform vec3 uCol; varying vec2 vUv;
     void main(){ float e = 1.0 - abs(vUv.y * 2.0 - 1.0); e = e * e * e; gl_FragColor = vec4(uCol, e * uA); }`,
 });
 const shocks = [0, 1].map(() => {
   const m = new THREE.Mesh(new THREE.CylinderGeometry(1, 0.55, 1.1, 48, 1, true).rotateX(Math.PI / 2), shockMat.clone());
+  m.material.uniforms.uTr = BU.uTr;
+  m.material.uniforms.uBank = BU.uBank;
   m.visible = false;
   m.userData.t = 1;
   scene.add(m);
@@ -717,7 +828,12 @@ const audio = {
   whoosh(s = 1) { this.noiseHit(0.35, 'bandpass', 3200, 380, 0.5 * s, 1.4); },
   boost() { this.jump = 1.35; this.noiseHit(0.6, 'bandpass', 300, 2600, 0.45, 0.9); this.tone('sawtooth', 90, 45, 0.35, 0.12); },
   boom() { this.noiseHit(0.9, 'lowpass', 2400, 120, 0.8, 0.7); this.tone('sine', 70, 32, 0.7, 0.5); },
-  pad() { this.tone('triangle', 520, 1040, 0.16, 0.18); this.tone('triangle', 780, 1560, 0.16, 0.14, 0.07); },
+  bump() {
+    this.noiseHit(0.55, 'lowpass', 3200, 140, 0.85, 0.8);
+    this.noiseHit(0.2, 'highpass', 5200, 1600, 0.35, 0.7);
+    this.tone('sine', 130, 42, 0.45, 0.55);
+  },
+  scrape() { this.noiseHit(0.12, 'bandpass', 2600, 1800, 0.12, 2); },
   tier() { this.tone('square', 660, 660, 0.09, 0.08); this.tone('square', 990, 990, 0.12, 0.08, 0.09); },
   crash() {
     this.noiseHit(1.4, 'lowpass', 5000, 90, 1.0, 0.8);
@@ -744,11 +860,13 @@ function sizeFx() {
 }
 sizeFx();
 const vp = new THREE.Vector3();
+const sunV = new THREE.Vector3(), Y_AXIS = new THREE.Vector3(0, 1, 0);
 function drawFx(dt, inten, split) {
   const w = fx.width, h = fx.height;
   fxc.clearRect(0, 0, w, h);
   if (inten < 0.02) return;
-  vp.set(camState.x, 1.2, -400).project(camera);
+  const V = toWorld(camState.x, 1.2, 400);
+  vp.set(V.x, V.y, V.z).project(camera);
   const cx = (vp.x * 0.5 + 0.5) * w, cy = (-vp.y * 0.5 + 0.5) * h;
   const R = Math.hypot(w, h) * 0.55;
   const density = clamp(inten, 0, 1);
@@ -784,6 +902,7 @@ let state = 'title';
 let runT = 0, dist = 0, kmh = 240, topKmh = 0, nearCount = 0, streak = 0, streakT = 0;
 let px = 0, vx = 0, playerZ = 0, gauge = 0.35, boostAmt = 0, boosting = false, boostHeld = false;
 let slowT = 0, hitstop = 0, dyingT = 0, flashA = 0, tierIdx = 0, prevKmhShown = -1;
+let hits = 0, pen = 0, invT = 0, scrapeT = 0;
 let paused4shot = false;
 const TIERS = [[500, '가속'], [800, '고속'], [1000, '한계'], [1225, '음속 돌파']];
 
@@ -803,6 +922,7 @@ function showBestTitle() {
   $('bestTitle').textContent = b.dist > 0 ? `최고 기록 ${fmt(b.dist)} m · ${fmt(b.kmh)} km/h` : '아직 기록 없음';
 }
 showBestTitle();
+courseReset(0);
 try { if (localStorage.getItem('graze.mute') === '1') setMute(true); } catch { /* 무시 */ }
 
 function show(id) {
@@ -812,19 +932,23 @@ function show(id) {
   $('btnBoost').classList.toggle('show', state === 'play');
 }
 
-function clearRows() {
-  while (rows.length) rowPool.push(rows.pop());
+function updateLives() {
+  $('hudLives').textContent = '●'.repeat(Math.max(0, LIVES - hits)) + '○'.repeat(Math.min(LIVES, hits));
 }
 
 function reset() {
-  clearRows();
-  cursorZ = -200; pathC = 0; lastGaps = [0]; rowCount = 0; seq = null;
+  clearCars();
+  waveZ = -90; prevFree = [0, 1, 2, 3];
+  hits = 0; pen = 0; invT = 0; scrapeT = 0;
+  updateLives();
   runT = AUTO && qs.has('warp') ? parseFloat(qs.get('warp')) || 0 : 0;
   dist = 0; topKmh = 0; nearCount = 0; streak = 0; streakT = 0;
   px = 0; vx = 0; playerZ = 0; gauge = 0.35; boostAmt = 0; boosting = false;
   slowT = 0; hitstop = 0; dyingT = 0; tierIdx = 0;
   while (tierIdx < TIERS.length && baseKmh(runT) >= TIERS[tierIdx][0]) tierIdx++;
   kmh = baseKmh(runT);
+  courseReset(trackS);
+  spawnTraffic();
   craft.visible = true;
   debrisMesh.visible = false;
   $('speedBox').classList.remove('hot');
@@ -835,8 +959,8 @@ function start() {
   if (state === 'play') return;
   audio.init();
   audio.resume();
-  reset();
   state = 'play';
+  reset();
   show(null);
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
 }
@@ -890,9 +1014,10 @@ function crash() {
   $('oNew').hidden = !isNew;
 }
 
-function popText(txt) {
+function popText(txt, bad = false) {
   const p = $('pop');
   p.textContent = txt;
+  p.classList.toggle('bad', bad);
   p.classList.remove('on');
   void p.offsetWidth;
   p.classList.add('on');
@@ -924,6 +1049,32 @@ function nearMiss(r) {
   for (let i = 0; i < 14; i++) emitSpark(px + r.side * PW, rand(0.3, 0.8), playerZ + rand(-1.5, 1), r.side);
 }
 
+// 다른 차와 부딪힘: 두 번까지는 크게 느려지기만 한다
+function hitCar(c) {
+  hits++;
+  const side = c.x > px ? 1 : -1;
+  c.hit = true; c.judged = true;
+  c.vx = side * rand(7, 12); c.vy = rand(4, 7);
+  c.wy = -side * rand(2.5, 5); c.wr = side * rand(1, 3);
+  c.ms = Math.max(c.ms, (kmh / 3.6) * 0.8);
+  for (let i = 0; i < 26; i++) emitSpark(px + side * PW, rand(0.3, 1.1), playerZ + rand(-2, 0.5), side);
+  updateLives();
+  if (hits >= LIVES) { crash(); return; }
+  pen = 0.62;
+  invT = 1.5;
+  boosting = false; boostAmt *= 0.3;
+  gauge = Math.max(0, gauge - 0.15);
+  vx = -side * 9;
+  streak = 0; streakT = 0;
+  hitstop = 0.06; slowT = 0;
+  flashA = reduced ? 0.25 : 0.7;
+  $('flash').style.background = '#ffcfbf';
+  camState.trauma = Math.min(1, camState.trauma + 0.75);
+  camState.punch -= 9;
+  audio.bump();
+  popText(`충돌 · 남은 기회 ${LIVES - hits}`, true);
+}
+
 function onBoostStart(fromPad) {
   camState.punch += fromPad ? 5 : 7;
   camState.trauma = Math.min(1, camState.trauma + 0.35);
@@ -944,20 +1095,22 @@ function steerInput() {
 }
 
 function autopilot() {
-  let target = null, best = 1e9;
-  for (const r of rows) {
-    if (r.z - r.d / 2 > playerZ + ZB || r.z < -380) continue;
-    const dz = -r.z;
-    if (dz < best) {
-      best = dz;
-      let g0 = r.gaps[0];
-      for (const g of r.gaps) if (Math.abs(g - px) < Math.abs(g0 - px)) g0 = g;
-      target = r.open ? (r.gaps[0] + r.gaps[1]) / 2 : g0;
+  let target = px, bestScore = -1e9;
+  for (const lx of LANES) {
+    let near = 600;
+    for (const c of cars) {
+      if (c.hit || c.z > playerZ + 4 || c.z < -600) continue;
+      if (Math.abs(c.x - lx) < 2.6 || (c.changing && Math.abs(c.tx - lx) < 2.6)) near = Math.min(near, -c.z);
     }
+    const score = near - Math.abs(lx - px) * 4;
+    if (score > bestScore) { bestScore = score; target = lx; }
   }
-  if (qs.has('crash') && runT > parseFloat(qs.get('crash'))) target = px < 0 ? -12 : 12;
-  if (target === null) return 0;
-  return clamp((target - px) * 0.45, -1, 1);
+  if (qs.has('ram')) {
+    let nz = 1e9;
+    for (const c of cars) if (!c.hit && c.z < playerZ && -c.z < nz) { nz = -c.z; target = c.x; }
+  }
+  const drift = -curvAt(trackS) * (kmh / 3.6) * DRIFT;
+  return clamp((target - px) * 0.5 - drift / latSpeed(kmh), -1, 1);
 }
 
 function moveWorld(dz, dt) {
@@ -966,7 +1119,12 @@ function moveWorld(dz, dt) {
     if (r.z - r.d / 2 > NEAR) placeRock(r);
   }
   for (const g of ROCK_GROUPS) g.frontier += dz;
-  postPhase = (postPhase + dz) % POST_SP;
+  trackS += dz;
+  heading += curvAt(trackS) * dz;
+  extendCourse(trackS);
+  moveCars(dz, dt);
+  postTotal += dz;
+  postPhase = postTotal % POST_SP;
   archPhase = (archPhase + dz) % ARCH_SP;
   sandTex.offset.y = (sandTex.offset.y + dz / 60) % 1;
   trackTex.offset.y = (trackTex.offset.y + dz / TRACK_TILE) % 1;
@@ -989,54 +1147,57 @@ function updatePlay(dt) {
   let want = boostHeld || keys.has('ShiftLeft') || keys.has('ShiftRight') || keys.has('KeyW') || keys.has('ArrowUp') || touchBoost;
   if (AUTO) { steer = autopilot(); want = want || (qs.has('boost') && gauge > 0.25) || boosting; }
   const was = boosting;
-  boosting = want && gauge > (boosting ? 0 : 0.08);
+  if (invT > 0) invT -= dt;
+  boosting = want && invT < 0.9 && gauge > (boosting ? 0 : 0.08);
   if (boosting && !was) onBoostStart(false);
   if (boosting) gauge = Math.max(0, gauge - dt * 0.32);
+  else gauge = Math.min(1, gauge + dt * 0.012);
   boostAmt = damp(boostAmt, boosting ? 1 : 0, boosting ? 5 : 2.2, dt);
-  kmh = base + boostAmt * BOOST_KMH;
+  pen = damp(pen, 0, 0.6, dt);
+  kmh = Math.max((base + boostAmt * BOOST_KMH) * (1 - pen), Math.min(base, TRAFFIC_KMH + 60));
   topKmh = Math.max(topKmh, kmh);
   const ms = kmh / 3.6;
   const dz = ms * dt;
   dist += dz;
 
+  // 코너에서는 바깥으로 밀린다
+  const drift = -curvAt(trackS) * ms * DRIFT;
   const maxLat = latSpeed(kmh);
-  vx = damp(vx, steer * maxLat, 9, dt);
+  vx = damp(vx, steer * maxLat + drift, 9, dt);
   px += vx * dt;
-  if (px > LIMIT) { px = LIMIT; vx = Math.min(vx, 0); }
-  if (px < -LIMIT) { px = -LIMIT; vx = Math.max(vx, 0); }
+  let wall = 0;
+  if (px > LIMIT) { px = LIMIT; vx = Math.min(vx, 0); wall = 1; }
+  if (px < -LIMIT) { px = -LIMIT; vx = Math.max(vx, 0); wall = -1; }
+  if (wall && (drift * wall > 1.5 || steer * wall > 0.5)) {
+    // 벽을 긁으면 조금씩 느려진다
+    pen = Math.min(0.3, pen + dt * 0.35);
+    camState.trauma = Math.min(0.5, camState.trauma + dt * 1.5);
+    if (rnd() < 0.8) emitSpark(px + wall * PW, rand(0.2, 0.7), playerZ + rand(-1.5, 1), wall);
+    scrapeT -= dt;
+    if (scrapeT <= 0) { audio.scrape(); scrapeT = 0.09; }
+  }
   playerZ = damp(playerZ, -boostAmt * 0.9, 4, dt);
 
-  for (const r of rows) r.z += dz;
-  cursorZ += dz;
   moveWorld(dz, dt);
-  spawnRows();
 
   const pf = playerZ + ZF, pb = playerZ + ZB;
-  for (let i = rows.length - 1; i >= 0; i--) {
-    const r = rows[i];
-    const zPrev = r.z - dz;
-    if (r.z + r.d / 2 > pf && zPrev - r.d / 2 < pb) {
-      for (let j = 0; j < r.n; j++) {
-        const it = r.items[j];
-        if (!it.solid) continue;
-        const gap = Math.abs(px - it.x) - (it.w / 2 + PW);
-        if (gap < 0) { crash(); return; }
-        if (gap < r.minGap) { r.minGap = gap; r.side = it.x > px ? 1 : -1; }
-        if (gap < GRAZE && rnd() < 0.7) emitSpark(px + (it.x > px ? PW : -PW), rand(0.3, 0.8), playerZ + rand(-1.5, 1), it.x > px ? 1 : -1);
+  for (const c of cars) {
+    if (c.hit) continue;
+    const zPrev = c.z - (dz - c.ms * dt);
+    if (c.z + CAR_L / 2 > pf && zPrev - CAR_L / 2 < pb) {
+      const gap = Math.abs(px - c.x) - (CAR_HW + PW);
+      if (gap < 0 && invT <= 0) {
+        hitCar(c);
+        if (state !== 'play') return;
+        continue;
       }
+      if (gap < c.minGap) { c.minGap = gap; c.side = c.x > px ? 1 : -1; }
+      if (gap >= 0 && gap < GRAZE && rnd() < 0.6) emitSpark(px + c.side * PW, rand(0.3, 0.8), playerZ + rand(-1.5, 1), c.side);
     }
-    if (r.pad && !r.padHit && r.z + 4.5 > pf && zPrev - 4.5 < pb && Math.abs(px - r.padX) < 1.4 + PW * 0.5) {
-      r.padHit = true;
-      gauge = Math.min(1, gauge + 0.3);
-      audio.pad();
-      onBoostStart(true);
-      popText('부스트 충전');
+    if (!c.judged && c.z - CAR_L / 2 > pb) {
+      c.judged = true;
+      if (c.minGap >= 0 && c.minGap < GRAZE && invT <= 0) nearMiss(c);
     }
-    if (!r.judged && r.z - r.d / 2 > pb) {
-      r.judged = true;
-      if (r.minGap < GRAZE) nearMiss(r);
-    }
-    if (r.z - r.d / 2 > NEAR) { rowPool.push(r); rows.splice(i, 1); }
   }
 
   if (streakT > 0) streakT -= dt;
@@ -1051,7 +1212,6 @@ function updateDying(dt, dtR) {
   dyingT += dtR;
   kmh = damp(kmh, 0, 2.2, dt);
   const dz = (kmh / 3.6) * dt;
-  for (const r of rows) r.z += dz;
   moveWorld(dz, dt);
   boostAmt = damp(boostAmt, 0, 4, dt);
   for (let i = 0; i < DEBRIS; i++) {
@@ -1084,14 +1244,26 @@ function drawWorld() {
   });
   finish(rockMesh, rocks.length * 2);
 
-  let s = 0, l = 0;
+  let s = 0, l = 0, rl = 0;
+  const wraps = Math.floor(postTotal / POST_SP);
   for (let i = 0; i < POST_N; i++) {
     const z = NEAR - i * POST_SP + postPhase;
     for (const sx of [-1, 1]) {
       put(structMesh, s++, sx * 11.9, 0, z, 0.22, 2.7, 0.22);
       put(lampMesh, l++, sx * 11.75, 2.75, z, 0.55, 0.14, 0.3);
+      put(railMesh, rl, sx * RAIL_X, 0, z - POST_SP / 2, 0.3, 0.75, POST_SP - 0.25);
+      tint(railMesh, rl++, RAIL_C[(i + wraps) & 1]);
     }
   }
+  finish(railMesh, rl);
+
+  let cn = 0;
+  for (let ss = Math.ceil((trackS - 30) / SIGN_SP) * SIGN_SP; ss < trackS + 900 && cn < 64; ss += SIGN_SP) {
+    const k = curvAt(ss);
+    if (Math.abs(k) < 0.0009) continue;
+    put(chevMesh, cn++, (k > 0 ? -1 : 1) * 12.7, 1.55, -(ss - trackS), (k > 0 ? 1 : -1) * 2.4, 1.2, 1);
+  }
+  finish(chevMesh, cn);
   for (let i = 0; i < ARCH_N; i++) {
     const z = NEAR - 30 - i * ARCH_SP + archPhase;
     put(structMesh, s++, -12.9, 0, z, 1.2, 10.5, 1.4);
@@ -1102,29 +1274,37 @@ function drawWorld() {
   finish(structMesh, s);
   finish(lampMesh, l);
 
-  let o = 0, c = 0, sm = 0, p = 0;
-  for (const r of rows) {
-    if (r.z < FAR - 40) continue;
-    for (let j = 0; j < r.n && o < OBS_MAX; j++) {
-      const it = r.items[j];
-      put(obsMesh, o, it.x, it.y0, r.z, it.w, it.h, r.d);
-      tint(obsMesh, o++, it.kind === 1 ? PILLAR_C : it.kind === 2 ? BEAM_C : WALL_C);
-      if (it.kind === 2) {
-        put(capMesh, c++, it.x, it.y0 - 0.02, r.z, it.w + 0.05, 0.3, r.d + 0.05);
-      } else {
-        put(capMesh, c++, it.x, it.y0 + it.h - 0.32, r.z, it.w + 0.06, 0.34, r.d + 0.06);
-        if (it.kind === 0) put(capMesh, c++, it.x, 0.5, r.z, it.w + 0.06, 0.24, r.d + 0.06);
-        else put(seamMesh, sm++, it.x, 0.55, r.z + r.d / 2 + 0.02, it.w * 0.7, 0.07, 0.04);
-      }
+  drawCars();
+}
+
+const cm = new THREE.Matrix4(), pm = new THREE.Matrix4(), cq = new THREE.Quaternion(), ce = new THREE.Euler(), cv = new THREE.Vector3(), ONE = new THREE.Vector3(1, 1, 1);
+function drawCars() {
+  let nb = 0, nd = 0, nl = 0;
+  const blinkOn = ((camState.t / 0.26) | 0) % 2 === 0;
+  for (const c of cars) {
+    if (c.z < FAR - 60) continue;
+    ce.set(0, c.yaw, c.roll);
+    cq.setFromEuler(ce);
+    cv.set(c.x, c.y, c.z);
+    cm.compose(cv, cq, ONE);
+    for (let p = 0; p < CAR_PARTS.length; p++) {
+      if (p === SPOILER && !c.spoiler) continue;
+      const [mi, x, y, z, w, h, len] = CAR_PARTS[p];
+      pm.makeScale(w, h, len).setPosition(x, y, z).premultiply(cm);
+      if (mi === 0) { pm.toArray(carBodyMesh.instanceMatrix.array, nb * 16); tint(carBodyMesh, nb++, c.color); }
+      else { pm.toArray(carDarkMesh.instanceMatrix.array, nd * 16); tint(carDarkMesh, nd++, p === 2 ? GLASS_C : TIRE_C); }
     }
-    if (r.pad) {
-      for (let k = 0; k < 4; k++) put(padMesh, p++, r.padX, 0.03, r.z - 3.3 + k * 2.2, 2.8, 0.05, 1.3);
+    const sig = c.change && c.z > -420 ? (c.change > 0 ? 1 : 0) : -1;
+    for (let p = 0; p < CAR_LIGHTS.length; p++) {
+      const [x, y, z, w, h, len] = CAR_LIGHTS[p];
+      pm.makeScale(w, h, len).setPosition(x, y, z).premultiply(cm);
+      pm.toArray(carLightMesh.instanceMatrix.array, nl * 16);
+      tint(carLightMesh, nl++, p === sig && blinkOn ? SIGNAL_C : c.hit ? TAIL_DIM : TAIL_C);
     }
   }
-  finish(obsMesh, o);
-  finish(capMesh, c);
-  finish(seamMesh, sm);
-  finish(padMesh, p);
+  finish(carBodyMesh, nb);
+  finish(carDarkMesh, nd);
+  finish(carLightMesh, nl);
 }
 
 function drawFxMeshes(dtR, ms) {
@@ -1172,7 +1352,7 @@ function updateCamera(dtR) {
   camera.fov = camState.fov;
   camera.updateProjectionMatrix();
 
-  camState.x = damp(camState.x, px * 0.78, 4.5, dtR);
+  camState.x = damp(camState.x, px * lerp(0.85, 0.98, portrait), 6, dtR);
   camState.back = damp(camState.back, 6.0 + 0.5 * k + 0.6 * boostAmt + 3.2 * portrait, 3, dtR);
   const up = 2.6 + 0.15 * k - 0.75 * boostAmt + 0.9 * portrait;
 
@@ -1182,9 +1362,12 @@ function updateCamera(dtR) {
   const st = camState.t * 34;
   const amp = (state === 'play' || state === 'dying' ? 0.008 + 0.05 * k * k + 0.035 * boostAmt : 0.004) + tr * 0.6;
   const sx = pnoise(st, 1) * amp * rm, sy = pnoise(st * 1.13, 2) * amp * rm;
-  camera.position.set(camState.x + sx, up + sy, camState.back);
-  camera.lookAt(camState.x * 0.85 + px * 0.15, 1.1 - 0.15 * boostAmt, -40);
-  camera.rotateZ(-vx * 0.006 + pnoise(st * 0.8, 3) * tr * 0.08 * rm);
+  // 코너에서는 노면 기울기만큼 카메라도 기운다
+  const k0 = curvAt(trackS);
+  camera.position.set(camState.x + sx, up + sy - BANK * k0 * clamp(camState.x, -14, 14), camState.back);
+  const L = toWorld(camState.x * 0.85 + px * 0.15, 1.1 - 0.15 * boostAmt, 40);
+  camera.lookAt(L.x, L.y, L.z);
+  camera.rotateZ(-Math.atan(BANK * k0) * 0.85 - vx * 0.006 + pnoise(st * 0.8, 3) * tr * 0.08 * rm);
   sky.position.copy(camera.position);
 }
 
@@ -1223,9 +1406,11 @@ function frame(now) {
   const k = clamp((kmh - 300) / 1000, 0, 1.25);
 
   // 기체 자세
-  if (craft.visible) {
+  const alive = state !== 'dying' && state !== 'over';
+  craft.visible = alive && !(invT > 0 && state === 'play' && ((invT / 0.08) | 0) % 2 === 0);
+  if (alive) {
     craft.position.set(px, 0.16 + Math.sin(now / 160) * 0.03 + (state === 'play' ? Math.sin(now / 9) * 0.012 * k : 0), playerZ);
-    craft.rotation.z = damp(craft.rotation.z, clamp(-vx * 0.03, -0.6, 0.6), 10, dtR);
+    craft.rotation.z = damp(craft.rotation.z, clamp(-vx * 0.025, -0.45, 0.45), 10, dtR);
     craft.rotation.y = damp(craft.rotation.y, clamp(-vx * 0.006, -0.15, 0.15), 10, dtR);
     craft.rotation.x = damp(craft.rotation.x, boostAmt * 0.04, 6, dtR);
     const flick = 0.85 + Math.random() * 0.3;
@@ -1242,11 +1427,15 @@ function frame(now) {
     glowCard.material.opacity = 0.22 + boostAmt * 0.35;
   } else glowCard.visible = false;
 
+  buildTrack();
   if (state !== 'pause') {
     drawWorld();
     drawFxMeshes(dtR, ms);
   }
   updateCamera(dtR);
+  sky.rotation.y = heading;
+  sunV.copy(SUN_LIGHT).applyAxisAngle(Y_AXIS, heading);
+  sun.position.copy(sun.target.position).addScaledVector(sunV, 320);
 
   // 화면 효과 세기
   const rm = reduced ? 0.35 : 1;
@@ -1256,7 +1445,8 @@ function frame(now) {
   SU.uCA.value = allowBlur ? boostAmt * 0.006 + (slowT > 0 ? 0.008 : 0) : 0;
   SU.uVig.value = 0.25 + 0.25 * k + 0.15 * boostAmt;
   SU.uVigR.value = 0.6 - 0.25 * k - 0.1 * boostAmt;
-  vp.set(camState.x, 1.2, -400).project(camera);
+  const V = toWorld(camState.x, 1.2, 400);
+  vp.set(V.x, V.y, V.z).project(camera);
   SU.uCenter.value.set(vp.x * 0.5 + 0.5, vp.y * 0.5 + 0.5);
   if (screenShock < 1) {
     screenShock += dtR / 0.55;
@@ -1388,9 +1578,10 @@ if (qs.get('test') === '1') {
     setState(name) {
       if (name === 'title') { state = 'over'; show(null); state = 'title'; show('scrTitle'); }
       else if (name === 'play' || name === 'boost') {
-        state = 'over'; start(); runT = 100; kmh = baseKmh(runT);
+        state = 'over'; start(); runT = 100; kmh = baseKmh(runT); invT = 99;
         for (let i = 0; i < 90; i++) updatePlay(1 / 60);
         if (name === 'boost') { gauge = 1; boostHeld = true; for (let i = 0; i < 40; i++) updatePlay(1 / 60); }
+        invT = 0;
         if (state !== 'play') throw new Error('crashed while preparing');
       } else if (name === 'over') {
         state = 'over'; start(); runT = 60; for (let i = 0; i < 30; i++) updatePlay(1 / 60);
@@ -1400,9 +1591,17 @@ if (qs.get('test') === '1') {
     },
   };
   Object.defineProperty(window, '__THREE_GAME_DIAGNOSTICS__', {
-    get: () => ({ state, kmh: Math.round(kmh), dist: Math.round(dist), rows: rows.length, quality, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }),
+    get: () => ({ state, kmh: Math.round(kmh), dist: Math.round(dist), cars: cars.length, hits, curv: curvAt(trackS), bend300: Math.round(toWorld(0, 0, 300).x), quality, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }),
   });
 }
+
+scene.traverse((o) => {
+  if (!o.isMesh) return;
+  for (const m of Array.isArray(o.material) ? o.material : [o.material]) {
+    if (!m.isShaderMaterial) m.onBeforeCompile = bindBend;
+  }
+  if (o.castShadow) o.customDepthMaterial = bendDepth;
+});
 
 if (AUTO) start();
 requestAnimationFrame(frame);
