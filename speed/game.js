@@ -47,7 +47,7 @@ const GRADES = [
   { max: 99, name: 'GOOD', gauge: 0.1, kmh: 10, cls: 'g3' },
 ];
 // 콤보 단계 이름
-const COMBO_TIERS = [[20, 'UNSTOPPABLE'], [10, 'ON FIRE'], [5, 'HEATING UP'], [0, '콤보']];
+const COMBO_TIERS = [[20, 'UNSTOPPABLE'], [10, 'ON FIRE'], [5, 'HEATING UP'], [0, 'COMBO']];
 const COMBO_WINDOW = 3.5, COMBO_MAX_KMH = 900;
 // 콤보 부스트: 스칠 때마다 쌓이고, 다 차면 잠깐 엄청난 속도로 앞차를 날리며 달린다
 const OD_TIME = 4, OD_KMH = 1500;
@@ -1042,8 +1042,15 @@ function show(id) {
 }
 
 function updateLives() {
-  $('hudLives').textContent = '●'.repeat(Math.max(0, LIVES - hits)) + '○'.repeat(Math.min(LIVES, hits));
+  const el = $('hudLives'), left = Math.max(0, LIVES - hits);
+  el.replaceChildren(...Array.from({ length: LIVES }, (_, i) => {
+    const p = document.createElement('i');
+    p.className = i < left ? 'pip on' : 'pip';
+    return p;
+  }));
+  el.setAttribute('aria-label', `남은 기회 ${left}`);
 }
+updateLives();
 
 function reset() {
   clearCars();
@@ -1651,7 +1658,7 @@ function updateCamera(dtR) {
 
 /* ---------- loop ---------- */
 
-const odFill = $('odFill'), odTxt = $('odTxt'), odGauge = $('odGauge'), odFrame = $('odFrame');
+const tachFill = $('tachFill'), odFill = $('odFill'), odTxt = $('odTxt'), odGauge = $('odGauge'), odFrame = $('odFrame');
 const hudKmh = $('hudKmh'), hudDist = $('hudDist'), kmhBox = $('kmhBox'), gaugeFill = $('gaugeFill'), gaugeTxt = $('gaugeTxt'), flashEl = $('flash'), speedBox = $('speedBox'), gaugeEl = $('gauge'), hud = $('hud');
 let last = performance.now();
 let slowFrames = 0, quality = lowEnd ? 1 : 2, perfT = 0, perfN = 0;
@@ -1792,6 +1799,7 @@ function frame(now) {
     gaugeFill.style.transform = `scaleX(${gauge.toFixed(3)})`;
     gaugeEl.classList.toggle('full', gauge > 0.99);
     gaugeTxt.textContent = `${Math.round(gauge * 100)}%`;
+    tachFill.style.strokeDashoffset = (100 * (1 - clamp(kmh / 2400, 0, 1))).toFixed(1);
     odFill.style.transform = `scaleX(${od.toFixed(3)})`;
     odTxt.textContent = chargeT > 0 ? 'READY' : odT > 0 ? `${odT.toFixed(1)}초` : `${Math.round(od * 100)}%`;
     odGauge.classList.toggle('full', odT > 0 || chargeT > 0);
