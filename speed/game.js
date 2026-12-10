@@ -37,6 +37,18 @@ const BOOST_KMH = 320;
 const GRAZE = 1.9;
 // 충돌 판정은 눈에 보이는 크기보다 작게 잡는다
 const HIT_SLACK = 0.55, CAR_HIT_L = 3.2;
+// 스침 등급: 차와의 최소 간격(m) 기준. 겹쳤는데 판정상 무사하면 INSANE
+// 레이싱 게임의 NEAR MISS, 트래픽 레이서의 CLOSE CALL, 리듬 게임의 PERFECT·GOOD 단계를 섞었다
+const GRADES = [
+  { max: 0, name: 'INSANE', gauge: 0.35, kmh: 44, cls: 'gx' },
+  { max: 0.25, name: 'PERFECT', gauge: 0.3, kmh: 34, cls: 'g0' },
+  { max: 0.7, name: 'CLOSE CALL', gauge: 0.22, kmh: 24, cls: 'g1' },
+  { max: 1.2, name: 'NEAR MISS', gauge: 0.15, kmh: 16, cls: 'g2' },
+  { max: 99, name: 'GOOD', gauge: 0.1, kmh: 10, cls: 'g3' },
+];
+// 콤보 단계 이름
+const COMBO_TIERS = [[20, 'UNSTOPPABLE'], [10, 'ON FIRE'], [5, 'HEATING UP'], [0, '콤보']];
+const COMBO_WINDOW = 3.5, COMBO_MAX_KMH = 900;
 // 다른 차
 const LANES = [-6.6, -2.2, 2.2, 6.6];
 const TRAFFIC_KMH = 190, TRAFFIC_MS = TRAFFIC_KMH / 3.6;
@@ -901,10 +913,11 @@ function drawFx(dt, inten, split) {
 /* ---------- state ---------- */
 
 let state = 'title';
-let runT = 0, dist = 0, kmh = 240, topKmh = 0, nearCount = 0, streak = 0, streakT = 0;
+let runT = 0, dist = 0, kmh = 240, topKmh = 0, nearCount = 0;
+let combo = 0, comboT = 0, comboKmh = 0, comboBoost = 0, bestCombo = 0;
 let px = 0, vx = 0, playerZ = 0, gauge = 0.35, boostAmt = 0, boosting = false, boostHeld = false;
 let slowT = 0, hitstop = 0, dyingT = 0, flashA = 0, tierIdx = 0, prevKmhShown = -1;
-let hits = 0, pen = 0, invT = 0, scrapeT = 0;
+let hits = 0, pen = 0, invT = 0, scrapeT = 0, brakeAmt = 0;
 let paused4shot = false;
 const TIERS = [[500, '가속'], [800, '고속'], [1000, '한계'], [1225, '음속 돌파']];
 
@@ -941,10 +954,12 @@ function updateLives() {
 function reset() {
   clearCars();
   waveZ = -90; prevFree = [0, 1, 2, 3];
-  hits = 0; pen = 0; invT = 0; scrapeT = 0;
+  hits = 0; pen = 0; invT = 0; scrapeT = 0; brakeAmt = 0;
   updateLives();
   runT = AUTO && qs.has('warp') ? parseFloat(qs.get('warp')) || 0 : 0;
-  dist = 0; topKmh = 0; nearCount = 0; streak = 0; streakT = 0;
+  dist = 0; topKmh = 0; nearCount = 0;
+  combo = 0; comboT = 0; comboKmh = 0; comboBoost = 0; bestCombo = 0;
+  showCombo();
   px = 0; vx = 0; playerZ = 0; gauge = 0.35; boostAmt = 0; boosting = false;
   slowT = 0; hitstop = 0; dyingT = 0; tierIdx = 0;
   while (tierIdx < TIERS.length && baseKmh(runT) >= TIERS[tierIdx][0]) tierIdx++;
@@ -1012,17 +1027,37 @@ function crash() {
   $('oDist').textContent = `${fmt(dist)} m`;
   $('oTop').textContent = `${fmt(topKmh)} km/h`;
   $('oNear').textContent = `${nearCount}회`;
+  $('oCombo').textContent = `×${bestCombo}`;
   $('oBest').textContent = `${fmt(Math.max(dist, b.dist))} m`;
   $('oNew').hidden = !isNew;
 }
 
-function popText(txt, bad = false) {
+function popText(main, sub = '', cls = '') {
   const p = $('pop');
-  p.textContent = txt;
-  p.classList.toggle('bad', bad);
-  p.classList.remove('on');
+  $('popMain').textContent = main;
+  $('popSub').textContent = sub;
+  $('popSub').hidden = !sub;
+  p.className = `pop ${cls}`;
   void p.offsetWidth;
   p.classList.add('on');
+}
+const comboEl = $('combo'), comboNum = $('comboNum'), comboKmhEl = $('comboKmh'), comboBar = $('comboBar'), comboLabel = $('comboLabel');
+function showCombo(bump = false) {
+  comboEl.hidden = combo < 2;
+  comboNum.textContent = `×${combo}`;
+  comboKmhEl.textContent = `+${fmt(comboKmh)} km/h`;
+  comboEl.classList.toggle('hot', combo >= 10);
+  comboLabel.textContent = COMBO_TIERS.find(([n]) => combo >= n)[1];
+  if (bump) {
+    comboEl.classList.remove('bump');
+    void comboEl.offsetWidth;
+    comboEl.classList.add('bump');
+  }
+}
+function breakCombo() {
+  if (combo >= 2) popText(`콤보 ×${combo}`, '콤보가 끊겼다', 'g3');
+  combo = 0; comboT = 0; comboKmh = 0;
+  showCombo();
 }
 function tierPop(v, name) {
   const t = $('tier');
@@ -1036,19 +1071,28 @@ function tierPop(v, name) {
 
 function nearMiss(r) {
   nearCount++;
-  streak = streakT > 0 ? streak + 1 : 1;
-  streakT = 3;
   const g = Math.max(0, r.minGap);
-  gauge = Math.min(1, gauge + 0.12 + 0.12 * (1 - g / GRAZE) + 0.02 * Math.min(streak, 5));
-  slowT = 0.15;
-  flashA = Math.max(flashA, reduced ? 0.08 : 0.22);
-  $('flash').style.background = '#e9f7ff';
-  camState.trauma = Math.min(1, camState.trauma + 0.28);
-  camState.punch += 4;
-  audio.whoosh(1 + (1 - g / GRAZE) * 0.5);
-  popText(streak > 1 ? `스침 ${g.toFixed(2)} m  ×${streak}` : `스침 ${g.toFixed(2)} m`);
+  const gi = GRADES.findIndex((x) => r.minGap < x.max);
+  const gr = GRADES[gi];
+  combo = comboT > 0 ? combo + 1 : 1;
+  comboT = COMBO_WINDOW;
+  bestCombo = Math.max(bestCombo, combo);
+  // 콤보가 길수록 한 번에 붙는 속도가 커진다
+  comboKmh = Math.min(COMBO_MAX_KMH, comboKmh + gr.kmh * (1 + 0.1 * (combo - 1)));
+  const gain = gr.gauge + 0.01 * Math.min(combo, 10);
+  gauge = Math.min(1, gauge + gain);
+  const power = 1 - gi / (GRADES.length - 1);
+  slowT = 0.1 + 0.08 * power;
+  flashA = Math.max(flashA, (reduced ? 0.06 : 0.16) + 0.14 * power);
+  $('flash').style.background = gi <= 1 ? '#fff3d6' : '#e9f7ff';
+  camState.trauma = Math.min(1, camState.trauma + 0.18 + 0.15 * power);
+  camState.punch += 3 + 3 * power;
+  audio.whoosh(1 + power * 0.6);
+  if (gi <= 1) audio.tone('triangle', 880, gi === 0 ? 1760 : 1320, 0.14, 0.1);
+  popText(gr.name, `${gi === 0 ? '접촉' : `${g.toFixed(2)} m`} · 부스트 +${Math.round(gain * 100)}%${combo > 1 ? ` · 콤보 ×${combo}` : ''}`, gr.cls);
   $('hudNear').textContent = String(nearCount);
-  for (let i = 0; i < 14; i++) emitSpark(px + r.side * PW, rand(0.3, 0.8), playerZ + rand(-1.5, 1), r.side);
+  showCombo(true);
+  for (let i = 0; i < 10 + 10 * power; i++) emitSpark(px + r.side * PW, rand(0.3, 0.8), playerZ + rand(-1.5, 1), r.side);
 }
 
 // 다른 차와 부딪힘: 두 번까지는 크게 느려지기만 한다
@@ -1067,14 +1111,14 @@ function hitCar(c) {
   boosting = false; boostAmt *= 0.3;
   gauge = Math.max(0, gauge - 0.15);
   vx = -side * 9;
-  streak = 0; streakT = 0;
+  breakCombo();
   hitstop = 0.06; slowT = 0;
   flashA = reduced ? 0.25 : 0.7;
   $('flash').style.background = '#ffcfbf';
   camState.trauma = Math.min(1, camState.trauma + 0.75);
   camState.punch -= 9;
   audio.bump();
-  popText(`충돌 · 남은 기회 ${LIVES - hits}`, true);
+  popText('충돌', `남은 기회 ${LIVES - hits} · 크게 감속`, 'bad');
 }
 
 function onBoostStart(fromPad) {
@@ -1106,6 +1150,11 @@ function autopilot() {
     }
     const score = near - Math.abs(lx - px) * 4;
     if (score > bestScore) { bestScore = score; target = lx; }
+  }
+  if (qs.has('graze')) {
+    // 확인용: 가장 가까운 앞차 옆을 지정한 간격으로 스친다
+    let nz = 1e9;
+    for (const c of cars) if (!c.hit && c.z < playerZ && -c.z < nz) { nz = -c.z; target = c.x + (c.x > 0 ? -1 : 1) * (CAR_HW + PW + parseFloat(qs.get('graze'))); }
   }
   if (qs.has('ram')) {
     let nz = 1e9;
@@ -1146,7 +1195,9 @@ function updatePlay(dt) {
   runT += dt;
   const base = baseKmh(runT);
   let steer = steerInput();
-  let want = boostHeld || keys.has('ShiftLeft') || keys.has('ShiftRight') || keys.has('KeyW') || keys.has('ArrowUp') || touchBoost;
+  let want = boostHeld || keys.has('Space') || keys.has('ShiftLeft') || keys.has('ShiftRight') || keys.has('KeyW') || keys.has('ArrowUp') || touchBoost;
+  // S·↓ 를 누르고 있으면 감속
+  brakeAmt = damp(brakeAmt, keys.has('KeyS') || keys.has('ArrowDown') ? 1 : 0, 6, dt);
   if (AUTO) { steer = autopilot(); want = want || (qs.has('boost') && gauge > 0.25) || boosting; }
   const was = boosting;
   if (invT > 0) invT -= dt;
@@ -1156,7 +1207,8 @@ function updatePlay(dt) {
   else gauge = Math.min(1, gauge + dt * 0.012);
   boostAmt = damp(boostAmt, boosting ? 1 : 0, boosting ? 5 : 2.2, dt);
   pen = damp(pen, 0, 0.6, dt);
-  kmh = Math.max((base + boostAmt * BOOST_KMH) * (1 - pen), Math.min(base, TRAFFIC_KMH + 60));
+  comboBoost = damp(comboBoost, comboKmh, comboKmh > comboBoost ? 2.5 : 1.2, dt);
+  kmh = Math.max((base + boostAmt * BOOST_KMH + comboBoost) * (1 - pen) * (1 - 0.3 * brakeAmt), Math.min(base, TRAFFIC_KMH + 60));
   topKmh = Math.max(topKmh, kmh);
   const ms = kmh / 3.6;
   const dz = ms * dt;
@@ -1203,7 +1255,10 @@ function updatePlay(dt) {
     }
   }
 
-  if (streakT > 0) streakT -= dt;
+  if (comboT > 0) {
+    comboT -= dt;
+    if (comboT <= 0) breakCombo();
+  }
   while (tierIdx < TIERS.length && kmh >= TIERS[tierIdx][0]) {
     const [v, name] = TIERS[tierIdx++];
     tierPop(v, name);
@@ -1472,6 +1527,7 @@ function frame(now) {
     kmhBox.style.transform = j > 0.05 ? `translate(${((Math.random() - 0.5) * j).toFixed(2)}px, ${((Math.random() - 0.5) * j).toFixed(2)}px)` : '';
     speedBox.classList.toggle('hot', kmh >= 1000);
     hud.classList.toggle('split', boostAmt > 0.4 && !reduced);
+    if (combo >= 2) comboBar.style.transform = `scaleX(${clamp(comboT / COMBO_WINDOW, 0, 1).toFixed(3)})`;
     gaugeFill.style.transform = `scaleX(${gauge.toFixed(3)})`;
     gaugeEl.classList.toggle('full', gauge > 0.99);
     gaugeTxt.textContent = `${Math.round(gauge * 100)}%`;
@@ -1504,7 +1560,7 @@ function setMute(m) {
   try { localStorage.setItem('graze.mute', m ? '1' : '0'); } catch { /* 무시 */ }
 }
 
-const GAME_KEYS = new Set(['KeyA', 'KeyD', 'ArrowLeft', 'ArrowRight', 'ShiftLeft', 'ShiftRight', 'KeyW', 'ArrowUp', 'ArrowDown', 'Space']);
+const GAME_KEYS = new Set(['KeyA', 'KeyD', 'KeyW', 'KeyS', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'ShiftLeft', 'ShiftRight', 'Space']);
 addEventListener('keydown', (e) => {
   const tag = e.target && e.target.tagName;
   const onControl = tag === 'BUTTON' || tag === 'A';

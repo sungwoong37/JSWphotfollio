@@ -75,12 +75,34 @@ html, body {
 .gauge-row { display: flex; justify-content: space-between; margin-top: 4px; }
 .pop {
   position: absolute; left: 50%; bottom: calc(150px + env(safe-area-inset-bottom)); transform: translate(-50%, 0);
-  font-size: 22px; font-weight: 700; color: var(--ink); background: var(--cool);
-  padding: 4px 10px; opacity: 0; white-space: nowrap;
+  color: var(--ink); background: var(--cool);
+  padding: 6px 12px; opacity: 0; white-space: nowrap; text-align: center;
 }
+.pop b { display: block; font-size: 24px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.pop small { display: block; margin-top: 2px; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.pop b { letter-spacing: .04em; }
+.pop.gx { background: var(--hot); color: #f6f1e9; }
+.pop.gx b { font-size: 34px; }
+.pop.g0 { background: #f6f1e9; color: var(--hot); }
+.pop.g0 b { font-size: 30px; }
+.pop.g2 { background: #cfe9f6; }
+.pop.g3 { background: var(--paper); }
 .pop.bad { background: var(--hot); color: #f6f1e9; }
 .pop.on { animation: pop .7s ease-out forwards; }
 .lives { letter-spacing: .12em; }
+.combo {
+  position: absolute; right: calc(16px + env(safe-area-inset-right)); top: 34%;
+  min-width: 150px; background: var(--ink); color: var(--paper); padding: 8px 12px 10px; text-align: right;
+}
+.combo b { display: block; font-size: 44px; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--cool); }
+.combo .ck { display: block; margin-top: 4px; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; color: #f6f1e9; }
+.combo .cbar { display: block; height: 4px; margin-top: 6px; background: #3a332e; overflow: hidden; }
+.combo .cbar i { display: block; height: 100%; background: var(--cool); transform-origin: left center; }
+.combo.hot { background: var(--hot); }
+.combo.hot b, .combo.hot .cbar i { color: #f6f1e9; background-color: transparent; }
+.combo.hot .cbar i { background: #f6f1e9; }
+.combo.bump { animation: bump .25s ease-out; }
+@keyframes bump { 0% { transform: scale(1.18); } 100% { transform: scale(1); } }
 @keyframes pop {
   0% { opacity: 1; transform: translate(-50%, 10px) scale(1.35); }
   25% { opacity: 1; transform: translate(-50%, 0) scale(1); }
@@ -158,6 +180,7 @@ kbd { font: 700 12px/1 var(--font); border: 2px solid currentColor; padding: 3px
 @keyframes soft { 0% { opacity: 0; } 15% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   .tier.on, .pop.on { animation: soft 1.2s linear forwards; }
+  .combo.bump { animation: none; }
 }
 @media (min-width: 900px) {
   .screen { place-items: end start; padding: 64px; }
@@ -169,6 +192,8 @@ kbd { font: 700 12px/1 var(--font); border: 2px solid currentColor; padding: 3px
   .dist .val { min-width: 7.5ch; }
   .speed { bottom: calc(16px + env(safe-area-inset-bottom)); }
   .touch .speed { left: 16px; transform: none; width: calc(100% - 132px); }
+  .combo { top: calc(120px + env(safe-area-inset-top)); min-width: 118px; padding: 6px 10px 8px; }
+  .combo b { font-size: 34px; }
 }
 </style>
 </head>
@@ -190,7 +215,13 @@ kbd { font: 700 12px/1 var(--font); border: 2px solid currentColor; padding: 3px
     <div class="plate"><span class="label">기회</span><span class="val lives" id="hudLives" aria-label="남은 기회">●●●</span></div>
   </div>
   <div class="tier" id="tier"><b id="tierNum">500</b><span id="tierName">가속</span></div>
-  <div class="pop" id="pop">스침</div>
+  <div class="pop" id="pop" role="status"><b id="popMain">스침</b><small id="popSub"></small></div>
+  <div class="combo" id="combo" hidden>
+    <span class="label" id="comboLabel">콤보</span>
+    <b id="comboNum">×0</b>
+    <span class="ck" id="comboKmh">+0 km/h</span>
+    <span class="cbar"><i id="comboBar"></i></span>
+  </div>
   <div class="speed" id="speedBox">
     <div class="kmh" id="kmhBox"><b id="hudKmh">0</b><small>km/h</small></div>
     <div class="gauge" id="gauge"><i id="gaugeFill"></i></div>
@@ -203,10 +234,11 @@ kbd { font: 700 12px/1 var(--font); border: 2px solid currentColor; padding: 3px
   <div class="panel">
     <p class="kicker">간단한 게임 · 3D 속도감</p>
     <h1 id="titleH">스침<span lang="en">GRAZE</span></h1>
-    <p class="lead">해 질 녘 협곡 서킷을 달린다. 앞차를 가까이 스칠수록 부스트가 차고, 부딪히면 크게 느려진다. 세 번 부딪히면 끝.</p>
+    <p class="lead">해 질 녘 협곡 서킷을 달린다. 앞차를 가까이 스칠수록 부스트가 많이 차고, 연달아 스치면 콤보가 쌓여 계속 빨라진다. 부딪히면 크게 느려지고, 세 번 부딪히면 끝.</p>
     <dl class="keys key-only">
       <div><dt>A D 또는 ← →</dt><dd>좌우 이동</dd></div>
-      <div><dt>Shift, W 또는 ↑</dt><dd>부스트</dd></div>
+      <div><dt>Space, W 또는 ↑</dt><dd>부스트</dd></div>
+      <div><dt>S 또는 ↓</dt><dd>감속</dd></div>
       <div><dt>Esc 또는 P</dt><dd>일시정지</dd></div>
       <div><dt>R / M</dt><dd>다시 시작 / 소리</dd></div>
     </dl>
@@ -235,6 +267,7 @@ kbd { font: 700 12px/1 var(--font); border: 2px solid currentColor; padding: 3px
       <div><dt>거리</dt><dd id="oDist">0 m</dd></div>
       <div><dt>최고 속도</dt><dd id="oTop">0 km/h</dd></div>
       <div><dt>스침</dt><dd id="oNear">0회</dd></div>
+      <div><dt>최고 콤보</dt><dd id="oCombo">×0</dd></div>
       <div><dt>최고 기록</dt><dd id="oBest">0 m</dd></div>
     </dl>
     <p class="new" id="oNew" hidden>신기록</p>
