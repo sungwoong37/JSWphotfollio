@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SoulSync 개발 과정 · 장성웅</title>
+<title>SoulSync 개발 과정 | 장성웅</title>
 <meta name="description" content="2인 협동 로그라이크 던전 크롤러 SoulSync. Netcode for GameObjects 기반 서버 권위 네트워킹, 파트너 거리 연동 밸런스, 속성 시너지 시스템을 정리했습니다.">
-<meta property="og:title" content="SoulSync 개발 과정 · 장성웅">
+<meta property="og:title" content="SoulSync 개발 과정 | 장성웅">
 <meta property="og:description" content="서버 권위 네트워킹과 파트너 거리 연동 밸런스, 속성 시너지 시스템.">
 <meta property="og:image" content="https://sungwoong37.github.io/JSWphotfollio/assets/soulsync/combat.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -273,7 +273,7 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
     <div class="container g12 ss-hero__grid">
       <h1 id="hero-h" class="c-12 ss-hero__h"><span>둘이 함께 몬스터 웨이브를</span> <span>돌파하는 협동 로그라이크</span></h1>
       <div class="c-5 ss-hero__text">
-        <p class="lead">두 플레이어가 Unity Relay로 연결해 속성(불꽃·얼음·독)과 무기(검·활·창)를 조합한 직업으로 몬스터 웨이브와 보스를 돌파하는 던전 크롤러입니다.</p>
+        <p class="lead">두 플레이어가 Unity Relay로 연결해 속성(불꽃, 얼음, 독)과 무기(검, 활, 창)를 조합한 직업으로 몬스터 웨이브와 보스를 돌파하는 던전 크롤러입니다.</p>
         <div class="actions">
           <a class="btn btn--primary" href="index.html">포트폴리오로 돌아가기</a>
           <a class="btn" href="process.html#soulsync">작업 과정 보기</a>
@@ -281,7 +281,7 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
       </div>
       <figure class="c-7 plate ss-hero__plate">
         <img class="ss-hero__img" src="assets/soulsync/combat.jpg" alt="SoulSync 플레이 화면, 검을 든 플레이어가 덤불 몬스터 무리와 싸우는 장면" width="1600" height="1000" fetchpriority="high">
-        <figcaption>실제 플레이 화면: 몬스터 웨이브 속 전투</figcaption>
+        <figcaption>실제 플레이 화면, 몬스터 웨이브 속 전투</figcaption>
       </figure>
     </div>
   </section>
@@ -290,7 +290,7 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
     <div class="container">
       <div class="ss-head">
         <h2 id="screens-h">게임 화면</h2>
-        <p>실제 게임에서 찍은 화면을 한 판의 흐름 순서로 놓았습니다. 11월 화면 개편과 창·독 추가 전 버전입니다.</p>
+        <p>실제 게임에서 찍은 화면을 한 판의 흐름 순서로 놓았습니다. 11월 화면 개편과 창과 독 추가 전 버전입니다.</p>
       </div>
       <ol class="plate-grid ss-screens">
         <li><figure class="plate">
@@ -299,7 +299,7 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
         </figure></li>
         <li><figure class="plate">
           <img src="assets/soulsync/lobby.jpg" alt="로비 화면, 방 코드 MWTQF9와 검·활, 불·얼음 원소 고르기 버튼" width="1440" height="900" loading="lazy">
-          <figcaption><b>로비</b> <span>방 코드로 두 사람이 모이고, 각자 무기(검·활)와 원소(불·얼음)를 고릅니다.</span></figcaption>
+          <figcaption><b>로비</b> <span>방 코드로 두 사람이 모이고 각자 무기(검, 활)와 원소(불, 얼음)를 고릅니다.</span></figcaption>
         </figure></li>
         <li><figure class="plate">
           <img src="assets/soulsync/map.jpg" alt="맵 선택 화면, 가시 덤불 숲과 잠긴 다음 맵 두 칸" width="1120" height="700" loading="lazy">
@@ -317,12 +317,12 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
     <div class="container g12 ss-role__grid">
       <div class="c-6 ss-role__text">
         <h2 id="role-h">맡은 부분</h2>
-        <p>기획부터 개발까지 혼자 진행한 1인 프로젝트입니다(git 기준 C# 53,721줄). 2026-10-15까지 쓴 23,150줄은 약 60%를 직접 작성했고, 이후 리팩토링과 UI 가독성 개편은 AI 도구 위주로 진행했습니다. Netcode for GameObjects 기반 서버 권위 패턴으로 실시간 멀티플레이를 구현했습니다.</p>
-        <p>보스 패턴 3종, 스킬 시스템(검·활·창 계열), 몬스터 계층 구조, 솔로 모드 분기를 포함한 게임플레이 루프를 만들었습니다.</p>
+        <p>기획부터 개발까지 혼자 진행한 1인 프로젝트입니다(git 기준 C# 53,721줄). 2026-10-15까지 쓴 23,150줄은 약 60%를 직접 작성했고 이후 리팩토링과 UI 가독성 개편은 AI 도구 위주로 진행했습니다. Netcode for GameObjects 기반 서버 권위 패턴으로 실시간 멀티플레이를 구현했습니다.</p>
+        <p>보스 패턴 3종, 스킬 시스템(검, 활, 창 계열), 몬스터 계층 구조, 솔로 모드 분기를 포함한 게임플레이 루프를 만들었습니다.</p>
       </div>
       <div class="c-6 table-scroll">
         <table class="table">
-          <caption>SoulSync, 개발 과정</caption>
+          <caption>SoulSync 개발 과정</caption>
           <tbody>
             <tr><th scope="row">개발</th><td><span class="chip">1인 개발</span></td></tr>
             <tr><th scope="row">엔진</th><td>Unity 6</td></tr>
@@ -340,7 +340,7 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
     <div class="container g12 ss-what__grid">
       <div class="c-5 ss-what__text">
         <h2 id="what-h">무엇을 만들었나</h2>
-        <p>속성 3종(불꽃·얼음·독)과 무기 3종(검·활·창)을 조합해 9가지 직업을 만들 수 있고, 몬스터를 처치해 얻은 경험치로 레벨업 시 스킬 카드를 선택하며 성장합니다. 일정 웨이브 이후 보스 3종(레이저·록·채찍) 중 하나가 원형 아레나에서 등장합니다.</p>
+        <p>속성 3종(불꽃, 얼음, 독)과 무기 3종(검, 활, 창)을 조합해 9가지 직업을 만들 수 있고, 몬스터를 처치해 얻은 경험치로 레벨업할 때 스킬 카드를 고르며 성장합니다. 일정 웨이브 이후 보스 3종(레이저, 록, 채찍) 중 하나가 원형 아레나에서 등장합니다.</p>
       </div>
       <div class="c-7">
         <table class="table ss-classes">
@@ -349,9 +349,9 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
             <tr><th scope="col"><span class="visually-hidden">속성</span></th><th scope="col">검</th><th scope="col">활</th><th scope="col">창</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">불꽃</th><td>불꽃, 검</td><td>불꽃, 활</td><td>불꽃, 창</td></tr>
-            <tr><th scope="row">얼음</th><td>얼음, 검</td><td>얼음, 활</td><td>얼음, 창</td></tr>
-            <tr><th scope="row">독</th><td>독, 검</td><td>독, 활</td><td>독, 창</td></tr>
+            <tr><th scope="row">불꽃</th><td>불꽃 검</td><td>불꽃 활</td><td>불꽃 창</td></tr>
+            <tr><th scope="row">얼음</th><td>얼음 검</td><td>얼음 활</td><td>얼음 창</td></tr>
+            <tr><th scope="row">독</th><td>독 검</td><td>독 활</td><td>독 창</td></tr>
           </tbody>
         </table>
       </div>
@@ -363,14 +363,14 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
       <ul class="ss-systems">
         <li>
           <h3>서버 권위 네트워킹</h3>
-          <p>모든 게임플레이 클래스가 <code>NetworkBehaviour</code>를 상속합니다. 클라이언트가 쿨다운·소유권을 로컬 검증한 뒤 <code>ServerRpc</code>를 호출하면, 서버가 <code>NetworkVariable</code>에 결과를 기록하고 <code>ClientRpc</code>로 연출만 전파하는 구조로 통일했습니다.</p>
+          <p>모든 게임플레이 클래스가 <code>NetworkBehaviour</code>를 상속합니다. 클라이언트가 쿨다운과 소유권을 로컬 검증한 뒤 <code>ServerRpc</code>를 호출하면 서버가 <code>NetworkVariable</code>에 결과를 기록하고 <code>ClientRpc</code>로 연출만 전파하는 구조로 통일했습니다.</p>
         </li>
         <li>
           <h3>파트너 거리 연동 밸런스</h3>
-          <p><code>PlayerDistanceLink</code>가 두 플레이어 사이 거리를 재서 받는 피해 배율을 조정합니다. 가까이 뭉치면 0.9배로 피해를 줄여주고, 너무 떨어지면 최대 1.5배까지 늘려 협동 플레이를 유도합니다.</p>
+          <p><code>PlayerDistanceLink</code>가 두 플레이어 사이 거리를 재서 받는 피해 배율을 조정합니다. 가까이 뭉치면 0.9배로 피해를 줄여주고 너무 떨어지면 최대 1.5배까지 늘려 협동 플레이를 유도합니다.</p>
           <figure class="ss-scale" aria-label="두 플레이어 사이 거리에 따른 받는 피해 배율 도식">
             <div class="ss-scale__line"><span class="num">0.9배</span><span class="ss-scale__rule" aria-hidden="true"></span><span class="num">1.5배</span></div>
-            <figcaption>받는 피해 배율: 가까이 뭉치면 0.9배, 너무 떨어지면 최대 1.5배</figcaption>
+            <figcaption>받는 피해 배율, 가까우면 0.9배에서 멀면 최대 1.5배까지</figcaption>
           </figure>
         </li>
         <li>
@@ -379,7 +379,7 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
         </li>
         <li>
           <h3>부활 시스템</h3>
-          <p>사망하면 묘비 상태가 되고, 다른 플레이어가 5초간 근처에 머물면 HP 70%로 부활합니다. 부활할수록 소요 시간이 20%씩 늘어나 무한 부활을 막습니다.</p>
+          <p>사망하면 묘비 상태가 되고 다른 플레이어가 5초간 근처에 머물면 HP 70%로 부활합니다. 부활할수록 소요 시간이 20%씩 늘어나 무한 부활을 막습니다.</p>
         </li>
       </ul>
 
@@ -387,7 +387,7 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
         <div class="c-6 ss-solo__text">
           <h3>솔로 모드 분기</h3>
           <p>혼자서도 즐길 수 있는 솔로 모드가 따로 있습니다.</p>
-          <p>혼자 플레이할 때는 몬스터 체력·공격력·속도를 각각 0.65배·0.7배·0.85배로 낮추고, 파트너 거리 페널티는 완전히 끕니다. 영구 재화로 성장하는 별도 업그레이드 상점도 있습니다.</p>
+          <p>혼자 플레이할 때는 몬스터 체력, 공격력, 속도를 각각 0.65배, 0.7배, 0.85배로 낮추고 파트너 거리 페널티는 완전히 끕니다. 영구 재화로 성장하는 별도 업그레이드 상점도 있습니다.</p>
         </div>
         <div class="c-6 table-scroll">
           <table class="table">
@@ -411,7 +411,7 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
     <div class="container g12 contact__grid">
       <div class="c-6">
         <h2 id="contact-h">연락처</h2>
-        <p class="lead">SoulSync이나 게임 개발 작업에 관해 연락 주세요.</p>
+        <p class="lead">SoulSync나 게임 개발 작업에 관해 연락 주세요.</p>
       </div>
       <dl class="contact__lines c-6">
         <div>
@@ -429,7 +429,7 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
     <p class="colophon__line">
       <span>© 2026 장성웅</span>
       <span>Game Developer, Unity &amp; C#</span>
-      <span>마지막 업데이트: <time datetime="2026-12-28">2026-12-28</time></span>
+      <span>마지막 업데이트 <time datetime="2026-12-28">2026-12-28</time></span>
     </p>
   </div>
 </footer>

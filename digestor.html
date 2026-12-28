@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Digestor 개발 과정 · 장성웅</title>
-<meta name="description" content="2~4인 온라인 협동 3D 액션 Digestor의 개발 과정. 3인 팀에서 팀장으로 개발·세부 기획·연출을 맡았고, 구현은 AI 도구 위주로 C# 235,524줄·1,652커밋, Stove 출시. 서버 권위 네트워킹, 보스 그로기 시스템, 직접 내린 엔지니어링 판단을 게임 화면과 함께 정리했습니다.">
-<meta property="og:title" content="Digestor 개발 과정 · 장성웅">
-<meta property="og:description" content="Stove 출시. 3인 팀, 팀장, 개발·세부 기획·연출 담당 + AI 도구 구현, 124일간 1,652커밋. 서버 권위 네트워킹과 보스 그로기 시스템.">
+<title>Digestor 개발 과정 | 장성웅</title>
+<meta name="description" content="2~4인 온라인 협동 3D 액션 Digestor의 개발 과정. 3인 팀에서 팀장으로 개발과 세부 기획, 연출을 맡아 Stove에 출시했습니다. 구현은 AI 도구 위주이고 C# 235,524줄, 1,652커밋입니다. 서버 권위 네트워킹, 보스 그로기 시스템, 직접 내린 엔지니어링 판단을 게임 화면과 함께 정리했습니다.">
+<meta property="og:title" content="Digestor 개발 과정 | 장성웅">
+<meta property="og:description" content="Stove 출시작. 3인 팀의 팀장으로 개발과 세부 기획, 연출을 맡고 AI 도구로 구현했습니다. 124일 동안 1,652커밋, 서버 권위 네트워킹과 보스 그로기 시스템.">
 <meta property="og:image" content="https://sungwoong37.github.io/JSWphotfollio/assets/digestor/dome.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="article">
@@ -360,7 +360,7 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
       </div>
       <figure class="c-7 plate dg-hero__plate">
         <img src="assets/digestor/dome.jpg" alt="Digestor 플레이 화면, 파란 방어막 안의 보라색 세균에게 총을 겨눈 장면" width="1600" height="900" fetchpriority="high">
-        <figcaption>실제 플레이 화면: 기생충 보스전에서 방어막을 펼친 순간</figcaption>
+        <figcaption>실제 플레이 화면, 기생충 보스전에서 방어막을 펼친 순간</figcaption>
       </figure>
     </div>
   </section>
@@ -373,17 +373,17 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
         <span class="chip chip--released">Stove 출시</span>
         <ul class="dg-facts">
           <li>대학 팀 프로젝트, 학과 대표로 교내 공모전 출품</li>
-          <li>본인 기여도: 개발 100%, 연출 대부분, 기획 약 40%, 모델링 일부</li>
-          <li>3인 팀: 본인은 팀장, 개발·세부 기획·연출(구현은 AI 도구 위주)</li>
-          <li>팀원 1명: 큰 틀의 기획·모델링</li>
-          <li>팀원 1명: 모델링</li>
+          <li>기여도는 개발 100%, 연출 대부분, 기획 약 40%, 모델링 일부</li>
+          <li>3인 팀의 팀장, 개발과 세부 기획, 연출 담당 (구현은 AI 도구 위주)</li>
+          <li>팀원 1명은 큰 틀의 기획과 모델링</li>
+          <li>팀원 1명은 모델링</li>
           <li>Unity 6, URP</li>
           <li>Netcode for GameObjects + Relay</li>
         </ul>
       </div>
       <div class="c-7">
         <table class="table dg-spec__table">
-          <caption>git 저장소 기준, 2026-12-28 집계. 2026-11-04 Stove 출시(버전 0.6.21), 최신 개발 버전 0.6.32.</caption>
+          <caption>git 저장소 기준이며 2026-12-28에 집계했습니다. 2026-11-04에 버전 0.6.21로 Stove에 출시했고 최신 개발 버전은 0.6.32입니다.</caption>
           <tbody>
             <tr><th scope="row">구현</th><td class="num">AI 위주</td></tr>
             <tr><th scope="row">C# 코드</th><td class="num">235,524줄</td></tr>
@@ -467,8 +467,8 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
       <div class="dg-sys g12">
         <div class="c-5 dg-sys__text">
           <h3>서버 권위 네트워킹</h3>
-          <p>Netcode for GameObjects와 Unity Relay로 서버가 게임 상태를 판정하고, 이동만 오너 클라이언트가 냅니다.
-            판정은 물리 콜백(OnTriggerEnter 계열)을 하나도 쓰지 않고 SphereCast·OverlapSphere로 매 프레임 검사해, 네트워크 동기화와 콜백 타이밍이 어긋나는 버그를 설계 단계에서 막았습니다.</p>
+          <p>Netcode for GameObjects와 Unity Relay로 서버가 게임 상태를 판정하고 이동만 오너 클라이언트가 냅니다.
+            판정은 물리 콜백(OnTriggerEnter 계열)을 하나도 쓰지 않고 SphereCast와 OverlapSphere로 매 프레임 검사해서 네트워크 동기화와 콜백 타이밍이 어긋나는 버그를 설계 단계에서 막았습니다.</p>
         </div>
         <ol class="c-7 dg-flow" aria-label="클라이언트 입력에서 서버 판정을 거쳐 모든 클라이언트로 결과가 동기화되는 흐름">
           <li class="dg-cell">
@@ -481,7 +481,7 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
             <svg class="dg-cell__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 12h16M13 6l6 6-6 6"/></svg>
             <p class="dg-cell__k">서버 (Relay 호스트)</p>
             <p class="dg-cell__t">판정, 상태 결정</p>
-            <p class="dg-cell__d">SphereCast·OverlapSphere 매 프레임 검사</p>
+            <p class="dg-cell__d">SphereCast, OverlapSphere로 매 프레임 검사</p>
           </li>
           <li class="dg-cell">
             <p class="dg-cell__k">모든 클라이언트</p>
@@ -495,13 +495,13 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
       <div class="dg-sys">
         <div class="g12">
           <div class="c-7 dg-sys__text">
-            <h3>보스 그로기: 팀이 딜 창을 만든다</h3>
+            <h3>팀이 딜 창을 만드는 보스 그로기</h3>
             <p>코어가 열리는 시간을 보스 스케줄에만 맡기면 팀이 할 수 있는 건 기다리는 것뿐입니다.
               그래서 몸에 붙은 구슬을 두들겨 그로기 게이지를 깎으면 보스가 무너지는 구조를 설계했습니다. 기생충 보스는 3페이즈 상태머신으로 돌아갑니다.</p>
           </div>
           <div class="c-5">
             <table class="table dg-meter">
-              <caption>부위별 그로기 축적 효율: 구슬을 노리면 몸통보다 5배 이득</caption>
+              <caption>부위별 그로기 축적 효율, 구슬이 몸통의 5배</caption>
               <tbody>
                 <tr><th scope="row">구슬</th><td class="dg-meter__bar"><span class="dg-fill" style="width:60%"></span></td><td class="num">1</td></tr>
                 <tr><th scope="row">코어</th><td class="dg-meter__bar"><span class="dg-fill" style="width:30%"></span></td><td class="num">0.5</td></tr>
@@ -524,13 +524,13 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
         <div class="g12">
           <div class="c-8 dg-sys__text">
             <h3>폴백 세이프 아트 파이프라인</h3>
-            <p>지형·소품은 코드가 절차 생성한 로우폴리 메시를 기본으로 두고, 블렌더 모델이 준비되면 슬롯에서 교체합니다. 모델이 없어도 게임은 항상 돌아갑니다.
-              들여온 음식·액세서리 모델은 아래처럼 단계별로 캡처해 확인했습니다.</p>
+            <p>지형과 소품은 코드가 절차 생성한 로우폴리 메시를 기본으로 두고, 블렌더 모델이 준비되면 슬롯에서 교체합니다. 모델이 없어도 게임은 항상 돌아갑니다.
+              들여온 음식과 액세서리 모델은 아래처럼 단계별로 캡처해 확인했습니다.</p>
           </div>
         </div>
         <figure class="plate dg-strip">
           <img src="assets/digestor/food-fracture.jpg" alt="햄버거 음식물 모델의 원본·손상·파괴 단계 비교" width="1600" height="415" loading="lazy">
-          <figcaption>음식물 파괴 단계: 원본 → 손상 → 조각</figcaption>
+          <figcaption>음식물 파괴 단계, 왼쪽부터 원본과 손상, 조각</figcaption>
         </figure>
       </div>
 
@@ -542,8 +542,8 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
         </figure>
         <div class="c-6 dg-sys__text">
           <h3>코드 구성</h3>
-          <p>런타임·에디터·테스트를 세 어셈블리(IntoStomach.Runtime / .Editor / .Tests)로 나눴습니다. 게임 코드 573개 파일, 테스트 190개 파일입니다.
-            체력·타이머·도구 위력 같은 수치는 GameBalanceConfig 한 파일에서만 읽고, 코드에 수치를 직접 박으면 정합 검사에서 걸립니다.</p>
+          <p>런타임, 에디터, 테스트를 세 어셈블리(IntoStomach.Runtime / .Editor / .Tests)로 나눴습니다. 게임 코드가 573개, 테스트가 190개 파일입니다.
+            체력이나 타이머, 도구 위력 같은 수치는 GameBalanceConfig 한 파일에서만 읽고, 코드에 수치를 직접 박으면 정합 검사에서 걸립니다.</p>
           <table class="table dg-meter dg-sys__wide">
             <caption>폴더별 게임 코드 파일 수</caption>
             <tbody id="folders">
@@ -591,7 +591,7 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
           <dl class="c-8">
             <div><dt>문제</dt><dd>스케일 커브 규칙을 고친 뒤에도 임포터 버전이 그대로여서 며칠간 캐시된 옛 결과가 쓰였고, 캐릭터 애니메이션 클립 43개가 모두 낡은 상태였습니다.</dd></div>
             <div><dt>대안</dt><dd>필요할 때마다 강제 재임포트를 기억해서 실행할지, 임포터 코드가 바뀔 때 버전 번호도 함께 올려 캐시를 무효화할지를 비교했습니다.</dd></div>
-            <div><dt>선택</dt><dd>AI 도구와 함께 강제 재임포트 때 유니티가 낸 불일치 경고를 따라가 원인을 찾았고, 같은 문제가 조용히 반복되지 않도록 임포터를 고치면 버전 번호를 반드시 올리는 규칙을 AI 도구가 매번 읽는 프로젝트 지침 문서에 적었습니다.</dd></div>
+            <div><dt>선택</dt><dd>AI 도구와 함께 강제 재임포트 때 유니티가 낸 불일치 경고를 따라가 원인을 찾았습니다. 같은 문제가 조용히 반복되지 않도록 임포터를 고치면 버전 번호를 반드시 올리는 규칙을 정해 AI 도구가 매번 읽는 프로젝트 지침 문서에 적었습니다.</dd></div>
           </dl>
         </article></li>
       </ol>
@@ -602,8 +602,8 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
   <section class="section" aria-labelledby="how-h">
     <div class="container g12 dg-how">
       <div class="c-7 dg-sys__text">
-        <h2 id="how-h">설계·구현·검증을 나눈 개발 방식</h2>
-        <p>한 에이전트에 모든 판단을 맡기지 않고 구현 전후의 검토 역할을 나눴습니다. 이 에이전트들은 사람 팀원이 아니라 기획·프로그래밍 작업에서 쓴 도구입니다.</p>
+        <h2 id="how-h">설계와 구현, 검증을 나눈 개발 방식</h2>
+        <p>한 에이전트에 모든 판단을 맡기지 않고 구현 전후의 검토 역할을 나눴습니다. 이 에이전트들은 사람 팀원이 아니라 기획과 프로그래밍 작업에서 쓴 도구입니다.</p>
       </div>
       <ol class="c-12 dg-flow" aria-label="설계에서 구현을 거쳐 검증으로 넘어가는 역할 분담">
         <li class="dg-cell">
@@ -632,13 +632,13 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
     <div class="container">
       <div class="dg-head">
         <h2 id="timeline-h">개발 기록</h2>
-        <p>2026-07-15 첫 커밋부터 11-15까지 124일간 1,652커밋. 최다 커밋일은 09-21의 48건이고, 커밋이 없는 날은 22일이었습니다.</p>
+        <p>2026-07-15 첫 커밋부터 11-15까지 124일 동안 1,652번 커밋했습니다. 가장 많이 한 날은 09-21로 48건이고 커밋이 없는 날은 22일이었습니다.</p>
       </div>
 
       <figure class="dg-week">
         <figcaption>
           <p class="dg-week__t">주별 커밋 수</p>
-          <p class="muted">막대에 마우스를 올리면 주와 커밋 수가 보입니다. 마지막 주는 11-15까지.</p>
+          <p class="muted">막대에 마우스를 올리면 주와 커밋 수가 보입니다. 마지막 주는 11-15까지입니다.</p>
         </figcaption>
         <ol class="dg-bars" id="bars" aria-label="주별 커밋 수">
           <li tabindex="0" aria-label="07-13 주 41커밋" style="--v:22.1%"><span class="dg-bars__col"><b>41</b><i></i></span><span class="dg-bars__w">07-13</span><span class="dg-tip" aria-hidden="true">07-13 주 41커밋</span></li>
@@ -668,14 +668,14 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
           <p class="dg-mile__date">07-15</p>
           <div class="c-5 dg-mile__text">
             <p class="dg-mile__title">프로젝트 시작</p>
-            <p>첫 커밋. 다음 날 블렌더 모델을 인스펙터에서 끼워 넣는 드롭인 교체 구조를 전 엔티티로 확장해, 모델이 없어도 돌아가는 폴백 세이프 아트의 기반을 만들었습니다.</p>
+            <p>첫 커밋을 올렸습니다. 다음 날 블렌더 모델을 인스펙터에서 끼워 넣는 드롭인 교체 구조를 모든 엔티티로 넓혀서 모델이 없어도 돌아가는 폴백 세이프 아트의 기반을 만들었습니다.</p>
           </div>
         </li>
         <li class="dg-mile g12">
           <p class="dg-mile__date">07-23 ~ 07-25</p>
           <div class="c-5 dg-mile__text">
             <p class="dg-mile__title">3D 메뉴 허브, 다이어제틱 로비</p>
-            <p>평면 메뉴를 약국·연구실 3D 공간으로 바꾸고, 약국 카운터에 참가자가 앉는 대기실을 만들었습니다.</p>
+            <p>평면 메뉴를 약국과 연구실 3D 공간으로 바꾸고 약국 카운터에 참가자가 앉는 대기실을 만들었습니다.</p>
           </div>
           <div class="c-4 dg-mile__pics dg-mile__pics--one">
             <img src="assets/digestor/lobby.jpg" alt="요원 대기실, 현재 버전 화면" width="1600" height="900" loading="lazy">
@@ -685,7 +685,7 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
           <p class="dg-mile__date">07-26 ~ 07-28</p>
           <div class="c-5 dg-mile__text">
             <p class="dg-mile__title">기생충 보스 실물 모델, 그로기 시스템</p>
-            <p>절차 생성 보스를 실물 모델로 교체하고, 팀이 구슬을 때려 딜 창을 만드는 그로기 시스템을 넣었습니다.</p>
+            <p>절차 생성 보스를 실물 모델로 교체하고 팀이 구슬을 때려 딜 창을 만드는 그로기 시스템을 넣었습니다.</p>
           </div>
           <div class="c-4 dg-mile__pics dg-mile__pics--one">
             <img src="assets/digestor/dome.jpg" alt="기생충 보스전, 현재 버전 화면" width="1600" height="900" loading="lazy">
@@ -695,34 +695,34 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
           <p class="dg-mile__date">09-03</p>
           <div class="c-5 dg-mile__text">
             <p class="dg-mile__title">배터리, 서바이벌 호러 레이어</p>
-            <p>맵을 완전 암전으로 바꾸고, 손전등·무전·스캐너가 배터리 하나를 나눠 쓰는 자원 관리를 더했습니다. 스펙 문서를 먼저 쓰고 단계별로 구현했습니다.</p>
+            <p>맵을 완전 암전으로 바꾸고 손전등과 무전, 스캐너가 배터리 하나를 나눠 쓰는 자원 관리를 더했습니다. 스펙 문서를 먼저 쓰고 단계별로 구현했습니다.</p>
           </div>
         </li>
         <li class="dg-mile g12">
           <p class="dg-mile__date">09-14</p>
           <div class="c-5 dg-mile__text">
             <p class="dg-mile__title">특수 스테이지 「화끈한 매운 위」</p>
-            <p>위 전체가 끓는 위산에 잠겨 식재료 발판 위에서만 사는 스테이지. 설계 문서와 공용 계약을 먼저 정한 뒤 하루 만에 A~H 단계를 완료했습니다.</p>
+            <p>위 전체가 끓는 위산에 잠겨 식재료 발판 위에서만 버티는 스테이지입니다. 설계 문서와 공용 계약을 먼저 정한 뒤 하루 만에 A~H 단계를 완료했습니다.</p>
           </div>
         </li>
         <li class="dg-mile g12">
           <p class="dg-mile__date">09-19</p>
           <div class="c-5 dg-mile__text">
             <p class="dg-mile__title">네트워크 안정화</p>
-            <p>자동 재연결이 실제로 재시도하도록 고치고, 진행 중인 판 참가 로딩과 네트워크 프리팹 해시 검사 가드를 추가했습니다.</p>
+            <p>자동 재연결이 실제로 재시도하도록 고치고 진행 중인 판 참가 로딩과 네트워크 프리팹 해시 검사 가드를 추가했습니다.</p>
           </div>
         </li>
         <li class="dg-mile dg-mile--key g12">
           <p class="dg-mile__date">09-29</p>
           <div class="c-5 dg-mile__text">
-            <p class="dg-mile__title">버전 0.3.0: 첫 버전 기준점</p>
+            <p class="dg-mile__title">버전 0.3.0, 첫 버전 기준점</p>
           </div>
         </li>
         <li class="dg-mile g12">
           <p class="dg-mile__date">10-02</p>
           <div class="c-5 dg-mile__text">
-            <p class="dg-mile__title">이름 확정: Pill Agents → Digestor</p>
-            <p>문서·UI·번역·빌드 이름을 바꾸고, 메인 메뉴 타이틀을 약장 선반 위의 3D 글자로 만들었습니다.</p>
+            <p class="dg-mile__title">Pill Agents에서 Digestor로 이름 확정</p>
+            <p>문서와 UI, 번역, 빌드 이름을 바꾸고 메인 메뉴 타이틀을 약장 선반 위의 3D 글자로 만들었습니다.</p>
           </div>
           <div class="c-4 dg-mile__pics dg-mile__pics--one">
             <img src="assets/digestor/title.jpg" alt="Digestor 3D 타이틀" width="1600" height="1001" loading="lazy">
@@ -731,85 +731,85 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
         <li class="dg-mile g12">
           <p class="dg-mile__date">10-06</p>
           <div class="c-5 dg-mile__text">
-            <p class="dg-mile__title">버전 0.4.0: 허브 튜토리얼</p>
-            <p>메인 메뉴 옆 훈련실에서 바로 조작을 배우는 튜토리얼. 이후 진입 끊김을 실측해 0으로 줄였습니다.</p>
+            <p class="dg-mile__title">버전 0.4.0, 허브 튜토리얼</p>
+            <p>메인 메뉴 옆 훈련실에서 바로 조작을 배우는 튜토리얼을 만들었습니다. 이후 들어갈 때 끊기는 시간을 재서 0으로 줄였습니다.</p>
           </div>
         </li>
         <li class="dg-mile g12">
           <p class="dg-mile__date">10-07 ~ 10-13</p>
           <div class="c-5 dg-mile__text">
-            <p class="dg-mile__title">0.4.x: 결과 화면, HUD, 마무리 컷씬</p>
-            <p>빌드를 IL2CPP로 바꾸고, 결산 화면과 대기실을 다시 짰습니다. HUD를 투명한 판으로 정리하고 쓰러짐·미션 완수 같은 알림 4종과 결과 화면 앞 마무리 컷씬을 더했습니다.</p>
+            <p class="dg-mile__title">0.4.x, 결과 화면, HUD, 마무리 컷씬</p>
+            <p>빌드를 IL2CPP로 바꾸고 결산 화면과 대기실을 다시 짰습니다. HUD를 투명한 판으로 정리하고 쓰러짐이나 미션 완수 같은 알림 4종과 결과 화면 앞 마무리 컷씬을 더했습니다.</p>
           </div>
         </li>
         <li class="dg-mile dg-mile--key g12">
           <p class="dg-mile__date">10-14</p>
           <div class="c-5 dg-mile__text">
             <p class="dg-mile__title">STOVE PC SDK 연동 (0.4.63)</p>
-            <p>STOVE 런처 연동과 도전과제 39개를 넣고, 클라우드 세이빙이 동기화할 수 있도록 진행 저장을 파일로 바꿨습니다.</p>
+            <p>STOVE 런처 연동과 도전과제 39개를 넣고 클라우드 세이빙이 동기화할 수 있도록 진행 저장을 파일로 바꿨습니다.</p>
           </div>
         </li>
         <li class="dg-mile g12">
           <p class="dg-mile__date">10-17 ~ 10-18</p>
           <div class="c-5 dg-mile__text">
             <p class="dg-mile__title">기절 래그돌, 팀원 운반, 보안 점검</p>
-            <p>기절하면 물리 래그돌이 되고 동료가 신체 부위를 잡아 끌고 가는 운반을 넣었습니다. 서버 RPC 입력 검증과 시간 예산을 더하고, 설정 화면을 접근성·화면·음성 장치까지 세분화했습니다.</p>
+            <p>기절하면 물리 래그돌이 되고 동료가 신체 부위를 잡아 끌고 가는 운반을 넣었습니다. 서버 RPC 입력 검증과 시간 예산을 더하고 설정 화면을 접근성, 화면, 음성 장치까지 세분화했습니다.</p>
           </div>
         </li>
         <li class="dg-mile g12">
           <p class="dg-mile__date">10-19 ~ 10-24</p>
           <div class="c-5 dg-mile__text">
             <p class="dg-mile__title">근접 무기, 타격감, 효과음</p>
-            <p>소방도끼·망치 같은 근접 무기와 3인칭 양손 IK, 받아치기 섬광·순간 정지 같은 손맛 연출을 넣었습니다. 적이 쓰러지면 래그돌로 녹아내리고, 납품받은 효과음을 바닥 재질별 발소리까지 연결했습니다. 10-22에는 STOVE 심사에 맞춰 SDK를 상시 연동했습니다(0.4.114).</p>
+            <p>소방도끼나 망치 같은 근접 무기와 3인칭 양손 IK, 받아치기 섬광이나 순간 정지 같은 손맛 연출을 넣었습니다. 적이 쓰러지면 래그돌로 녹아내리고 납품받은 효과음을 바닥 재질별 발소리까지 연결했습니다. 10-22에는 STOVE 심사에 맞춰 SDK를 상시 연동했습니다(0.4.114).</p>
           </div>
         </li>
         <li class="dg-mile dg-mile--key g12">
           <p class="dg-mile__date">10-24</p>
           <div class="c-5 dg-mile__text">
-            <p class="dg-mile__title">버전 0.5.0: 보스전 핵심 루프 개편</p>
-            <p>보스 지렁이 모션을 절차 척추로 만들고, 등장·페이즈 포효, 면역, 천장 이슬, 보스 조명을 더했습니다. 같은 날 매운 위에 중립 생물 마라 도롱뇽을 넣었습니다.</p>
+            <p class="dg-mile__title">버전 0.5.0, 보스전 핵심 루프 개편</p>
+            <p>보스 지렁이 모션을 절차 척추로 만들고 등장할 때와 페이즈가 바뀔 때의 포효, 면역, 천장 이슬, 보스 조명을 더했습니다. 같은 날 매운 위에 중립 생물 마라 도롱뇽을 넣었습니다.</p>
           </div>
         </li>
         <li class="dg-mile g12">
           <p class="dg-mile__date">10-26 ~ 10-28</p>
           <div class="c-5 dg-mile__text">
-            <p class="dg-mile__title">0.5.x: 위 속 재질과 소리 다시 만들기</p>
-            <p>지형을 동굴 재질에서 주름진 위 점막으로 바꾸고, 위벽 상처를 종류별 실루엣의 입체 분화구로 다시 만들었습니다. 위산 파도는 거리에 따라 소리가 커지고, 방전된 배터리는 바닥을 굴러다닙니다.</p>
+            <p class="dg-mile__title">0.5.x, 위 속 재질과 소리 다시 만들기</p>
+            <p>지형을 동굴 재질에서 주름진 위 점막으로 바꾸고 위벽 상처를 종류별 실루엣의 입체 분화구로 다시 만들었습니다. 위산 파도는 거리에 따라 소리가 커지고 방전된 배터리는 바닥을 굴러다닙니다.</p>
           </div>
         </li>
         <li class="dg-mile dg-mile--key g12">
           <p class="dg-mile__date">10-29</p>
           <div class="c-5 dg-mile__text">
-            <p class="dg-mile__title">버전 0.6.0: 사진 모드</p>
-            <p>봉 끝 디스플레이로 찍는 셀카와 PNG 저장, 머리·몸 분리 회전을 넣었습니다.</p>
+            <p class="dg-mile__title">버전 0.6.0, 사진 모드</p>
+            <p>봉 끝 디스플레이로 찍는 셀카와 PNG 저장, 머리와 몸 분리 회전을 넣었습니다.</p>
           </div>
         </li>
         <li class="dg-mile g12">
           <p class="dg-mile__date">10-30 ~ 10-31</p>
           <div class="c-5 dg-mile__text">
             <p class="dg-mile__title">플레이테스트 반영 (0.6.4 ~ 0.6.9)</p>
-            <p>튜토리얼, 로딩 팁, 핑, 스캔, 대피·탈출 마커, 위산 파도 10초 예고를 플레이테스트 의견대로 고쳤습니다. 본편 시작에 닿으면 피해를 입는 위산 폭포 4개를 더했습니다.</p>
+            <p>튜토리얼, 로딩 팁, 핑, 스캔, 대피와 탈출 마커, 위산 파도 10초 예고를 플레이테스트 의견대로 고쳤습니다. 본편 시작에 닿으면 피해를 입는 위산 폭포 4개를 더했습니다.</p>
           </div>
         </li>
         <li class="dg-mile g12">
           <p class="dg-mile__date">10-31 ~ 11-03</p>
           <div class="c-5 dg-mile__text">
             <p class="dg-mile__title">출시 전 패치 12회 (0.6.10 ~ 0.6.21)</p>
-            <p>머리 흔들림과 발자국을 새로 넣고, 위벽 상처와 위산 웅덩이 표현을 다시 만들었습니다. 로비·결과 화면·음성 목록의 이름을 STOVE 닉네임으로 바꾸고, 4인 판의 매 프레임 메모리 할당을 줄였습니다.</p>
+            <p>머리 흔들림과 발자국을 새로 넣고 위벽 상처와 위산 웅덩이 표현을 다시 만들었습니다. 로비와 결과 화면, 음성 목록의 이름을 STOVE 닉네임으로 바꾸고 4인 판의 매 프레임 메모리 할당을 줄였습니다.</p>
           </div>
         </li>
         <li class="dg-mile dg-mile--key g12">
           <p class="dg-mile__date">11-03 ~ 11-04</p>
           <div class="c-5 dg-mile__text">
             <p class="dg-mile__title">Stove 출시 (버전 0.6.21)</p>
-            <p>11-03 STOVE 스토어 페이지를 열고, 11-04부터 다운로드를 시작했습니다. <a href="https://store.onstove.com/ko/games/106202" target="_blank" rel="noopener">Stove 스토어 페이지</a></p>
+            <p>11-03 STOVE 스토어 페이지를 열고 11-04부터 다운로드를 시작했습니다. <a href="https://store.onstove.com/ko/games/106202" target="_blank" rel="noopener">Stove 스토어 페이지</a></p>
           </div>
         </li>
         <li class="dg-mile g12">
           <p class="dg-mile__date">11-09 ~ 11-15</p>
           <div class="c-5 dg-mile__text">
             <p class="dg-mile__title">출시 후 작업 11회 (0.6.22 ~ 0.6.32)</p>
-            <p>씬을 넘어갈 때 4초 멈추던 문제를 없애고, 효과음 47개와 알약 색상·특수 마감을 더했습니다. 보스 지렁이 패턴은 두 차례 고쳐 땅속 이동과 위산, 꼬리 판정을 다시 만들었습니다.</p>
+            <p>씬을 넘어갈 때 4초 멈추던 문제를 없애고 효과음 47개와 알약 색상, 특수 마감을 더했습니다. 보스 지렁이 패턴은 두 차례 고쳐 땅속 이동과 위산, 꼬리 판정을 다시 만들었습니다.</p>
           </div>
         </li>
       </ol>
@@ -841,7 +841,7 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
     <p class="colophon__line">
       <span>© 2026 장성웅</span>
       <span>Game Developer, Unity &amp; C#</span>
-      <span>마지막 업데이트: <time datetime="2026-12-28">2026-12-28</time></span>
+      <span>마지막 업데이트 <time datetime="2026-12-28">2026-12-28</time></span>
     </p>
   </div>
 </footer>
