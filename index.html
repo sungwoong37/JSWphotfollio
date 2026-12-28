@@ -303,7 +303,6 @@ html:not(.js) .home-states__ctl .btn { display: none; }
       <li><a href="#skills">기술</a></li>
       <li><a href="#about">소개</a></li>
       <li><a href="#contact">연락처</a></li>
-      <li><a href="works.html">전체 목록</a></li>
     </ul>
     <a class="btn btn--primary nav__cta" href="resume.pdf" target="_blank" rel="noopener">이력서 PDF</a>
     <details class="nav__menu">
@@ -313,7 +312,6 @@ html:not(.js) .home-states__ctl .btn { display: none; }
         <li><a href="#skills">기술</a></li>
         <li><a href="#about">소개</a></li>
         <li><a href="#contact">연락처</a></li>
-        <li><a href="works.html">전체 목록</a></li>
       </ul>
     </details>
   </div>
@@ -362,7 +360,7 @@ html:not(.js) .home-states__ctl .btn { display: none; }
     <div class="container">
       <div class="g12 home-work__head">
         <h2 id="work-h" class="c-12">프로젝트</h2>
-        <p class="lead c-8">최신순입니다. 게임마다 직접 맡은 부분과 git 기록으로 집계한 수치, AI 도구를 얼마나 썼는지 적었습니다. 날짜별 기록은 <a style="white-space:nowrap" href="process.html">작업 과정</a>에 모았습니다.</p>
+        <p class="lead c-8">최신순이고 간단한 웹 게임 스침은 맨 아래에 있습니다. 게임마다 직접 맡은 부분과 git 기록으로 집계한 수치, AI 도구를 얼마나 썼는지 적었습니다. 날짜별 기록은 <a style="white-space:nowrap" href="process.html">작업 과정</a>에 모았습니다.</p>
       </div>
 
       <!-- 사양 지도: 열 = 게임(최신순), 행 = 항목 -->
@@ -675,10 +673,33 @@ html:not(.js) .home-states__ctl .btn { display: none; }
           </div>
         </article>
 
+        <!-- 스침 GRAZE -->
+        <article id="p-graze" class="g12 home-sheet" aria-labelledby="graze-h">
+          <div class="c-7 home-sheet__text">
+            <div class="home-sheet__head">
+              <h3 id="graze-h">스침 GRAZE</h3>
+              <p class="muted">브라우저에서 바로 하는 3D 레이싱, three.js</p>
+            </div>
+            <div class="home-sheet__tags">
+              <span class="chip chip--released">웹 공개</span>
+              <span>1인 개발, AI 구현</span>
+            </div>
+            <p class="lead">앞차를 아슬아슬하게 스칠수록 부스트가 차고 더 빨라지는 간단한 게임입니다. 설치 없이 PC와 휴대폰에서 할 수 있습니다.</p>
+            <a class="home-sheet__more" href="speed/index.html">바로 플레이하기</a>
+            <a class="home-sheet__more" href="process.html#graze">작업 과정 보기</a>
+          </div>
+          <div class="c-5 home-sheet__proof">
+            <figure class="plate-grid home-pair home-pair--wide home-pair--stack">
+              <img src="assets/graze/drive.jpg" alt="스침 GRAZE 게임 화면, 해 질 녘 협곡 도로에서 앞차 옆을 시속 1,214km로 지나가는 장면" width="1600" height="900" loading="lazy">
+              <figcaption>실제 게임 화면</figcaption>
+            </figure>
+          </div>
+        </article>
+
       </div>
 
       <p class="home-work__foot">
-        코드와 커밋 수치는 각 게임의 git 저장소 기준입니다(2026-12-28 집계). 외부 에셋 코드는 뺐습니다. 직접 작성 비율은 AI 도구로 작성한 부분을 뺀 본인 추정치이고 기여도는 팀 안에서 맡은 몫입니다.
+        코드와 커밋 수치는 각 게임의 git 저장소 기준입니다(2026-12-28 집계). 외부 에셋 코드는 뺐고 비교표와 합계에 스침은 넣지 않았습니다. 직접 작성 비율은 AI 도구로 작성한 부분을 뺀 본인 추정치이고 기여도는 팀 안에서 맡은 몫입니다.
       </p>
     </div>
   </section>
