@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Digestor 개발 과정 · 장성웅</title>
-<meta name="description" content="2~4인 온라인 협동 3D 액션 Digestor의 개발 과정. 3인 팀에서 개발·세부 기획·연출을 맡았고, 구현은 AI 도구 위주로 C# 235,524줄·1,652커밋, Stove 출시. 서버 권위 네트워킹, 보스 그로기 시스템, 직접 내린 엔지니어링 판단을 게임 화면과 함께 정리했습니다.">
+<meta name="description" content="2~4인 온라인 협동 3D 액션 Digestor의 개발 과정. 3인 팀에서 팀장으로 개발·세부 기획·연출을 맡았고, 구현은 AI 도구 위주로 C# 235,524줄·1,652커밋, Stove 출시. 서버 권위 네트워킹, 보스 그로기 시스템, 직접 내린 엔지니어링 판단을 게임 화면과 함께 정리했습니다.">
 <meta property="og:title" content="Digestor 개발 과정 · 장성웅">
-<meta property="og:description" content="Stove 출시. 3인 팀, 개발·세부 기획·연출 담당 + AI 도구 구현, 124일간 1,652커밋. 서버 권위 네트워킹과 보스 그로기 시스템.">
-<meta property="og:image" content="https://sungwoong37.github.io/JSWphotfollio/assets/digestor/title.jpg">
+<meta property="og:description" content="Stove 출시. 3인 팀, 팀장, 개발·세부 기획·연출 담당 + AI 도구 구현, 124일간 1,652커밋. 서버 권위 네트워킹과 보스 그로기 시스템.">
+<meta property="og:image" content="https://sungwoong37.github.io/JSWphotfollio/assets/digestor/dome.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="article">
 <script>document.documentElement.classList.add('js')</script>
@@ -203,7 +203,7 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
 .dg-hero__h { margin-bottom: var(--space-lg); }
 @media (min-width: 60rem) { .dg-hero__h span { display: block; white-space: nowrap; } }
 .dg-hero__text { display: grid; gap: var(--space-lg); justify-items: start; }
-.dg-hero__plate, .dg-screens, .dg-mile__pics { --plate-ratio: 16 / 10; }
+.dg-hero__plate, .dg-screens, .dg-mile__pics { --plate-ratio: 16 / 9; }
 
 .dg-head { display: grid; gap: var(--space-md); margin-bottom: var(--space-2xl); }
 
@@ -215,9 +215,8 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
 .dg-spec__table td.num { font-family: var(--font-display); font-size: var(--text-xl); line-height: 1.2; font-variant-numeric: tabular-nums; }
 
 .dg-screens { grid-template-columns: repeat(6, minmax(0, 1fr)); list-style: none; }
-.dg-screens > li { grid-column: span 3; display: grid; min-width: 0; }
-.dg-screens > .dg-screens__wide { grid-column: span 4; }
-.dg-screens > .dg-screens__side { grid-column: span 2; }
+.dg-screens > li { grid-column: span 2; display: grid; min-width: 0; }
+.dg-screens > .dg-screens__half { grid-column: span 3; }
 .dg-shot { border: 0; }
 .dg-shot b { display: block; color: var(--color-ink); }
 
@@ -293,14 +292,14 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
 }
 @media (max-width: 60rem) {
   .dg-hero__plate { order: -1; }
-  .dg-screens > li, .dg-screens > .dg-screens__wide, .dg-screens > .dg-screens__side { grid-column: span 3; }
+  .dg-screens > li, .dg-screens > .dg-screens__half { grid-column: span 3; }
   .dg-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dg-flow { grid-template-columns: minmax(0, 1fr); }
   .dg-cell__arrow { left: 50%; top: 100%; margin-left: calc(var(--space-lg) / -2); margin-top: var(--space-xs); transform: rotate(90deg); }
   .dg-sys + .dg-sys { margin-top: var(--space-3xl); }
 }
 @media (max-width: 40rem) {
-  .dg-screens > li, .dg-screens > .dg-screens__wide, .dg-screens > .dg-screens__side { grid-column: 1 / -1; }
+  .dg-screens > li, .dg-screens > .dg-screens__half { grid-column: 1 / -1; }
   .dg-steps { grid-template-columns: minmax(0, 1fr); }
   .dg-bars { grid-template-columns: minmax(0, 1fr); height: auto; gap: var(--space-2xs); border-bottom: 0; }
   .dg-bars > li { grid-template-columns: minmax(0, 3.5rem) minmax(0, 1fr); align-items: center; height: auto; }
@@ -360,8 +359,8 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
         </div>
       </div>
       <figure class="c-7 plate dg-hero__plate">
-        <img src="assets/digestor/title.jpg" alt="Digestor 메인 메뉴 — 약장 선반 위의 3D 타이틀과 메뉴" width="1600" height="1001" fetchpriority="high">
-        <figcaption>메인 메뉴: 약장 선반에 놓인 3D 타이틀. 메뉴도 화면 UI가 아니라 공간 안에 있습니다.</figcaption>
+        <img src="assets/digestor/dome.jpg" alt="Digestor 플레이 화면, 파란 방어막 안의 보라색 세균에게 총을 겨눈 장면" width="1600" height="900" fetchpriority="high">
+        <figcaption>실제 플레이 화면: 기생충 보스전에서 방어막을 펼친 순간</figcaption>
       </figure>
     </div>
   </section>
@@ -375,7 +374,7 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
         <ul class="dg-facts">
           <li>대학 팀 프로젝트, 학과 대표로 교내 공모전 출품</li>
           <li>본인 기여도: 개발 100%, 연출 대부분, 기획 약 40%, 모델링 일부</li>
-          <li>3인 팀: 본인은 개발·세부 기획·연출(구현은 AI 도구 위주)</li>
+          <li>3인 팀: 본인은 팀장, 개발·세부 기획·연출(구현은 AI 도구 위주)</li>
           <li>팀원 1명: 큰 틀의 기획·모델링</li>
           <li>팀원 1명: 모델링</li>
           <li>Unity 6, URP</li>
@@ -402,36 +401,56 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
     <div class="container">
       <div class="dg-head">
         <h2 id="screens-h">게임 화면</h2>
-        <p>한 판의 흐름 순서로 놓았습니다. 출시 전 버전에서 찍은 화면이라 지금과 재질·조명이 다를 수 있습니다.</p>
+        <p>소개영상의 실제 플레이 장면을 한 판의 흐름 순서로 놓았습니다.</p>
       </div>
       <div class="dg-video"><figure class="plate yt">
               <iframe src="https://www.youtube-nocookie.com/embed/Uvla0R2Tu3g" title="Digestor 소개영상" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
               <figcaption>Digestor 소개영상(1분 16초), 실제 플레이 화면. <a href="https://youtu.be/Uvla0R2Tu3g" target="_blank" rel="noopener">YouTube에서 보기</a></figcaption>
             </figure></div>
       <ol class="plate-grid dg-screens">
-        <li class="dg-screens__wide"><figure class="plate dg-shot">
-          <img src="assets/digestor/lobby.jpg" alt="약국 카운터 로비와 방 만들기·초대 코드 창" width="1600" height="1000" loading="lazy">
-          <figcaption><b>로비</b> <span>약국 카운터에서 방을 만들고 초대 코드(Relay)로 참가합니다. 참가자는 스툴에 한 명씩 앉습니다.</span></figcaption>
+        <li class="dg-screens__half"><figure class="plate dg-shot">
+          <img src="assets/digestor/lobby.jpg" alt="대기실 의자에 앉은 알약 요원 네 명과 초대 코드 창" width="1600" height="900" loading="lazy">
+          <figcaption><b>요원 대기실</b> <span>초대 코드로 최대 네 명이 모입니다. 참가한 요원은 약국 의자에 한 명씩 앉습니다.</span></figcaption>
         </figure></li>
-        <li class="dg-screens__side"><figure class="plate dg-shot">
-          <img src="assets/digestor/hub.jpg" alt="3D 메타 허브 — 약국 카운터와 작업대, 캡슐 포드" width="438" height="274" loading="lazy">
-          <figcaption><b>메타 허브</b> <span>약국 카운터·작업대·캡슐 포드를 3D 공간에서 조작해 처방·모듈·코스메틱을 해금합니다.</span></figcaption>
-        </figure></li>
-        <li><figure class="plate dg-shot">
-          <img src="assets/digestor/tutorial.jpg" alt="튜토리얼 훈련실 — 도구를 든 1인칭 시점과 햄버거 음식물 더미" width="1600" height="1000" loading="lazy">
-          <figcaption><b>튜토리얼 훈련실</b> <span>메인 메뉴 옆 훈련실에서 도구 사용과 음식물 처리를 익힙니다(버전 0.4.0).</span></figcaption>
+        <li class="dg-screens__half"><figure class="plate dg-shot">
+          <img src="assets/digestor/team.jpg" alt="작업대 앞에 모인 요원들과 그 위에 놓인 도구" width="1600" height="900" loading="lazy">
+          <figcaption><b>장비 고르기</b> <span>작업대에 놓인 방어막, 광선총, 주사기 가운데 쓸 도구를 고릅니다.</span></figcaption>
         </figure></li>
         <li><figure class="plate dg-shot">
-          <img src="assets/digestor/battery.jpg" alt="정전 튜토리얼 — 배터리 랙과 HUD" width="1600" height="1000" loading="lazy">
-          <figcaption><b>정전, 배터리</b> <span>손전등·무전·스캐너가 배터리 1개를 공유합니다. 랙에서 배터리를 집어 교체하는 단계입니다.</span></figcaption>
+          <img src="assets/digestor/drill.jpg" alt="동료 요원이 드릴로 음식물을 부수는 장면" width="1600" height="900" loading="lazy">
+          <figcaption><b>음식물 파괴</b> <span>위 속에 쌓인 음식물을 힘을 합쳐 부숩니다.</span></figcaption>
         </figure></li>
         <li><figure class="plate dg-shot">
-          <img src="assets/digestor/stomach.jpg" alt="위 속 본게임 — 위벽과 위산 웅덩이, 음식물 더미" width="438" height="274" loading="lazy">
-          <figcaption><b>위 속 본게임</b> <span>위산 파도를 피하며 음식물 더미를 부수고 미션을 완수합니다.</span></figcaption>
+          <img src="assets/digestor/wound.jpg" alt="노란 테두리로 표시된 위벽 상처를 치료하는 장면" width="1600" height="900" loading="lazy">
+          <figcaption><b>위벽 봉합</b> <span>벌어진 상처를 찾아 봉합합니다.</span></figcaption>
         </figure></li>
         <li><figure class="plate dg-shot">
-          <img src="assets/digestor/boss.jpg" alt="기생충 보스 — 몸에 붙은 구슬이 발광하는 장면" width="438" height="274" loading="lazy">
-          <figcaption><b>기생충 보스</b> <span>몸에 붙은 구슬(흡반·가스낭)이 빛나면 열린 상태입니다. 구슬을 때려 그로기를 만듭니다.</span></figcaption>
+          <img src="assets/digestor/ulcer.jpg" alt="주사기로 붉게 솟은 자리에 약을 주입하는 장면" width="1600" height="900" loading="lazy">
+          <figcaption><b>분비 억제</b> <span>솟아오른 자리에 주사기를 대고 약을 끝까지 주입합니다.</span></figcaption>
+        </figure></li>
+        <li><figure class="plate dg-shot">
+          <img src="assets/digestor/burst.jpg" alt="보라색 세균이 초록 액체를 튀기며 터지는 장면" width="1600" height="900" loading="lazy">
+          <figcaption><b>세균 처치</b> <span>근접 무기로 세균을 때려 터뜨립니다.</span></figcaption>
+        </figure></li>
+        <li><figure class="plate dg-shot">
+          <img src="assets/digestor/virus.jpg" alt="보스 체력 막대 아래로 다가온 커다란 보라색 세균" width="1600" height="900" loading="lazy">
+          <figcaption><b>기생충 보스전</b> <span>보스와 싸우는 동안에도 세균이 달려듭니다.</span></figcaption>
+        </figure></li>
+        <li><figure class="plate dg-shot">
+          <img src="assets/digestor/acid.jpg" alt="위산 파도 3초 전 안내와 기타를 멘 노란 요원" width="1600" height="900" loading="lazy">
+          <figcaption><b>위산 파도</b> <span>남은 시간과 방향을 보고 높은 곳으로 피합니다.</span></figcaption>
+        </figure></li>
+        <li><figure class="plate dg-shot">
+          <img src="assets/digestor/rescue.jpg" alt="쓰러진 동료를 위에서 내려다보며 구조하는 장면" width="1600" height="900" loading="lazy">
+          <figcaption><b>동료 구조</b> <span>쓰러진 동료에게 앰플을 먹여 일으킵니다.</span></figcaption>
+        </figure></li>
+        <li><figure class="plate dg-shot">
+          <img src="assets/digestor/escape.jpg" alt="연두색 기포 앞에 선 요원과 탈출 안내" width="1600" height="900" loading="lazy">
+          <figcaption><b>탈출</b> <span>차오르는 위산을 피해 빛나는 기포를 밟고 올라갑니다.</span></figcaption>
+        </figure></li>
+        <li><figure class="plate dg-shot">
+          <img src="assets/digestor/result.jpg" alt="S등급과 연구 데이터 425점이 적힌 결과 화면" width="1600" height="900" loading="lazy">
+          <figcaption><b>결과 보고서</b> <span>등급, 연구 데이터, 시술 기록을 정산합니다.</span></figcaption>
         </figure></li>
       </ol>
     </div>
@@ -517,9 +536,9 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
 
       <!-- 코드 구성 -->
       <div class="dg-sys g12">
-        <figure class="c-6 plate">
-          <img src="assets/digestor/cosmetics.jpg" alt="알약 요원 캐릭터에 배지 액세서리를 붙인 모습" width="1400" height="700" loading="lazy">
-          <figcaption>코스메틱 액세서리 부착 확인</figcaption>
+        <figure class="c-6 plate" style="align-self:start">
+          <img src="assets/digestor/agents.jpg" alt="모자, 선글라스, 조끼를 서로 다르게 걸친 알약 요원 네 명" width="1400" height="600" loading="lazy">
+          <figcaption>코스메틱을 장착한 요원들, 실제 게임 화면</figcaption>
         </figure>
         <div class="c-6 dg-sys__text">
           <h3>코드 구성</h3>
@@ -658,9 +677,8 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
             <p class="dg-mile__title">3D 메뉴 허브, 다이어제틱 로비</p>
             <p>평면 메뉴를 약국·연구실 3D 공간으로 바꾸고, 약국 카운터에 참가자가 앉는 대기실을 만들었습니다.</p>
           </div>
-          <div class="c-4 dg-mile__pics">
-            <img src="assets/digestor/hub.jpg" alt="3D 메뉴 허브" width="438" height="274" loading="lazy">
-            <img src="assets/digestor/lobby.jpg" alt="약국 카운터 로비" width="1600" height="1000" loading="lazy">
+          <div class="c-4 dg-mile__pics dg-mile__pics--one">
+            <img src="assets/digestor/lobby.jpg" alt="요원 대기실, 현재 버전 화면" width="1600" height="900" loading="lazy">
           </div>
         </li>
         <li class="dg-mile g12">
@@ -670,7 +688,7 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
             <p>절차 생성 보스를 실물 모델로 교체하고, 팀이 구슬을 때려 딜 창을 만드는 그로기 시스템을 넣었습니다.</p>
           </div>
           <div class="c-4 dg-mile__pics dg-mile__pics--one">
-            <img src="assets/digestor/boss.jpg" alt="기생충 보스" width="438" height="274" loading="lazy">
+            <img src="assets/digestor/dome.jpg" alt="기생충 보스전, 현재 버전 화면" width="1600" height="900" loading="lazy">
           </div>
         </li>
         <li class="dg-mile g12">
@@ -715,10 +733,6 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
           <div class="c-5 dg-mile__text">
             <p class="dg-mile__title">버전 0.4.0: 허브 튜토리얼</p>
             <p>메인 메뉴 옆 훈련실에서 바로 조작을 배우는 튜토리얼. 이후 진입 끊김을 실측해 0으로 줄였습니다.</p>
-          </div>
-          <div class="c-4 dg-mile__pics">
-            <img src="assets/digestor/tutorial.jpg" alt="튜토리얼 훈련실" width="1600" height="1000" loading="lazy">
-            <img src="assets/digestor/battery.jpg" alt="정전 튜토리얼" width="1600" height="1000" loading="lazy">
           </div>
         </li>
         <li class="dg-mile g12">
