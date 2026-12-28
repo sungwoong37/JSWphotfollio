@@ -10,13 +10,13 @@
     const after = used + Math.max(before - 20, 0);
     const saved = before - after;
     $('trainingValue').textContent = `${baseMinutes}분`;
-    $('chartContext').textContent = passMultiplier === 2 ? '2배 패스 보유 · XP 총 4배' : '패스 미보유 · XP 총 2배';
+    $('chartContext').textContent = passMultiplier === 2 ? '2배 패스 보유, XP 총 4배' : '패스 미보유, XP 총 2배';
     $('beforeTime').textContent = `${format(before)}분`;
     $('afterTime').textContent = `${format(after)}분`;
     $('afterBar').style.width = `${after / before * 100}%`;
     $('savedTime').replaceChildren(document.createTextNode(format(saved)), Object.assign(document.createElement('small'), { textContent: '분' }));
     $('savedPercent').textContent = `${format(saved / before * 100)}% 단축`;
-    $('bottleUsage').textContent = `가속 시간 ${format(used)}분 사용 · 남은 시간 ${format(10 - used)}분`;
+    $('bottleUsage').textContent = `가속 시간 ${format(used)}분 사용, 남은 시간 ${format(10 - used)}분`;
     const other = Number($('otherTime').value);
     $('otherValue').textContent = `${other}분`;
     $('journeyBefore').textContent = `${format(before + other)}분`;
@@ -49,7 +49,7 @@
   let interval = null;
   function renderDemo() {
     $('demoTime').textContent = `${String(Math.floor(remaining / 60)).padStart(2, '0')}:${String(remaining % 60).padStart(2, '0')}`;
-    $('demoStatus').textContent = remaining === 0 ? '소진 완료 · 기본 XP로 복귀' : running ? '훈련 중 · 획득 XP 2배' : '대기 · 훈련 시에만 차감';
+    $('demoStatus').textContent = remaining === 0 ? '소진 완료, 기본 XP로 복귀' : running ? '훈련 중, 획득 XP 2배' : '대기, 훈련 시에만 차감';
     $('demoProgress').style.width = `${remaining / 600 * 100}%`;
     $('trainButton').disabled = running || remaining === 0;
     $('trainButton').setAttribute('aria-pressed', String(running));
