@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>작업 과정 · 장성웅</title>
+<meta name="description" content="장성웅의 게임별 작업 과정. 커밋 기록을 바탕으로 정리한 개발 순서와 고친 문제들.">
+<meta property="og:title" content="작업 과정 · 장성웅">
+<meta property="og:description" content="게임별로 무엇을 어떤 순서로 만들었는지 정리했습니다.">
+<meta property="og:image" content="https://sungwoong37.github.io/JSWphotfollio/assets/digestor/title.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@700&display=swap" rel="stylesheet">
+<style>
+/* == SHARED v1 == */
+/* 공통 블록 */
+:root {
+  color-scheme: light;
+  --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.9375rem; --text-md: 1.0625rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 3vw + 1rem, 3.5rem); --text-display: clamp(2.5rem, 4vw + 1rem, 4.5rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --text-contact: clamp(1.25rem, 2.5vw + 0.5rem, 2.441rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --nav-h: 64px; --control-h: 48px; --control-min: 44px; --measure: 65ch;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300;
+  --color-paper: oklch(84% 0.024 82); --color-paper-2: oklch(79.5% 0.028 80); --color-paper-3: oklch(89.5% 0.018 84);
+  --color-ink: oklch(18% 0.008 60); --color-ink-2: oklch(27% 0.01 60); --color-muted: oklch(39% 0.014 62);
+  --color-rule: oklch(18% 0.008 60); --color-rule-soft: oklch(79.5% 0.028 80);
+  --color-accent: oklch(46% 0.2 264); --color-accent-2-deep: oklch(50% 0.19 31); --color-accent-3: oklch(85% 0.165 92);
+  --color-accent-ink: oklch(96% 0.012 82); --color-focus: oklch(46% 0.2 264);
+  --color-band-ink: oklch(18% 0.008 60); --color-band-text: oklch(84% 0.024 82); --color-band-muted: oklch(79.5% 0.028 80); --color-band-focus: oklch(84% 0.024 82);
+  --color-status-released: oklch(50% 0.19 31); --color-status-released-ink: oklch(96% 0.012 82);
+  --color-status-dev: oklch(85% 0.165 92); --color-status-dev-ink: oklch(18% 0.008 60);
+  --font-display: "Jost", "Pretendard", "Apple SD Gothic Neo", sans-serif; --font-body: "Pretendard", "Apple SD Gothic Neo", system-ui, sans-serif;
+  --font-code: ui-monospace, "SF Mono", Menlo, monospace;   --weight-body: 400; --weight-strong: 700; --display-weight: 700; --tracking-display: -0.005em;
+  --radius-card: 0; --radius-pill: 0; --rule-bar: 2px; --rule-box: 3px;
+  --shadow-card: none;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scrollbar-color: var(--color-muted) var(--color-paper); scroll-padding-top: calc(var(--nav-h) + var(--space-lg)); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-weight: var(--weight-body); font-size: var(--text-md); line-height: 1.6; word-break: keep-all; -webkit-font-smoothing: antialiased; caret-color: var(--color-accent); }
+::selection { background: var(--color-accent-3); color: var(--color-ink); }
+:focus-visible { outline: var(--rule-bar) solid var(--color-focus); outline-offset: var(--rule-bar); }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight); font-synthesis: none; letter-spacing: var(--tracking-display); line-height: 1.1; text-transform: uppercase; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h1 { max-width: 20ch; font-size: var(--text-display); }
+h2 { max-width: 30ch; font-size: var(--text-section); }
+h3 { max-width: 40ch; font-size: var(--text-title); line-height: 1.2; }
+h4, h5, h6 { margin: 0; font-size: var(--text-md); font-weight: var(--weight-strong); }
+p { margin: 0; text-wrap: pretty; }
+p:not([class]) { max-width: var(--measure); }
+.lead { font-size: var(--text-lead); line-height: 1.5; max-width: 52ch; }
+.muted { color: var(--color-muted); }
+strong, b { font-weight: var(--weight-strong); }
+ul, ol, dl, dd, figure, blockquote { margin: 0; }
+ul, ol { padding: 0; }
+img, video, canvas { max-width: 100%; height: auto; display: block; }
+svg { display: block; }
+[hidden] { display: none !important; }
+button, input, select, textarea { font: inherit; color: inherit; }
+code { font-family: var(--font-code); font-size: 0.9em; overflow-wrap: break-word; }
+.num { font-variant-numeric: tabular-nums; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: var(--space-md); top: var(--space-xs); z-index: var(--z-sticky-nav); padding: var(--space-sm) var(--space-md); background: var(--color-ink); color: var(--color-paper); transform: translateY(-200%); }
+.skip:focus-visible { transform: none; }
+
+/* 칸: 컨테이너, 12열, 구역 */
+.container { width: 100%; max-width: var(--container); margin-left: auto; margin-right: auto; padding-left: var(--gutter); padding-right: var(--gutter); }
+.g12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap-columns); }
+.c-4 { grid-column: span 4; } .c-5 { grid-column: span 5; } .c-6 { grid-column: span 6; } .c-7 { grid-column: span 7; } .c-8 { grid-column: span 8; } .c-12 { grid-column: 1 / -1; }
+.section { padding-top: var(--section-gap-s); padding-bottom: var(--section-gap-s); }
+.ruled { border-block: var(--rule-box) solid var(--color-rule); }
+
+/* 링크 */
+a { color: inherit; text-decoration-line: underline; text-decoration-thickness: var(--rule-bar); text-decoration-color: var(--color-accent); text-underline-offset: 0.22em; }
+a:hover { text-decoration-thickness: var(--rule-box); }
+a:active { color: var(--color-ink-2); }
+
+/* 버튼: 사각, 48px */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: var(--control-h); padding: var(--space-sm) var(--space-lg); border: var(--rule-bar) solid var(--color-ink); border-radius: 0; background: transparent; color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-sm); font-weight: var(--weight-strong); line-height: 1.2; text-decoration: none; white-space: nowrap; cursor: pointer; }
+.btn:hover { background: var(--color-paper-3); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; transform: none; }
+.btn--primary { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
+.btn--primary:hover { background: var(--color-ink-2); border-color: var(--color-ink-2); }
+.actions { display: flex; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; gap: var(--space-sm); }
+
+/* 내비: 유일한 sticky. 60rem 미만은 <details> 메뉴 (JS 없이 동작) */
+.nav { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper); border-bottom: var(--rule-bar) solid var(--color-rule); }
+.nav__in { display: flex; align-items: center; gap: var(--space-lg); min-height: var(--nav-h); }
+.nav__brand { font-family: var(--font-display); font-size: var(--text-lg); font-weight: var(--display-weight); text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; min-height: var(--control-min); }
+.nav__links { display: flex; align-items: center; gap: var(--space-lg); margin: 0 0 0 auto; list-style: none; }
+.nav__links a, .nav__menu a { display: inline-flex; align-items: center; min-height: var(--control-min); font-size: var(--text-sm); font-weight: var(--weight-strong); text-decoration-color: transparent; white-space: nowrap; }
+.nav__links a:hover, .nav__menu a:hover, .nav a[aria-current="page"] { text-decoration-color: var(--color-accent); }
+.nav__cta { flex-shrink: 0; }
+.nav__menu { display: none; }
+.nav__menu > summary { display: inline-flex; align-items: center; min-height: var(--control-min); padding: 0 var(--space-md); border: var(--rule-bar) solid var(--color-ink); font-size: var(--text-sm); font-weight: var(--weight-strong); list-style: none; cursor: pointer; white-space: nowrap; }
+.nav__menu > summary::-webkit-details-marker { display: none; }
+.nav__menu > summary:hover { background: var(--color-paper-3); }
+.nav__menu > summary:active { transform: translateY(1px); }
+.nav__menu[open] > summary { background: var(--color-ink); color: var(--color-paper); }
+.nav__menu ul { position: absolute; left: 0; right: 0; top: 100%; display: grid; gap: var(--space-2xs); padding: var(--space-sm) var(--gutter) var(--space-lg); list-style: none; background: var(--color-paper); border-bottom: var(--rule-box) solid var(--color-rule); }
+.nav__menu a { min-height: var(--control-h); font-size: var(--text-md); }
+.nav__menu:not([open]) > ul { display: none; }
+
+/* 데이터 표: 진짜 <table>. 60rem 미만은 .table--stack 이 칸을 쌓고 data-label 을 보인다 */
+.table-scroll { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; border-block: var(--rule-box) solid var(--color-rule); font-variant-numeric: tabular-nums; }
+.table caption { caption-side: bottom; padding: var(--space-sm) 0 0; text-align: left; font-size: var(--text-sm); color: var(--color-muted); }
+.table th, .table td { padding: var(--space-sm) var(--space-md); text-align: left; vertical-align: top; }
+.table thead th { border-bottom: var(--rule-bar) solid var(--color-rule); font-size: var(--text-sm); font-weight: var(--weight-strong); }
+.table tbody th { font-size: var(--text-sm); font-weight: var(--weight-strong); }
+.table tbody tr + tr > * { border-top: var(--rule-bar) solid var(--color-rule-soft); }
+.table tfoot > tr > * { border-top: var(--rule-bar) solid var(--color-rule); font-weight: var(--weight-strong); }
+.table .num, .table td.num { text-align: right; }
+
+/* 상태 칩: 원색은 출시 상태 축 하나. 글자 병기 필수 */
+.chip { display: inline-flex; align-items: center; padding: var(--space-xs) var(--space-sm); border: var(--rule-bar) solid var(--color-ink); background: transparent; color: var(--color-ink); font-size: var(--text-sm); font-weight: var(--weight-strong); line-height: 1.2; white-space: nowrap; }
+.chip--released { background: var(--color-status-released); color: var(--color-status-released-ink); }
+.chip--dev { background: var(--color-status-dev); color: var(--color-status-dev-ink); }
+
+/* 띠: 페이지당 2개까지 */
+.band { padding-top: var(--section-gap-s); padding-bottom: var(--section-gap-s); }
+.band--paper { background: var(--color-paper-2); }
+.band--ink { background: var(--color-band-ink); color: var(--color-band-text); }
+.band--ink .muted, .band--ink .table caption { color: var(--color-band-muted); }
+.band--ink a { text-decoration-color: var(--color-band-text); }
+.band--ink a:active { color: var(--color-band-muted); }
+.band--ink :focus-visible { outline-color: var(--color-band-focus); }
+.band--ink ::selection { background: var(--color-accent-3); color: var(--color-ink); }
+.band--ink .btn { border-color: var(--color-band-text); color: var(--color-band-text); }
+.band--ink .btn:hover { background: var(--color-ink-2); }
+.band--ink .btn--primary { background: var(--color-band-text); border-color: var(--color-band-text); color: var(--color-band-ink); }
+.band--ink .btn--primary:hover { background: var(--color-paper-3); border-color: var(--color-paper-3); }
+.band--ink .table, .band--ink .table thead th, .band--ink .table tfoot > tr > * { border-color: var(--color-band-text); }
+
+/* 연락처 띠 */
+.contact__grid { row-gap: var(--space-xl); }
+.contact__grid h2 { margin-bottom: var(--space-md); }
+.contact__lines { display: grid; gap: var(--space-md); }
+.contact__lines dt { font-size: var(--text-sm); color: var(--color-band-muted); }
+.contact__big { font-family: var(--font-display); font-size: var(--text-contact); font-weight: var(--display-weight); line-height: 1.15; overflow-wrap: break-word; min-width: 0; }
+.contact__more { display: grid; gap: var(--space-2xs); list-style: none; }
+.contact__more a { display: inline-flex; align-items: center; min-height: var(--control-min); }
+
+/* 판권 */
+.colophon { padding-top: var(--space-lg); padding-bottom: var(--space-xl); }
+.colophon__line { display: flex; flex-wrap: wrap; column-gap: var(--space-lg); row-gap: var(--space-2xs); max-width: none; font-size: var(--text-sm); color: var(--color-muted); }
+
+/* 그림 칸 */
+.plate { min-width: 0; border: var(--rule-bar) solid var(--color-rule); background: var(--color-paper-3); }
+.plate > img, .plate > canvas { width: 100%; height: auto; aspect-ratio: var(--plate-ratio, auto); object-fit: cover; }
+.plate > figcaption { padding: var(--space-sm) var(--space-md); border-top: var(--rule-bar) solid var(--color-rule); font-size: var(--text-sm); color: var(--color-muted); }
+.plate-grid { --plate-ratio: 16 / 10; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--rule-box); padding: var(--rule-box); background: var(--color-rule); }
+.plate-grid > .plate { border: 0; }
+
+/* 모션: html.js 일 때만 숨겼다가 화면에 들어오면 드러낸다. 스크립트가 없거나 움직임 줄이기면 처음부터 보인다. transform·opacity 만 쓴다 */
+h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule-box); margin-top: var(--space-sm); background: currentColor; transform-origin: left center; }
+.js h2.rule-in::after { transform: scaleX(0); transition: transform 0.9s var(--ease-out) 0.15s; }
+.js h2.rule-in.is-in::after { transform: scaleX(1); }
+.js .rise { opacity: 0; transform: translateY(20px); transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out); transition-delay: var(--rise-delay, 0ms); }
+.js .rise.is-in { opacity: 1; transform: none; }
+.plate { transition: transform 0.35s var(--ease-out); }
+@media (hover: hover) { .plate:hover { transform: translateY(-4px); } }
+
+@media (max-width: 60rem) {
+  :root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; }
+  .g12 > * { grid-column: 1 / -1; }
+  .nav__links { display: none; }
+  .nav__menu { display: block; }
+  .nav__cta { margin-left: auto; padding-left: var(--space-md); padding-right: var(--space-md); }
+  .table--stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .table--stack, .table--stack tbody, .table--stack tfoot, .table--stack tr, .table--stack th, .table--stack td { display: block; width: 100%; }
+  .table--stack tbody tr + tr > * { border-top: 0; }
+  .table--stack tr + tr { border-top: var(--rule-bar) solid var(--color-rule); }
+  .table--stack tbody th { padding-top: var(--space-md); font-size: var(--text-md); }
+  .table--stack caption { display: block; }
+  .table--stack td { display: grid; grid-template-columns: minmax(0, 8rem) minmax(0, 1fr); justify-items: start; align-items: start; gap: var(--space-md); padding-top: var(--space-xs); padding-bottom: var(--space-xs); }
+  .table--stack td::before { content: attr(data-label); font-size: var(--text-sm); font-weight: var(--weight-strong); color: var(--color-muted); }
+  .band--ink .table--stack td::before { color: var(--color-band-muted); }
+  .table--stack .num, .table--stack td.num { text-align: left; }
+}
+@media (max-width: 40rem) {
+  :root { --gutter: 16px; --section-gap-s: 56px; --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 16px; }
+  .plate-grid--fold { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *:not(.keep-motion), *:not(.keep-motion)::before, *:not(.keep-motion)::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .btn:active, .nav__menu > summary:active { transform: none; }
+  .js .rise, .js h2.rule-in::after, .plate:hover { opacity: 1; transform: none; }
+}
+/* == /SHARED == */
+/* works 전용 규칙 */
+.wk-hero { padding-top: var(--space-2xl); padding-bottom: var(--space-2xl); border-bottom: var(--rule-box) solid var(--color-rule); }
+.wk-hero__text { display: grid; gap: var(--space-lg); }
+.wk-list { list-style: none; margin: 0; padding: 0; border-bottom: var(--rule-box) solid var(--color-rule); }
+.wk-cat { display: grid; grid-template-columns: 4rem minmax(0, 15rem) minmax(0, 1fr); gap: var(--space-lg) var(--gap-columns); padding-top: var(--space-xl); padding-bottom: var(--space-xl); }
+.wk-cat + .wk-cat { border-top: var(--rule-bar) solid var(--color-rule); }
+.wk-no { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--text-title); line-height: 1.2; }
+.wk-cat__head { display: grid; gap: var(--space-2xs); align-content: start; }
+.wk-cat__head h2 { font-size: var(--text-title); line-height: 1.2; }
+.wk-cat__head p { font-size: var(--text-sm); }
+.wk-items { list-style: none; margin: 0; padding: 0; display: grid; }
+.wk-item { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-lg); padding-top: var(--space-sm); padding-bottom: var(--space-sm); }
+.wk-item + .wk-item { border-top: var(--rule-bar) solid var(--color-rule-soft); }
+.wk-item__text { display: grid; gap: var(--space-2xs); min-width: 0; }
+.wk-item__title { font-weight: var(--weight-strong); }
+.wk-item__desc { font-size: var(--text-sm); }
+.wk-link { flex-shrink: 0; font-size: var(--text-sm); font-weight: var(--weight-strong); white-space: nowrap; }
+.wk-note { padding-top: var(--space-xl); font-size: var(--text-sm); }
+@media (max-width: 60rem) {
+  .wk-cat { grid-template-columns: 3rem minmax(0, 1fr); }
+  .wk-items { grid-column: 1 / -1; }
+}
+@media (max-width: 40rem) {
+  .wk-cat { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); }
+  .wk-item { flex-direction: column; gap: var(--space-xs); }
+}
+
+/* 작업 과정 */
+.dg-miles { list-style: none; }
+.dg-mile { align-items: start; padding-top: var(--space-lg); padding-bottom: var(--space-xl); border-top: var(--rule-bar) solid var(--color-rule-soft); }
+.dg-mile--key { border-top: var(--rule-box) solid var(--color-rule); }
+.dg-mile__date { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--text-xl); line-height: 1.2; font-variant-numeric: tabular-nums; }
+.dg-mile__text { display: grid; gap: var(--space-xs); }
+.dg-mile__title { font-weight: var(--weight-strong); font-size: var(--text-lg); line-height: 1.3; }
+.dg-miles { list-style: none; }
+@media (min-width: 60.0625rem) { .dg-mile__date { grid-column: span 4; } }
+.pr-sec { border-top: var(--rule-box) solid var(--color-rule); padding-top: var(--space-2xl); padding-bottom: var(--space-2xl); }
+.pr-head { display: grid; gap: var(--space-sm); margin-bottom: var(--space-xl); }
+.pr-links { display: flex; flex-wrap: wrap; column-gap: var(--space-lg); max-width: none; }
+.pr-link { display: inline-flex; align-items: center; min-height: var(--control-min); font-weight: var(--weight-strong); }
+</style>
+</head>
+<body>
+<a class="skip" href="#top">본문으로 건너뛰기</a>
+<nav id="nav" class="nav" aria-label="주 메뉴">
+  <div class="nav__in container">
+    <a class="nav__brand" href="index.html">장성웅</a>
+    <ul class="nav__links">
+      <li><a href="index.html">포트폴리오</a></li>
+      <li><a href="works.html">전체 목록</a></li>
+    </ul>
+    <a class="btn btn--primary nav__cta" href="resume.pdf" target="_blank" rel="noopener">이력서 PDF</a>
+    <details class="nav__menu">
+      <summary>메뉴</summary>
+      <ul>
+        <li><a href="index.html">포트폴리오</a></li>
+        <li><a href="works.html">전체 목록</a></li>
+      </ul>
+    </details>
+  </div>
+</nav>
+
+<main id="top">
+
+  <section class="wk-hero" aria-labelledby="hero-h">
+    <div class="container g12">
+      <div class="c-8 wk-hero__text">
+        <h1 id="hero-h">작업 과정</h1>
+        <p class="lead">게임마다 무엇을 어떤 순서로 만들고, 무엇을 고치거나 버렸는지 git 커밋 기록을 바탕으로 정리했습니다.</p>
+        <p class="pr-links"><a class="pr-link" href="#junk">Upgrade Your Junk</a><a class="pr-link" href="#oml">One More Log</a><a class="pr-link" href="#digestor">Digestor</a><a class="pr-link" href="#rat">Rat-errible Climb</a><a class="pr-link" href="#soulsync">SoulSync</a><a class="pr-link" href="#graze">스침 GRAZE</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="junk" class="section pr-sec" aria-labelledby="junk-h">
+    <div class="container">
+      <div class="pr-head">
+        <h2 id="junk-h">Upgrade Your Junk</h2>
+        <p>2026-11-05 ~ 12-18, 787커밋. 1인 개발, 구현은 AI 도구 위주.</p>
+        <p class="pr-links"><a class="pr-link" href="https://www.roblox.com/ko/games/114091708860550/Upgrade-Your-Junk" target="_blank" rel="noopener">Roblox에서 플레이하기</a></p>
+      </div>
+      <ol class="dg-miles">
+        <li class="dg-mile g12">
+          <p class="dg-mile__date">11-05 ~ 11-07</p>
+          <div class="c-8 dg-mile__text">
+            <p class="dg-mile__title">기획과 경제 시뮬레이션</p>
+            <p>돈을 불리는 구조로 방향을 잡고, 만들기 전에 경제를 시뮬레이션으로 돌렸습니다. 강화를 두 번째 판에도 계속하고 싶은지는 클릭 모형으로 시험할 계획을 세웠습니다.</p>
+          </div>
+        </li>
+        <li class="dg-mile g12">
+          <p class="dg-mile__date">11-11</p>
+          <div class="c-8 dg-mile__text">
+            <p class="dg-mile__title">처음으로 돌아가는 한 바퀴</p>
+            <p>서버에 건지기·진열·강화의 최소 흐름을 만들었습니다. 경제 수식은 Luau로 옮기고 파이썬 원본과 결과가 같은지 시험으로 대조했습니다.</p>
+          </div>
+        </li>
+        <li class="dg-mile g12">
+          <p class="dg-mile__date">11-12 ~ 11-16</p>
+          <div class="c-8 dg-mile__text">
+            <p class="dg-mile__title">던지기와 낚시터</p>
+            <p>화면을 덮는 창 대신 월드 안의 발판과 작은 버튼으로 조작을 바꾸고, 강화 장소와 망치 연출, 인벤토리를 만들었습니다.</p>
+          </div>
+        </li>
+        <li class="dg-mile g12">
+          <p class="dg-mile__date">11-18 ~ 11-24</p>
+          <div class="c-8 dg-mile__text">
+            <p class="dg-mile__title">대포 성장과 자석 13종</p>
+            <p>대포 레벨, 자석 상점, 도감을 하나로 연결하고, 자석과 소품은 Blender로 모델을 만들어 넣었습니다.</p>
+          </div>
+        </li>
+        <li class="dg-mile g12">
+          <p class="dg-mile__date">11-27 ~ 11-28</p>
+          <div class="c-8 dg-mile__text">
+            <p class="dg-mile__title">보상과 순위</p>
+            <p>출석, 접속 선물, 도전과제, 순위 게시판을 넣었습니다. 직접 플레이하며 적은 14가지 지적을 바탕으로 경제와 진열칸을 다시 고쳤습니다.</p>
+          </div>
+        </li>
+        <li class="dg-mile g12">
+          <p class="dg-mile__date">11-29</p>
+          <div class="c-8 dg-mile__text">
+            <p class="dg-mile__title">출시 전 자동 점검</p>
+            <p>접속, 건지기, 진열, 강화, 판매, 저장까지 차례로 확인하는 점검을 만들었습니다. 점검 중에는 실제 저장소에 쓰지 않도록 막았습니다. 휴대폰 가로 화면에서 버튼이 몰리는 문제도 고쳤습니다.</p>
+          </div>
+        </li>
+        <li class="dg-mile g12">
+          <p class="dg-mile__date">11-30 ~ 12-05</p>
+          <div class="c-8 dg-mile__text">
+            <p class="dg-mile__title">발사와 공개 연출</p>
+            <p>대포 충전과 발사, 착수, 건진 고물 공개를 다듬었습니다. 착수할 때 카메라가 흔들리던 문제와 물건이 깜빡이던 문제를 잡았습니다.</p>
+          </div>
+        </li>
+        <li class="dg-mile g12">
+          <p class="dg-mile__date">12-07 ~ 12-13</p>
+          <div class="c-8 dg-mile__text">
+            <p class="dg-mile__title">높은 단계 연출과 비행 속도감</p>
+            <p>고물이 끝없이 커지는 연출을 만들고, 자석 비행 연출을 9판까지 고치며 속도 변화와 속도선, 음속 고리를 다듬었습니다.</p>
+          </div>
+        </li>
+        <li class="dg-mile g12">
+          <p class="dg-mile__date">12-17 ~ 12-18</p>
+          <div class="c-8 dg-mile__text">
+            <p class="dg-mile__title">지역별 고물 배치, 업데이트 공개</p>
+            <p>물 위 고물을 받침판에 올렸던 배치를 버리고 수면에 직접 띄웠습니다. 이 버전을 12-18에 공개했습니다.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="oml" class="section pr-sec" aria-labelledby="oml-h">
+    <div class="container">
+      <div class="pr-head">
+        <h2 id="oml-h">One More Log</h2>
+        <p>2026-10-12 ~ 10-28, 390커밋. 1인 개발, 구현은 AI 도구 위주.</p>
+      </div>
+      <ol class="dg-miles">
+        <li class="dg-mile g12">
+          <p class="dg-mile__date">10-12</p>
+          <div class="c-8 dg-mile__text">
+            <p class="dg-mile__title">엔진과 분리한 연소 코어</p>
+            <p>언리얼 없이 돌아가는 C++17 연소 코어와 테스트를 먼저 만들고, 같은 날 언리얼 5.8 장면과 연결했습니다. 장작을 들고 돌려서 떨어뜨리는 자유 배치도 이때 넣었습니다.</p>
+          </div>
+        </li>
+        <li class="dg-mile g12">
+          <p class="dg-mile__date">10-15 ~ 10-16</p>
+          <div class="c-8 dg-mile__text">
+            <p class="dg-mile__title">불 묻어두기 삭제</p>
+            <p>불을 묻어 두면 오래 비워도 되는 기능이 있었지만, 자리를 비운 만큼 불이 꺼진다는 핵심 규칙과 맞지 않아 완전히 뺐습니다. 이전 저장 파일은 새 규칙으로 변환되게 했습니다.</p>
+          </div>
+        </li>
+        <li class="dg-mile g12">
+          <p class="dg-mile__date">10-17</p>
+          <div class="c-8 dg-mile__text">
+            <p class="dg-mile__title">한 판 단위로 바꾸기</p>
+            <p>불 하나를 한 판으로 정했습니다. 꺼지면 결산하고 새 판을 시작하며, 게임이 중간에 꺼져도 판 경계가 복구됩니다. 붉은 잉걸 색과 불빛 조명도 다시 만들었습니다.</p>
+          </div>
+        </li>
+        <li class="dg-mile g12">
+          <p class="dg-mile__date">10-22 ~ 10-23</p>
+          <div class="c-8 dg-mile__text">
+            <p class="dg-mile__title">보상 곡선과 사진첩</p>
+            <p>꺼진 불을 다시 켜는 쪽이 이득이 되는 문제를 측정하며 보상 곡선을 바꿨습니다. 판이 끝나면 불 사진이 남는 사진첩과 밤하늘의 별 표시를 더했습니다.</p>
+          </div>
+        </li>
+        <li class="dg-mile g12">
+          <p class="dg-mile__date">10-24 ~ 10-26</p>
+          <div class="c-8 dg-mile__text">
+            <p class="dg-mile__title">물양동이와 버린 실험</p>
+            <p>물을 부어 불을 끄는 기능을 넣었습니다. 잉걸이 타는 시간을 실제 숯 산화 물리로 맞추는 시제품도 만들었지만, 미리 정한 기준을 통과하지 못해 게임에는 넣지 않았습니다.</p>
+          </div>
+        </li>
+        <li class="dg-mile g12">
+          <p class="dg-mile__date">10-28</p>
+          <div class="c-8 dg-mile__text">
+            <p class="dg-mile__title">화면 비용 측정</p>
+            <p>최적화할 곳을 짐작하지 않도록 GPU 비용을 단계별로 재는 도구를 만들고 기준값을 기록했습니다.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="digestor" class="section pr-sec" aria-labelledby="digestor-h">
+    <div class="container">
+      <div class="pr-head">
+        <h2 id="digestor-h">Digestor</h2>
+        <p>2026-07-15 ~ 11-15, 1,652커밋. 대학 팀 프로젝트(3인), 학과 대표로 교내 공모전 출품. 개발 100%, 연출 대부분, 기획 약 40%, 모델링 일부.</p>
+        <p class="pr-links"><a class="pr-link" href="digestor.html#timeline">전체 개발 기록 보기</a><a class="pr-link" href="https://youtu.be/Uvla0R2Tu3g" target="_blank" rel="noopener">소개영상 보기</a><a class="pr-link" href="https://store.onstove.com/ko/games/106202" target="_blank" rel="noopener">Stove 스토어 페이지 보기</a></p>
+      </div>
+      <ol class="dg-miles">
+        <li class="dg-mile g12">
+          <p class="dg-mile__date">07-15 ~ 07-28</p>
+          <div class="c-8 dg-mile__text">
+            <p class="dg-mile__title">뼈대와 보스</p>
+            <p>모델이 없어도 돌아가는 구조로 시작해 3D 메뉴와 로비, 기생충 보스, 그로기 시스템을 만들었습니다.</p>
+          </div>
+        </li>
+        <li class="dg-mile g12">
+          <p class="dg-mile__date">09-03 ~ 09-19</p>
+          <div class="c-8 dg-mile__text">
+            <p class="dg-mile__title">어둠과 배터리</p>
+            <p>손전등·무전·스캐너가 배터리 하나를 나눠 쓰는 규칙을 넣고, 재연결 같은 네트워크 문제를 고쳤습니다.</p>
+          </div>
+        </li>
+        <li class="dg-mile g12">
+          <p class="dg-mile__date">10-06 ~ 10-24</p>
+          <div class="c-8 dg-mile__text">
+            <p class="dg-mile__title">튜토리얼, Stove 연동, 전투</p>
+            <p>훈련실 튜토리얼과 도전과제 39개를 넣고, 근접 무기와 보스전을 다시 만들었습니다.</p>
+          </div>
+        </li>
+        <li class="dg-mile g12">
+          <p class="dg-mile__date">10-30 ~ 11-04</p>
+          <div class="c-8 dg-mile__text">
+            <p class="dg-mile__title">플레이테스트와 출시</p>
+            <p>플레이테스트 의견을 반영하고 패치 12회를 거쳐 Stove에 출시했습니다.</p>
+          </div>
+        </li>
+        <li class="dg-mile g12">
+          <p class="dg-mile__date">11-09 ~ 11-15</p>
+          <div class="c-8 dg-mile__text">
+            <p class="dg-mile__title">출시 후 작업</p>
+            <p>장면 전환 때 4초 멈추던 문제를 없애고 보스 패턴을 고쳤습니다.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="rat" class="section pr-sec" aria-labelledby="rat-h">
+    <div class="container">
+      <div class="pr-head">
+        <h2 id="rat-h">Rat-errible Climb</h2>
+        <p>2026-03-08 ~ 06-14, 팀 86커밋. 대학 팀 프로젝트(3인), 팀장. 개발 100%, 연출 대부분, 기획 약 40%.</p>
+        <p class="pr-links"><a class="pr-link" href="https://store.onstove.com/ko/games/104620" target="_blank" rel="noopener">Stove 스토어 페이지 보기</a></p>
+      </div>
+      <ol class="dg-miles">
+        <li class="dg-mile g12">
+          <p class="dg-mile__date">03-08 ~ 03-23</p>
+          <div class="c-8 dg-mile__text">
+            <p class="dg-mile__title">기본 조작</p>
+            <p>점프 버퍼를 넣은 이동과 사다리, 치즈, 인트로, 튜토리얼을 만들었습니다.</p>
+          </div>
+        </li>
+        <li class="dg-mile g12">
+          <p class="dg-mile__date">03-29 ~ 04-08</p>
+          <div class="c-8 dg-mile__text">
+            <p class="dg-mile__title">함정 시스템과 맵 병행</p>
+            <p>함정만 따로 돌려 보는 테스트 씬을 만들어 타이밍을 맞췄습니다. 같은 시기에 팀원이 스테이지와 배경을 만들었습니다.</p>
+          </div>
+        </li>
+        <li class="dg-mile g12">
+          <p class="dg-mile__date">04-13 ~ 04-28</p>
+          <div class="c-8 dg-mile__text">
+            <p class="dg-mile__title">카메라, 메뉴, 벽 붙기</p>
+            <p>방에 따라 바뀌는 카메라 조건, 메인·일시정지 메뉴, 사운드를 넣고 끈적한 벽의 버그를 고쳤습니다.</p>
+          </div>
+        </li>
+        <li class="dg-mile g12">
+          <p class="dg-mile__date">05-06 ~ 05-12</p>
+          <div class="c-8 dg-mile__text">
+            <p class="dg-mile__title">수영과 2스테이지</p>
+            <p>물속 이동과 설정 창을 만들고, 2스테이지 인트로와 새 함정을 추가했습니다.</p>
+          </div>
+        </li>
+        <li class="dg-mile g12">
+          <p class="dg-mile__date">05-17 ~ 05-24</p>
+          <div class="c-8 dg-mile__text">
+            <p class="dg-mile__title">Stove SDK, 랭킹, QA</p>
+            <p>Stove SDK와 랭킹을 연동했습니다. 기록은 밀리초까지 비교되도록 형식을 두 번 고쳤습니다. QA에서 나온 버그와 밸런스를 정리했습니다.</p>
+          </div>
+        </li>
+        <li class="dg-mile g12">
+          <p class="dg-mile__date">06-04 ~ 06-14</p>
+          <div class="c-8 dg-mile__text">
+            <p class="dg-mile__title">끝까지 깰 수 있게 다듬기</p>
+            <p>클리어할 수 없던 구간, 가려져 안 보이던 길, 너무 어려운 5번 방을 피드백했고 맵 담당 팀원이 고쳤습니다. 저는 조작키 설정과 쥐 대사 번역, 랭킹 수정을 맡았습니다.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="soulsync" class="section pr-sec" aria-labelledby="soulsync-h">
+    <div class="container">
+      <div class="pr-head">
+        <h2 id="soulsync-h">SoulSync</h2>
+        <p>2026-03-03 ~ 11-12, 193커밋. 1인 개발.</p>
+        <p class="pr-links"><a class="pr-link" href="soulsync.html">게임 자세히 보기</a></p>
+      </div>
+      <ol class="dg-miles">
+        <li class="dg-mile g12">
+          <p class="dg-mile__date">03-03 ~ 03-10</p>
+          <div class="c-8 dg-mile__text">
+            <p class="dg-mile__title">성장 요소</p>
+            <p>상점, 도박장, 가챠, 레벨업 창과 첫 스킬(화염구, 3타 폭발)을 만들었습니다.</p>
+          </div>
+        </li>
+        <li class="dg-mile g12">
+          <p class="dg-mile__date">03-13 ~ 03-17</p>
+          <div class="c-8 dg-mile__text">
+            <p class="dg-mile__title">둘이 하는 규칙</p>
+            <p>묘비와 부활, 두 사람의 거리에 따른 피해 변화를 넣었습니다. 방장은 검, 참가자는 활로 고정되던 직업 선택 버그를 고쳤습니다.</p>
+          </div>
+        </li>
+        <li class="dg-mile g12">
+          <p class="dg-mile__date">03-18 ~ 04-01</p>
+          <div class="c-8 dg-mile__text">
+            <p class="dg-mile__title">보스와 솔로 모드</p>
+            <p>보스와 엘리트 몬스터, 웨이브를 추가하고 혼자 하는 사람을 위한 솔로 모드와 상점을 만들었습니다.</p>
+          </div>
+        </li>
+        <li class="dg-mile g12">
+          <p class="dg-mile__date">04-25 ~ 05-30</p>
+          <div class="c-8 dg-mile__text">
+            <p class="dg-mile__title">정리와 연출</p>
+            <p>도전과제와 개발자 모드를 만들며 코드를 정리하고, 사운드와 결과 화면, 게임오버 연출을 붙였습니다.</p>
+          </div>
+        </li>
+        <li class="dg-mile g12">
+          <p class="dg-mile__date">07-10</p>
+          <div class="c-8 dg-mile__text">
+            <p class="dg-mile__title">테스트 시작</p>
+            <p>계산만 하는 코드를 따로 떼어 자동 테스트 12개를 만들고, 메모리 누수를 포함한 성능·안전 문제 8건을 고쳤습니다.</p>
+          </div>
+        </li>
+        <li class="dg-mile g12">
+          <p class="dg-mile__date">11-03 ~ 11-04</p>
+          <div class="c-8 dg-mile__text">
+            <p class="dg-mile__title">시너지 스킬 40종</p>
+            <p>코드를 분석해 결함을 고치고 구조를 리팩토링했습니다. 서버가 검증하는 시너지 스킬 40종을 여덟 묶음으로 나눠 추가했습니다.</p>
+          </div>
+        </li>
+        <li class="dg-mile g12">
+          <p class="dg-mile__date">11-05</p>
+          <div class="c-8 dg-mile__text">
+            <p class="dg-mile__title">창과 독, 화면 개편</p>
+            <p>새 무기 창과 독 속성을 더하고 메뉴부터 결과 화면까지 UI를 읽기 쉽게 다시 만들었습니다. 자동 테스트는 570건으로 늘었습니다.</p>
+          </div>
+        </li>
+        <li class="dg-mile g12">
+          <p class="dg-mile__date">11-12</p>
+          <div class="c-8 dg-mile__text">
+            <p class="dg-mile__title">맵 지형</p>
+            <p>바닥을 타일맵 지형으로 바꾸고 가시 덤불 숲에 새 그림을 넣었습니다.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="graze" class="section pr-sec" aria-labelledby="graze-h">
+    <div class="container">
+      <div class="pr-head">
+        <h2 id="graze-h">스침 GRAZE</h2>
+        <p>2026-12-09 ~ 12-10. 브라우저용 3D 레이싱(three.js).</p>
+        <p class="pr-links"><a class="pr-link" href="speed/index.html">플레이하기</a></p>
+      </div>
+      <ol class="dg-miles">
+        <li class="dg-mile g12">
+          <p class="dg-mile__date">12-09</p>
+          <div class="c-8 dg-mile__text">
+            <p class="dg-mile__title">첫 버전</p>
+            <p>협곡 길을 달리는 3D 게임을 웹으로 만들었습니다.</p>
+          </div>
+        </li>
+        <li class="dg-mile g12">
+          <p class="dg-mile__date">12-10</p>
+          <div class="c-8 dg-mile__text">
+            <p class="dg-mile__title">스치는 재미로 방향 잡기</p>
+            <p>장애물을 다른 차로 바꾸고 코너를 기울였습니다. 부딪히는 판정은 줄이고 스치는 판정은 넓혔습니다. 이어서 콤보 부스트와 기회 회복 아이템, 레이싱 화면 표시를 더했습니다.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <section class="band band--ink" aria-labelledby="contact-h">
+    <div class="container g12 contact__grid">
+      <div class="c-6">
+        <h2 id="contact-h">연락처</h2>
+        <p class="lead">게임 개발 작업에 관해 연락 주세요.</p>
+      </div>
+      <dl class="contact__lines c-6">
+        <div>
+          <dt>이메일</dt>
+          <dd><a class="contact__big" href="mailto:j03j03j03@naver.com">j03j03j03@naver.com</a></dd>
+        </div>
+      </dl>
+      <div class="actions c-6">
+        <a class="btn btn--primary" href="mailto:j03j03j03@naver.com">메일 보내기</a>
+        <a class="btn" href="index.html">포트폴리오로 돌아가기</a>
+      </div>
+    </div>
+  </section>
+  <div class="colophon container">
+    <p class="colophon__line">
+      <span>© 2026 장성웅</span>
+      <span>Game Developer, Unity &amp; C#</span>
+      <span>마지막 업데이트: <time datetime="2026-12-28">2026-12-28</time></span>
+    </p>
+  </div>
+</footer>
+<script>
+  (function () {
+    var root = document.documentElement;
+    if (!root.classList.contains("js") || !("IntersectionObserver" in window)) return;
+    document.querySelectorAll("main h1 + .lead").forEach(function (el) { el.classList.add("rise"); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("is-in");
+        io.unobserve(e.target);
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    document.querySelectorAll(".rise").forEach(function (el) { io.observe(el); });
+  })();
+  document.querySelectorAll(".nav__menu a").forEach(function (a) {
+    a.addEventListener("click", function () { a.closest("details").open = false; });
+  });
+</script>
+</body>
+</html>

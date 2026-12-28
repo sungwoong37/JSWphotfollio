@@ -7,6 +7,8 @@
 <meta name="description" content="2인 협동 로그라이크 던전 크롤러 SoulSync. Netcode for GameObjects 기반 서버 권위 네트워킹, 파트너 거리 연동 밸런스, 속성 시너지 시스템을 정리했습니다.">
 <meta property="og:title" content="SoulSync 개발 과정 · 장성웅">
 <meta property="og:description" content="서버 권위 네트워킹과 파트너 거리 연동 밸런스, 속성 시너지 시스템.">
+<meta property="og:image" content="https://sungwoong37.github.io/JSWphotfollio/assets/soulsync/combat.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="article">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -249,17 +251,17 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
 <a class="skip" href="#top">본문으로 건너뛰기</a>
 <nav id="nav" class="nav" aria-label="주 메뉴">
   <div class="nav__in container">
-    <a class="nav__brand" href="plety.html">장성웅</a>
+    <a class="nav__brand" href="index.html">장성웅</a>
     <ul class="nav__links">
       <li><a href="#screens">게임 화면</a></li>
-      <li><a href="plety.html">포트폴리오</a></li>
+      <li><a href="index.html">포트폴리오</a></li>
     </ul>
     <a class="btn btn--primary nav__cta" href="resume.pdf" target="_blank" rel="noopener">이력서 PDF</a>
     <details class="nav__menu">
       <summary>메뉴</summary>
       <ul>
         <li><a href="#screens">게임 화면</a></li>
-        <li><a href="plety.html">포트폴리오</a></li>
+        <li><a href="index.html">포트폴리오</a></li>
       </ul>
     </details>
   </div>
@@ -271,14 +273,15 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
     <div class="container g12 ss-hero__grid">
       <h1 id="hero-h" class="c-12 ss-hero__h"><span>둘이 함께 몬스터 웨이브를</span> <span>돌파하는 협동 로그라이크</span></h1>
       <div class="c-5 ss-hero__text">
-        <p class="lead">두 플레이어가 Unity Relay로 연결해 속성(불꽃·얼음)과 무기(검·활)를 조합한 직업으로 몬스터 웨이브와 보스를 돌파하는 던전 크롤러입니다.</p>
+        <p class="lead">두 플레이어가 Unity Relay로 연결해 속성(불꽃·얼음·독)과 무기(검·활·창)를 조합한 직업으로 몬스터 웨이브와 보스를 돌파하는 던전 크롤러입니다.</p>
         <div class="actions">
-          <a class="btn btn--primary" href="plety.html">포트폴리오로 돌아가기</a>
+          <a class="btn btn--primary" href="index.html">포트폴리오로 돌아가기</a>
+          <a class="btn" href="process.html#soulsync">작업 과정 보기</a>
         </div>
       </div>
       <figure class="c-7 plate ss-hero__plate">
         <img class="ss-hero__img" src="assets/soulsync/combat.jpg" alt="SoulSync 플레이 화면, 검을 든 플레이어가 덤불 몬스터 무리와 싸우는 장면" width="1600" height="1000" fetchpriority="high">
-        <figcaption>실제 플레이 화면: 몬스터 웨이브 속 전투. 플레이 영상은 추가할 예정</figcaption>
+        <figcaption>실제 플레이 화면: 몬스터 웨이브 속 전투</figcaption>
       </figure>
     </div>
   </section>
@@ -287,7 +290,7 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
     <div class="container">
       <div class="ss-head">
         <h2 id="screens-h">게임 화면</h2>
-        <p>실제 게임에서 찍은 화면을 한 판의 흐름 순서로 놓았습니다.</p>
+        <p>실제 게임에서 찍은 화면을 한 판의 흐름 순서로 놓았습니다. 11월 화면 개편과 창·독 추가 전 버전입니다.</p>
       </div>
       <ol class="plate-grid ss-screens">
         <li><figure class="plate">
@@ -314,8 +317,8 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
     <div class="container g12 ss-role__grid">
       <div class="c-6 ss-role__text">
         <h2 id="role-h">맡은 부분</h2>
-        <p>기획부터 개발까지 혼자 진행한 1인 프로젝트입니다(git 기준 C# 23,150줄, 이 중 약 80% 직접 작성하고 나머지는 AI 도구로 보조). Netcode for GameObjects 기반 서버 권위 패턴으로 실시간 멀티플레이를 구현했습니다.</p>
-        <p>보스 패턴 3종, 스킬 시스템(검·활 계열), 몬스터 계층 구조, 솔로 모드 분기를 포함한 게임플레이 루프를 만들었습니다.</p>
+        <p>기획부터 개발까지 혼자 진행한 1인 프로젝트입니다(git 기준 C# 53,721줄). 2026-10-15까지 쓴 23,150줄은 약 60%를 직접 작성했고, 이후 리팩토링과 UI 가독성 개편은 AI 도구 위주로 진행했습니다. Netcode for GameObjects 기반 서버 권위 패턴으로 실시간 멀티플레이를 구현했습니다.</p>
+        <p>보스 패턴 3종, 스킬 시스템(검·활·창 계열), 몬스터 계층 구조, 솔로 모드 분기를 포함한 게임플레이 루프를 만들었습니다.</p>
       </div>
       <div class="c-6 table-scroll">
         <table class="table">
@@ -323,10 +326,10 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
           <tbody>
             <tr><th scope="row">개발</th><td><span class="chip">1인 개발</span></td></tr>
             <tr><th scope="row">엔진</th><td>Unity 6</td></tr>
-            <tr><th scope="row">직접 작성 (나머지 AI 보조)</th><td class="num">약 80%</td></tr>
-            <tr><th scope="row">C# 코드 줄 수</th><td class="num">23,150</td></tr>
-            <tr><th scope="row">C# 파일</th><td class="num">119</td></tr>
-            <tr><th scope="row">커밋</th><td class="num">77</td></tr>
+            <tr><th scope="row">직접 작성 (10-15 기준, 이후 AI 위주)</th><td class="num">약 60%</td></tr>
+            <tr><th scope="row">C# 코드 줄 수</th><td class="num">53,721</td></tr>
+            <tr><th scope="row">C# 파일</th><td class="num">253</td></tr>
+            <tr><th scope="row">커밋</th><td class="num">193</td></tr>
           </tbody>
         </table>
       </div>
@@ -337,17 +340,18 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
     <div class="container g12 ss-what__grid">
       <div class="c-5 ss-what__text">
         <h2 id="what-h">무엇을 만들었나</h2>
-        <p>속성 2종(불꽃·얼음)과 무기 2종(검·활)을 조합해 4가지 직업을 만들 수 있고, 몬스터를 처치해 얻은 경험치로 레벨업 시 스킬 카드를 선택하며 성장합니다. 일정 웨이브 이후 보스 3종(레이저·록·채찍) 중 하나가 원형 아레나에서 등장합니다.</p>
+        <p>속성 3종(불꽃·얼음·독)과 무기 3종(검·활·창)을 조합해 9가지 직업을 만들 수 있고, 몬스터를 처치해 얻은 경험치로 레벨업 시 스킬 카드를 선택하며 성장합니다. 일정 웨이브 이후 보스 3종(레이저·록·채찍) 중 하나가 원형 아레나에서 등장합니다.</p>
       </div>
       <div class="c-7">
         <table class="table ss-classes">
-          <caption>속성 2종과 무기 2종을 조합한 4가지 직업</caption>
+          <caption>속성 3종과 무기 3종을 조합한 9가지 직업</caption>
           <thead>
-            <tr><th scope="col"><span class="visually-hidden">속성</span></th><th scope="col">검</th><th scope="col">활</th></tr>
+            <tr><th scope="col"><span class="visually-hidden">속성</span></th><th scope="col">검</th><th scope="col">활</th><th scope="col">창</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">불꽃</th><td>불꽃, 검</td><td>불꽃, 활</td></tr>
-            <tr><th scope="row">얼음</th><td>얼음, 검</td><td>얼음, 활</td></tr>
+            <tr><th scope="row">불꽃</th><td>불꽃, 검</td><td>불꽃, 활</td><td>불꽃, 창</td></tr>
+            <tr><th scope="row">얼음</th><td>얼음, 검</td><td>얼음, 활</td><td>얼음, 창</td></tr>
+            <tr><th scope="row">독</th><td>독, 검</td><td>독, 활</td><td>독, 창</td></tr>
           </tbody>
         </table>
       </div>
@@ -414,14 +418,10 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
           <dt>이메일</dt>
           <dd><a class="contact__big" href="mailto:j03j03j03@naver.com">j03j03j03@naver.com</a></dd>
         </div>
-        <div>
-          <dt>전화</dt>
-          <dd><a class="contact__big" href="tel:01086163731">010-8616-3731</a></dd>
-        </div>
       </dl>
       <div class="actions c-6">
         <a class="btn btn--primary" href="mailto:j03j03j03@naver.com">메일 보내기</a>
-        <a class="btn" href="plety.html">포트폴리오로 돌아가기</a>
+        <a class="btn" href="index.html">포트폴리오로 돌아가기</a>
       </div>
     </div>
   </section>
@@ -429,7 +429,7 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
     <p class="colophon__line">
       <span>© 2026 장성웅</span>
       <span>Game Developer, Unity &amp; C#</span>
-      <span>마지막 업데이트: <time datetime="2026-09-17">2026-09-17</time></span>
+      <span>마지막 업데이트: <time datetime="2026-12-28">2026-12-28</time></span>
     </p>
   </div>
 </footer>

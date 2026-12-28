@@ -4,11 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Digestor 개발 과정 · 장성웅</title>
-<meta name="description" content="2~4인 온라인 협동 3D 액션 Digestor의 개발 과정. 3인 팀에서 개발·세부 기획·연출을 맡았고, 구현은 AI 도구 위주로 C# 218,741줄·1,608커밋, Stove 출시. 서버 권위 네트워킹, 보스 그로기 시스템, 직접 내린 엔지니어링 판단을 게임 화면과 함께 정리했습니다.">
+<meta name="description" content="2~4인 온라인 협동 3D 액션 Digestor의 개발 과정. 3인 팀에서 개발·세부 기획·연출을 맡았고, 구현은 AI 도구 위주로 C# 235,524줄·1,652커밋, Stove 출시. 서버 권위 네트워킹, 보스 그로기 시스템, 직접 내린 엔지니어링 판단을 게임 화면과 함께 정리했습니다.">
 <meta property="og:title" content="Digestor 개발 과정 · 장성웅">
-<meta property="og:description" content="Stove 출시. 3인 팀, 개발·세부 기획·연출 담당 + AI 도구 구현, 112일간 1,608커밋. 서버 권위 네트워킹과 보스 그로기 시스템.">
+<meta property="og:description" content="Stove 출시. 3인 팀, 개발·세부 기획·연출 담당 + AI 도구 구현, 124일간 1,652커밋. 서버 권위 네트워킹과 보스 그로기 시스템.">
+<meta property="og:image" content="https://sungwoong37.github.io/JSWphotfollio/assets/digestor/title.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="article">
-<meta property="og:image" content="assets/digestor/title.jpg">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css">
@@ -258,7 +259,7 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
 .dg-week { margin-bottom: var(--space-3xl); }
 .dg-week__t { font-weight: var(--weight-strong); font-size: var(--text-lg); }
 .dg-week .muted { font-size: var(--text-sm); margin-top: var(--space-2xs); margin-bottom: var(--space-lg); }
-.dg-bars { list-style: none; display: grid; grid-template-columns: repeat(17, minmax(0, 1fr)); gap: var(--space-xs); height: 18rem; border-bottom: var(--rule-box) solid var(--color-rule); }
+.dg-bars { list-style: none; display: grid; grid-template-columns: repeat(18, minmax(0, 1fr)); gap: var(--space-xs); height: 18rem; border-bottom: var(--rule-box) solid var(--color-rule); }
 .dg-bars > li { position: relative; display: grid; grid-template-rows: minmax(0, 1fr); min-width: 0; height: 100%; }
 .dg-bars__col { display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; min-height: 0; height: 100%; }
 .dg-bars__col b { font-size: var(--text-xs); text-align: center; line-height: 1.6; }
@@ -316,18 +317,21 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
 @media (min-width: 60rem) { .dg-hero__plate { --plate-ratio: 2 / 1; } }
 @media (prefers-reduced-motion: reduce) { .js .dg-bars:not(.is-in) .dg-bars__col i, .js .dg-meter:not(.is-in) .dg-fill { transform: none; } }
 @media (max-width: 40rem) { .dg-hero__h { font-size: 1.75rem; } .dg-hero__h span { display: block; } }
+/* 유튜브 영상 */
+.dg-video { max-width: 60rem; margin-bottom: var(--space-2xl); }
+.yt > iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: var(--color-ink); }
 </style>
 </head>
 <body>
 <a class="skip" href="#top">본문으로 건너뛰기</a>
 <nav id="nav" class="nav" aria-label="주 메뉴">
   <div class="nav__in container">
-    <a class="nav__brand" href="plety.html">장성웅</a>
+    <a class="nav__brand" href="index.html">장성웅</a>
     <ul class="nav__links">
       <li><a href="#screens">게임 화면</a></li>
       <li><a href="#systems">핵심 시스템</a></li>
       <li><a href="#timeline">개발 기록</a></li>
-      <li><a href="plety.html">포트폴리오</a></li>
+      <li><a href="index.html">포트폴리오</a></li>
     </ul>
     <a class="btn btn--primary nav__cta" href="resume.pdf" target="_blank" rel="noopener">이력서 PDF</a>
     <details class="nav__menu">
@@ -336,7 +340,7 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
         <li><a href="#screens">게임 화면</a></li>
         <li><a href="#systems">핵심 시스템</a></li>
         <li><a href="#timeline">개발 기록</a></li>
-        <li><a href="plety.html">포트폴리오</a></li>
+        <li><a href="index.html">포트폴리오</a></li>
       </ul>
     </details>
   </div>
@@ -369,6 +373,8 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
         <h2 id="spec-h">Digestor 개발 과정 <span class="dg-spec__was">(이전 이름 Pill Agents)</span></h2>
         <span class="chip chip--released">Stove 출시</span>
         <ul class="dg-facts">
+          <li>대학 팀 프로젝트, 학과 대표로 교내 공모전 출품</li>
+          <li>본인 기여도: 개발 100%, 연출 대부분, 기획 약 40%, 모델링 일부</li>
           <li>3인 팀: 본인은 개발·세부 기획·연출(구현은 AI 도구 위주)</li>
           <li>팀원 1명: 큰 틀의 기획·모델링</li>
           <li>팀원 1명: 모델링</li>
@@ -378,13 +384,13 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
       </div>
       <div class="c-7">
         <table class="table dg-spec__table">
-          <caption>git 저장소 기준, 2026-11-03 집계. Stove 출시(11-04부터 다운로드, 버전 0.6.21).</caption>
+          <caption>git 저장소 기준, 2026-12-28 집계. 2026-11-04 Stove 출시(버전 0.6.21), 최신 개발 버전 0.6.32.</caption>
           <tbody>
             <tr><th scope="row">구현</th><td class="num">AI 위주</td></tr>
-            <tr><th scope="row">C# 코드</th><td class="num">218,741줄</td></tr>
-            <tr><th scope="row">커밋</th><td class="num">1,608회</td></tr>
-            <tr><th scope="row">자동 테스트</th><td class="num">1,287건</td></tr>
-            <tr><th scope="row">개발 기간</th><td class="num">112일</td></tr>
+            <tr><th scope="row">C# 코드</th><td class="num">235,524줄</td></tr>
+            <tr><th scope="row">커밋</th><td class="num">1,652회</td></tr>
+            <tr><th scope="row">자동 테스트</th><td class="num">1,464건</td></tr>
+            <tr><th scope="row">개발 기간</th><td class="num">124일</td></tr>
           </tbody>
         </table>
       </div>
@@ -396,8 +402,12 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
     <div class="container">
       <div class="dg-head">
         <h2 id="screens-h">게임 화면</h2>
-        <p>한 판의 흐름 순서로 놓았습니다. 아직 그레이박스 단계라 일부 재질과 조명은 임시입니다.</p>
+        <p>한 판의 흐름 순서로 놓았습니다. 출시 전 버전에서 찍은 화면이라 지금과 재질·조명이 다를 수 있습니다.</p>
       </div>
+      <div class="dg-video"><figure class="plate yt">
+              <iframe src="https://www.youtube-nocookie.com/embed/Uvla0R2Tu3g" title="Digestor 소개영상" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              <figcaption>Digestor 소개영상(1분 16초), 실제 플레이 화면. <a href="https://youtu.be/Uvla0R2Tu3g" target="_blank" rel="noopener">YouTube에서 보기</a></figcaption>
+            </figure></div>
       <ol class="plate-grid dg-screens">
         <li class="dg-screens__wide"><figure class="plate dg-shot">
           <img src="assets/digestor/lobby.jpg" alt="약국 카운터 로비와 방 만들기·초대 코드 창" width="1600" height="1000" loading="lazy">
@@ -513,20 +523,20 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
         </figure>
         <div class="c-6 dg-sys__text">
           <h3>코드 구성</h3>
-          <p>런타임·에디터·테스트를 세 어셈블리(IntoStomach.Runtime / .Editor / .Tests)로 나눴습니다. 게임 코드 449개 파일, 테스트 76개 파일입니다.
+          <p>런타임·에디터·테스트를 세 어셈블리(IntoStomach.Runtime / .Editor / .Tests)로 나눴습니다. 게임 코드 573개 파일, 테스트 190개 파일입니다.
             체력·타이머·도구 위력 같은 수치는 GameBalanceConfig 한 파일에서만 읽고, 코드에 수치를 직접 박으면 정합 검사에서 걸립니다.</p>
           <table class="table dg-meter dg-sys__wide">
             <caption>폴더별 게임 코드 파일 수</caption>
             <tbody id="folders">
-              <tr><th scope="row">Editor</th><td class="dg-meter__bar"><span class="dg-fill" style="width:100%"></span></td><td class="num">98</td></tr>
-              <tr><th scope="row">World</th><td class="dg-meter__bar"><span class="dg-fill" style="width:92.9%"></span></td><td class="num">91</td></tr>
-              <tr><th scope="row">Core</th><td class="dg-meter__bar"><span class="dg-fill" style="width:76.5%"></span></td><td class="num">75</td></tr>
-              <tr><th scope="row">UI</th><td class="dg-meter__bar"><span class="dg-fill" style="width:69.4%"></span></td><td class="num">68</td></tr>
-              <tr><th scope="row">Player</th><td class="dg-meter__bar"><span class="dg-fill" style="width:44.9%"></span></td><td class="num">44</td></tr>
-              <tr><th scope="row">Enemies</th><td class="dg-meter__bar"><span class="dg-fill" style="width:34.7%"></span></td><td class="num">34</td></tr>
-              <tr><th scope="row">Tools</th><td class="dg-meter__bar"><span class="dg-fill" style="width:10.2%"></span></td><td class="num">10</td></tr>
-              <tr><th scope="row">Voice</th><td class="dg-meter__bar"><span class="dg-fill" style="width:4.1%"></span></td><td class="num">4</td></tr>
-              <tr><th scope="row">기타</th><td class="dg-meter__bar"><span class="dg-fill" style="width:3.1%"></span></td><td class="num">3</td></tr>
+              <tr><th scope="row">Editor</th><td class="dg-meter__bar"><span class="dg-fill" style="width:100.0%"></span></td><td class="num">129</td></tr>
+              <tr><th scope="row">World</th><td class="dg-meter__bar"><span class="dg-fill" style="width:96.1%"></span></td><td class="num">124</td></tr>
+              <tr><th scope="row">Core</th><td class="dg-meter__bar"><span class="dg-fill" style="width:71.3%"></span></td><td class="num">92</td></tr>
+              <tr><th scope="row">UI</th><td class="dg-meter__bar"><span class="dg-fill" style="width:65.1%"></span></td><td class="num">84</td></tr>
+              <tr><th scope="row">Player</th><td class="dg-meter__bar"><span class="dg-fill" style="width:50.4%"></span></td><td class="num">65</td></tr>
+              <tr><th scope="row">Enemies</th><td class="dg-meter__bar"><span class="dg-fill" style="width:47.3%"></span></td><td class="num">61</td></tr>
+              <tr><th scope="row">Tools</th><td class="dg-meter__bar"><span class="dg-fill" style="width:7.8%"></span></td><td class="num">10</td></tr>
+              <tr><th scope="row">Voice</th><td class="dg-meter__bar"><span class="dg-fill" style="width:3.9%"></span></td><td class="num">5</td></tr>
+              <tr><th scope="row">기타</th><td class="dg-meter__bar"><span class="dg-fill" style="width:2.3%"></span></td><td class="num">3</td></tr>
             </tbody>
           </table>
         </div>
@@ -603,13 +613,13 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
     <div class="container">
       <div class="dg-head">
         <h2 id="timeline-h">개발 기록</h2>
-        <p>2026-07-15 첫 커밋부터 11-03까지 112일간 1,608커밋. 최다 커밋일은 09-21의 48건이고, 커밋이 없는 날은 14일이었습니다.</p>
+        <p>2026-07-15 첫 커밋부터 11-15까지 124일간 1,652커밋. 최다 커밋일은 09-21의 48건이고, 커밋이 없는 날은 22일이었습니다.</p>
       </div>
 
       <figure class="dg-week">
         <figcaption>
           <p class="dg-week__t">주별 커밋 수</p>
-          <p class="muted">막대에 마우스를 올리면 주와 커밋 수가 보입니다. 마지막 주는 11-03까지.</p>
+          <p class="muted">막대에 마우스를 올리면 주와 커밋 수가 보입니다. 마지막 주는 11-15까지.</p>
         </figcaption>
         <ol class="dg-bars" id="bars" aria-label="주별 커밋 수">
           <li tabindex="0" aria-label="07-13 주 41커밋" style="--v:22.1%"><span class="dg-bars__col"><b>41</b><i></i></span><span class="dg-bars__w">07-13</span><span class="dg-tip" aria-hidden="true">07-13 주 41커밋</span></li>
@@ -629,6 +639,7 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
           <li tabindex="0" aria-label="10-19 주 158커밋" style="--v:85.0%"><span class="dg-bars__col"><b>158</b><i></i></span><span class="dg-bars__w">10-19</span><span class="dg-tip" aria-hidden="true">10-19 주 158커밋</span></li>
           <li tabindex="0" aria-label="10-26 주 143커밋" style="--v:76.9%"><span class="dg-bars__col"><b>143</b><i></i></span><span class="dg-bars__w">10-26</span><span class="dg-tip" aria-hidden="true">10-26 주 143커밋</span></li>
           <li tabindex="0" aria-label="11-02 주 38커밋" style="--v:20.4%"><span class="dg-bars__col"><b>38</b><i></i></span><span class="dg-bars__w">11-02</span><span class="dg-tip" aria-hidden="true">11-02 주 38커밋</span></li>
+          <li tabindex="0" aria-label="11-09 주 44커밋" style="--v:23.7%"><span class="dg-bars__col"><b>44</b><i></i></span><span class="dg-bars__w">11-09</span><span class="dg-tip" aria-hidden="true">11-09 주 44커밋</span></li>
         </ol>
         <div class="dg-week__foot" aria-hidden="true"></div>
       </figure>
@@ -777,7 +788,14 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
           <p class="dg-mile__date">11-03 ~ 11-04</p>
           <div class="c-5 dg-mile__text">
             <p class="dg-mile__title">Stove 출시 (버전 0.6.21)</p>
-            <p>11-03 STOVE 스토어 페이지를 열고, 11-04부터 다운로드할 수 있습니다. <a href="https://store.onstove.com/ko/games/106202" target="_blank" rel="noopener">Stove 스토어 페이지</a></p>
+            <p>11-03 STOVE 스토어 페이지를 열고, 11-04부터 다운로드를 시작했습니다. <a href="https://store.onstove.com/ko/games/106202" target="_blank" rel="noopener">Stove 스토어 페이지</a></p>
+          </div>
+        </li>
+        <li class="dg-mile g12">
+          <p class="dg-mile__date">11-09 ~ 11-15</p>
+          <div class="c-5 dg-mile__text">
+            <p class="dg-mile__title">출시 후 작업 11회 (0.6.22 ~ 0.6.32)</p>
+            <p>씬을 넘어갈 때 4초 멈추던 문제를 없애고, 효과음 47개와 알약 색상·특수 마감을 더했습니다. 보스 지렁이 패턴은 두 차례 고쳐 땅속 이동과 위산, 꼬리 판정을 다시 만들었습니다.</p>
           </div>
         </li>
       </ol>
@@ -798,14 +816,10 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
           <dt>이메일</dt>
           <dd><a class="contact__big" href="mailto:j03j03j03@naver.com">j03j03j03@naver.com</a></dd>
         </div>
-        <div>
-          <dt>전화</dt>
-          <dd><a class="contact__big" href="tel:01086163731">010-8616-3731</a></dd>
-        </div>
       </dl>
       <div class="actions c-6">
         <a class="btn btn--primary" href="mailto:j03j03j03@naver.com">메일 보내기</a>
-        <a class="btn" href="plety.html">포트폴리오로 돌아가기</a>
+        <a class="btn" href="index.html">포트폴리오로 돌아가기</a>
       </div>
     </div>
   </section>
@@ -813,7 +827,7 @@ h2.rule-in::after { content: ""; display: block; width: 4rem; height: var(--rule
     <p class="colophon__line">
       <span>© 2026 장성웅</span>
       <span>Game Developer, Unity &amp; C#</span>
-      <span>마지막 업데이트: <time datetime="2026-11-03">2026-11-03</time></span>
+      <span>마지막 업데이트: <time datetime="2026-12-28">2026-12-28</time></span>
     </p>
   </div>
 </footer>

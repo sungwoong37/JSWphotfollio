@@ -4,9 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>장성웅, 게임 개발자 포트폴리오</title>
-<meta name="description" content="Unity와 C#으로 게임 세 편을 만든 게임 개발자 장성웅. 2D 등반 플랫포머 Rat-errible Climb과 2~4인 협동 액션 Digestor를 Stove에 출시했고, 온라인 협동 게임 SoulSync를 1인 개발했습니다.">
+<meta name="description" content="Unity와 C#으로 게임 세 편을 만든 게임 개발자 장성웅. 2D 등반 플랫포머 Rat-errible Climb과 2~4인 협동 액션 Digestor를 Stove에 출시했고, 온라인 협동 게임 SoulSync와 로블록스 게임 Upgrade Your Junk를 1인 개발했습니다.">
 <meta property="og:title" content="장성웅, 게임 개발자 포트폴리오">
 <meta property="og:description" content="Unity와 C#으로 만든 게임 세 편. Rat-errible Climb과 Digestor는 Stove 출시, SoulSync는 1인 개발 온라인 협동 게임.">
+<meta property="og:image" content="https://sungwoong37.github.io/JSWphotfollio/assets/digestor/title.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -299,6 +301,8 @@ html:not(.js) .home-states__ctl .btn { display: none; }
   .home-states li + li::before { width: var(--space-md); }
   .home-states li { font-size: var(--text-sm); }
 }
+/* 유튜브 영상 */
+.yt > iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: var(--color-ink); }
 </style>
 </head>
 <body>
@@ -334,7 +338,7 @@ html:not(.js) .home-states__ctl .btn { display: none; }
     <div class="container g12 home-hero__grid">
       <div class="c-6 home-hero__text">
         <h1 id="hero-h"><span>게임을 직접 만들고</span> <span>끝까지 완성하는 개발자</span></h1>
-        <p class="lead"><b>게임 개발자, 유한대학교 컴퓨터공학과 게임콘텐츠전공.</b> Unity와 C#으로 게임 세 편을 만들었고, 지금은 언리얼 엔진 5와 C++로 네 번째 게임을 만들고 있습니다.</p>
+        <p class="lead"><b>게임플레이 클라이언트 프로그래머, 유한대학교 컴퓨터공학과 게임콘텐츠전공.</b> Unity와 C#으로 게임 세 편을 만들었고, 로블록스 게임도 한 편 공개했습니다. 지금은 언리얼 엔진 5와 C++로 장작불 시뮬레이션을 만들고 있습니다.</p>
         <div class="actions">
           <a class="btn btn--primary" href="#work">프로젝트 보기</a>
           <a class="btn" href="#contact">이력과 연락처</a>
@@ -343,7 +347,7 @@ html:not(.js) .home-states__ctl .btn { display: none; }
       <div class="c-6 plate-grid home-plate">
         <figure class="plate">
           <img src="assets/digestor/title.jpg" alt="Digestor 메인 메뉴 화면" width="1600" height="1001" fetchpriority="high">
-          <figcaption><b>Digestor</b>, Stove 출시(11-04부터 다운로드)</figcaption>
+          <figcaption><b>Digestor</b>, Stove에서 플레이 가능</figcaption>
         </figure>
         <figure class="plate">
           <img src="assets/rat/sewer.jpg" alt="Rat-errible Climb 플레이 화면, 하수구 벽돌 구간에서 점프하는 쥐" width="860" height="483">
@@ -374,7 +378,7 @@ html:not(.js) .home-states__ctl .btn { display: none; }
     <div class="container">
       <div class="g12 home-work__head">
         <h2 id="work-h" class="c-12">프로젝트</h2>
-        <p class="lead c-8">최신순. 각 게임마다 직접 맡은 부분, git 기록으로 집계한 수치, AI 도구를 뺀 직접 작성 비율을 적었습니다.</p>
+        <p class="lead c-8">최신순. 각 게임마다 직접 맡은 부분, git 기록으로 집계한 수치, AI 도구 활용 정도를 적었습니다. 날짜별 기록은 <a href="process.html">작업 과정</a>에 모았습니다.</p>
       </div>
 
       <!-- 사양 지도: 열 = 게임(최신순), 행 = 항목 -->
@@ -383,6 +387,7 @@ html:not(.js) .home-states__ctl .btn { display: none; }
           <thead>
             <tr>
               <th scope="col"><span class="visually-hidden">항목</span></th>
+              <th scope="col">Upgrade Your Junk</th>
               <th scope="col">One More Log</th>
               <th scope="col">Digestor</th>
               <th scope="col">Rat-errible Climb</th>
@@ -392,13 +397,23 @@ html:not(.js) .home-states__ctl .btn { display: none; }
           <tbody>
             <tr>
               <th scope="row">상태</th>
+              <td data-label="Upgrade Your Junk"><div><span class="chip chip--released">Roblox 공개</span><span>고물 수집·강화 게임</span></div></td>
               <td data-label="One More Log"><div><span class="chip chip--dev">개발 중</span><span>장작불 시뮬레이션</span></div></td>
               <td data-label="Digestor"><div><span class="chip chip--released">Stove 출시</span><span>2~4인 협동 3D 액션</span></div></td>
               <td data-label="Rat-errible Climb"><div><span class="chip chip--released">Stove 출시</span><span>2D 등반 플랫포머</span></div></td>
               <td data-label="SoulSync"><div><span class="chip">1인 개발</span><span>2인 협동 로그라이크</span></div></td>
             </tr>
             <tr>
+              <th scope="row">만든 배경</th>
+              <td data-label="Upgrade Your Junk">개인 게임 제작</td>
+              <td data-label="One More Log">개인 게임 제작</td>
+              <td data-label="Digestor">대학 팀 프로젝트, 학과 대표로 교내 공모전 출품</td>
+              <td data-label="Rat-errible Climb">대학 팀 프로젝트</td>
+              <td data-label="SoulSync">1인 프로젝트</td>
+            </tr>
+            <tr>
               <th scope="row">맡은 역할</th>
+              <td data-label="Upgrade Your Junk">1인 개발, AI 구현</td>
               <td data-label="One More Log">1인 개발, AI 구현</td>
               <td data-label="Digestor">3인 팀, 개발·세부 기획·연출, AI 구현</td>
               <td data-label="Rat-errible Climb">3인 팀, 팀장, 프로그래밍</td>
@@ -406,13 +421,15 @@ html:not(.js) .home-states__ctl .btn { display: none; }
             </tr>
             <tr>
               <th scope="row">구현 방식</th>
+              <td data-label="Upgrade Your Junk">AI 도구 위주</td>
               <td data-label="One More Log">AI 도구 위주</td>
               <td data-label="Digestor">AI 도구 위주</td>
               <td data-label="Rat-errible Climb">직접 작성 약 60%</td>
-              <td data-label="SoulSync">직접 작성 약 80%</td>
+              <td data-label="SoulSync">10월까지 직접 작성 약 60%, 이후 AI 도구 위주</td>
             </tr>
             <tr>
               <th scope="row">핵심 기술</th>
+              <td data-label="Upgrade Your Junk">서버 판정 강화·보상, 경제 시뮬레이션</td>
               <td data-label="One More Log">엔진과 분리한 C++17 결정론 연소 시뮬레이션 코어</td>
               <td data-label="Digestor">서버 권위 네트워킹 (Netcode for GameObjects + Relay)</td>
               <td data-label="Rat-errible Climb">함정 시스템 설계</td>
@@ -420,6 +437,7 @@ html:not(.js) .home-states__ctl .btn { display: none; }
             </tr>
             <tr>
               <th scope="row">자세히</th>
+              <td data-label="Upgrade Your Junk"><a href="#p-junk" aria-label="Upgrade Your Junk 자세히 보기">자세히 보기</a></td>
               <td data-label="One More Log"><a href="#p-oml" aria-label="One More Log 자세히 보기">자세히 보기</a></td>
               <td data-label="Digestor"><a href="#p-digestor" aria-label="Digestor 자세히 보기">자세히 보기</a></td>
               <td data-label="Rat-errible Climb"><a href="#p-rat" aria-label="Rat-errible Climb 자세히 보기">자세히 보기</a></td>
@@ -437,15 +455,57 @@ html:not(.js) .home-states__ctl .btn { display: none; }
             <tr><th scope="col">항목</th><th scope="col" class="num">값</th><th scope="col">설명</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">개발한 게임</th><td class="num" data-label="값">4편</td><td data-label="설명">출시 2편, 1인 개발 1편, 개발 중 1편</td></tr>
-            <tr><th scope="row">코드</th><td class="num" data-label="값">274,541줄</td><td data-label="설명">C#, C++ 합계<br>AI 도구 활용</td></tr>
-            <tr><th scope="row">커밋</th><td class="num" data-label="값">1,794회</td><td data-label="설명">네 저장소 합계</td></tr>
-            <tr><th scope="row">출시</th><td class="num" data-label="값">Stove</td><td data-label="설명">Rat-errible Climb, Digestor</td></tr>
+            <tr><th scope="row">개발한 게임</th><td class="num" data-label="값">5편</td><td data-label="설명">Stove 출시 2편, Roblox 공개 1편, 1인 개발 1편, 개발 중 1편</td></tr>
+            <tr><th scope="row">코드</th><td class="num" data-label="값">433,026줄</td><td data-label="설명">C#, C++, Luau 합계<br>AI 도구 활용</td></tr>
+            <tr><th scope="row">커밋</th><td class="num" data-label="값">3,084회</td><td data-label="설명">다섯 저장소 합계</td></tr>
+            <tr><th scope="row">출시</th><td class="num" data-label="값">3편</td><td data-label="설명">Stove: Rat-errible Climb, Digestor<br>Roblox: Upgrade Your Junk</td></tr>
           </tbody>
         </table>
       </div>
 
       <div class="home-sheets">
+
+        <!-- Upgrade Your Junk -->
+        <article id="p-junk" class="g12 home-sheet" aria-labelledby="junk-h">
+          <div class="c-7 home-sheet__text">
+            <div class="home-sheet__head">
+              <h3 id="junk-h">Upgrade Your Junk <small>(고물 강화하기)</small></h3>
+              <p class="muted">서버당 최대 4인 수집·강화 게임, Roblox Studio, Luau, Rojo</p>
+            </div>
+            <div class="home-sheet__tags">
+              <span class="chip chip--released">Roblox 공개</span>
+              <span>1인 개발, AI 구현</span>
+            </div>
+            <p class="lead">대포로 자석을 쏘아 강에서 고물을 건지고, 강화해서 다른 물건으로 변신시키는 게임입니다. 진열한 고물이 돈을 벌고, 그 돈으로 다시 강화합니다. +5, +10, +20에서 모습이 바뀝니다.</p>
+            <div class="home-sheet__role">
+              <h4>맡은 부분</h4>
+              <ul>
+                <li>게임 방향과 규칙 결정, 플레이하며 고칠 점 지시. 구현은 AI 도구 위주로 진행</li>
+                <li>강화 결과와 보상을 서버가 확정하는 구조. 클라이언트는 요청과 연출만 담당</li>
+                <li>경제를 시뮬레이션으로 먼저 돌려 보고 가격과 수입 곡선을 조정</li>
+                <li>접속부터 건지기, 강화, 저장까지 차례로 확인하는 자동 점검</li>
+                <li>출석·접속 선물·도전과제 보상, 순위 게시판, 한국어·영어 지원</li>
+              </ul>
+            </div>
+            <a class="home-sheet__more" href="process.html#junk">작업 과정 보기</a>
+            <a class="home-sheet__more" href="https://www.roblox.com/ko/games/114091708860550/Upgrade-Your-Junk" target="_blank" rel="noopener">Roblox에서 플레이하기</a>
+          </div>
+          <div class="c-5 home-sheet__proof">
+            <figure class="plate-grid home-pair home-pair--wide">
+              <img src="assets/junk/shelf.jpg" alt="Upgrade Your Junk 게임 화면, 등급별로 색이 다른 선풍기를 진열한 마당" width="1600" height="670" loading="lazy">
+              <img src="assets/junk/upgrade.jpg" alt="Upgrade Your Junk 게임 화면, 강화 확률과 가격이 보이는 강화대 창" width="1600" height="670" loading="lazy">
+              <figcaption>개발 중 찍은 실제 게임 화면: 고물 진열 마당과 강화대</figcaption>
+            </figure>
+            <table class="table home-sheet__spec">
+              <tbody>
+                <tr><th scope="row">구현</th><td data-label="구현">AI 도구 위주</td></tr>
+                <tr><th scope="row">Luau 코드</th><td data-label="Luau 코드">88,838줄(시험 코드 제외)</td></tr>
+                <tr><th scope="row">파일</th><td data-label="파일">142개</td></tr>
+                <tr><th scope="row">커밋</th><td data-label="커밋">787회</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
 
         <!-- One More Log -->
         <article id="p-oml" class="g12 home-sheet" aria-labelledby="oml-h">
@@ -463,11 +523,13 @@ html:not(.js) .home-states__ctl .btn { display: none; }
               <h4>맡은 부분</h4>
               <ul>
                 <li>게임의 핵심 방향 결정과 기획. 구현은 AI 도구 위주로 진행</li>
-                <li>엔진과 분리한 C++17 결정론 연소 시뮬레이션 코어, 헤드리스 테스트 89건, 100시간 분량 따라잡기 계산 182ms</li>
+                <li>엔진과 분리한 C++17 결정론 연소 시뮬레이션 코어, 코어 테스트 166건, 100시간 분량 따라잡기 계산 약 0.2초</li>
                 <li>Nanite, Lumen 숲 장면, 불 닿은 쪽부터 숯과 재로 변하는 장작 머티리얼, 불 크기에 비례하는 Niagara 불티</li>
                 <li>장작을 들고 회전해 떨어뜨리면 물리대로 굴러 자리 잡는 자유 배치</li>
+                <li>물양동이로 불 끄기, 판이 끝나면 불 사진을 남기는 사진첩</li>
               </ul>
             </div>
+            <a class="home-sheet__more" href="process.html#oml">작업 과정 보기</a>
           </div>
           <div class="c-5 home-sheet__proof">
             <figure class="plate-grid home-pair home-pair--wide">
@@ -482,9 +544,9 @@ html:not(.js) .home-states__ctl .btn { display: none; }
             <table class="table home-sheet__spec">
               <tbody>
                 <tr><th scope="row">구현</th><td data-label="구현">AI 도구 위주</td></tr>
-                <tr><th scope="row">C++ 코드</th><td data-label="C++ 코드">24,245줄</td></tr>
-                <tr><th scope="row">파일</th><td data-label="파일">120개, 테스트 89건</td></tr>
-                <tr><th scope="row">커밋</th><td data-label="커밋">45회</td></tr>
+                <tr><th scope="row">C++ 코드</th><td data-label="C++ 코드">46,538줄</td></tr>
+                <tr><th scope="row">파일</th><td data-label="파일">230개, 코어 테스트 166건</td></tr>
+                <tr><th scope="row">커밋</th><td data-label="커밋">390회</td></tr>
               </tbody>
             </table>
           </div>
@@ -505,7 +567,8 @@ html:not(.js) .home-states__ctl .btn { display: none; }
             <div class="home-sheet__role">
               <h4>맡은 부분</h4>
               <ul>
-                <li>3인 팀에서 개발, 세부 기획, 연출 담당. 팀원 한 명은 큰 틀의 기획과 모델링, 다른 한 명은 모델링 담당</li>
+                <li>대학 팀 프로젝트로 시작해 학과 대표로 교내 공모전에 출품</li>
+                <li>3인 팀에서 개발 전체와 연출 대부분, 세부 기획 담당. 팀원 한 명은 큰 틀의 기획과 모델링, 다른 한 명은 모델링 담당</li>
                 <li>세부 기획과 설계를 직접 하고, 구현은 AI 도구 위주로 진행 (Claude Code 설계 검토, Codex 구현, 별도 검증)</li>
                 <li>서버 권위 네트워킹 (Netcode for GameObjects + Relay)</li>
                 <li>기생충 보스 3페이즈 상태머신</li>
@@ -518,6 +581,10 @@ html:not(.js) .home-states__ctl .btn { display: none; }
             <a class="home-sheet__more" href="https://store.onstove.com/ko/games/106202" target="_blank" rel="noopener">Stove 스토어 페이지 보기</a>
           </div>
           <div class="c-5 home-sheet__proof">
+            <figure class="plate yt">
+              <iframe src="https://www.youtube-nocookie.com/embed/Uvla0R2Tu3g" title="Digestor 소개영상" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              <figcaption>Digestor 소개영상(1분 16초), 실제 플레이 화면. <a href="https://youtu.be/Uvla0R2Tu3g" target="_blank" rel="noopener">YouTube에서 보기</a></figcaption>
+            </figure>
             <figure class="plate-grid home-pair">
               <img src="assets/digestor/title.jpg" alt="Digestor 메인 메뉴 화면" width="1600" height="1001" loading="lazy">
               <img src="assets/digestor/tutorial.jpg" alt="Digestor 튜토리얼 훈련실 화면" width="1600" height="1000" loading="lazy" style="object-position:50% 72%">
@@ -525,10 +592,11 @@ html:not(.js) .home-states__ctl .btn { display: none; }
             </figure>
             <table class="table home-sheet__spec">
               <tbody>
+                <tr><th scope="row">기여도</th><td data-label="기여도">개발 100%, 연출 대부분, 기획 약 40%, 모델링 일부</td></tr>
                 <tr><th scope="row">구현</th><td data-label="구현">AI 도구 위주</td></tr>
-                <tr><th scope="row">C# 코드</th><td data-label="C# 코드">218,741줄</td></tr>
-                <tr><th scope="row">파일</th><td data-label="파일">708개, 테스트 1,287건</td></tr>
-                <tr><th scope="row">커밋</th><td data-label="커밋">1,608회</td></tr>
+                <tr><th scope="row">C# 코드</th><td data-label="C# 코드">235,524줄</td></tr>
+                <tr><th scope="row">파일</th><td data-label="파일">763개, 테스트 1,464건</td></tr>
+                <tr><th scope="row">커밋</th><td data-label="커밋">1,652회</td></tr>
               </tbody>
             </table>
           </div>
@@ -549,6 +617,7 @@ html:not(.js) .home-states__ctl .btn { display: none; }
             <div class="home-sheet__role">
               <h4>맡은 부분</h4>
               <ul>
+                <li>대학 팀 프로젝트에서 개발 전체와 연출 대부분을 담당</li>
                 <li>함정 시스템 설계: <code>TrapBase</code>를 상속해 Warning → Active → Cooldown 상태를 도는 구조</li>
                 <li>Cinemachine 카메라 전환</li>
                 <li>사다리·수중·끈적한 벽 같은 상호작용 구현</li>
@@ -556,6 +625,7 @@ html:not(.js) .home-states__ctl .btn { display: none; }
                 <li>팀장으로서 팀원 결과물을 검토하고 수정 방향을 구체적으로 피드백</li>
               </ul>
             </div>
+            <a class="home-sheet__more" href="process.html#rat">작업 과정 보기</a>
             <a class="home-sheet__more" href="https://store.onstove.com/ko/games/104620" target="_blank" rel="noopener">Stove 스토어 페이지 보기</a>
           </div>
           <div class="c-5 home-sheet__proof">
@@ -574,10 +644,11 @@ html:not(.js) .home-states__ctl .btn { display: none; }
             </figure>
             <table class="table home-sheet__spec">
               <tbody>
+                <tr><th scope="row">기여도</th><td data-label="기여도">개발 100%, 연출 대부분, 기획 약 40%</td></tr>
                 <tr><th scope="row">직접 작성</th><td data-label="직접 작성">약 60%</td></tr>
                 <tr><th scope="row">C# 코드</th><td data-label="C# 코드">8,405줄</td></tr>
                 <tr><th scope="row">파일</th><td data-label="파일">66개</td></tr>
-                <tr><th scope="row">커밋</th><td data-label="커밋">64회 / 팀 89회</td></tr>
+                <tr><th scope="row">커밋</th><td data-label="커밋">62회 / 팀 86회</td></tr>
               </tbody>
             </table>
           </div>
@@ -593,30 +664,32 @@ html:not(.js) .home-states__ctl .btn { display: none; }
             <div class="home-sheet__tags">
               <span class="chip">1인 개발</span>
             </div>
-            <p class="lead">두 사람이 Unity Relay로 연결해 몬스터 웨이브를 돌파하는 던전 크롤러입니다. 속성(불꽃·얼음)과 무기(검·활)를 조합해 직업을 만들고, 레벨업 스킬·상점·가챠로 성장합니다.</p>
+            <p class="lead">두 사람이 Unity Relay로 연결해 몬스터 웨이브를 돌파하는 던전 크롤러입니다. 속성(불꽃·얼음·독)과 무기(검·활·창)를 조합해 직업을 만들고, 레벨업 스킬·상점·가챠로 성장합니다.</p>
             <div class="home-sheet__role">
               <h4>맡은 부분</h4>
               <ul>
                 <li>Netcode for GameObjects 기반 서버 권위 패턴으로 실시간 멀티플레이 구현</li>
-                <li>보스 3종 패턴, 검·활 계열 스킬 시스템</li>
+                <li>보스 3종 패턴, 검·활·창 계열 스킬 시스템</li>
                 <li>솔로 모드 분기를 포함한 게임플레이 루프</li>
+                <li>10월 이후 코드 리팩토링과 UI 가독성 개편</li>
                 <li>기획부터 개발까지 혼자 진행한 1인 프로젝트</li>
               </ul>
             </div>
-            <a class="home-sheet__more" href="soulsync.html">개발 과정 자세히 보기</a>
+            <a class="home-sheet__more" href="soulsync.html">게임 자세히 보기</a>
+            <a class="home-sheet__more" href="process.html#soulsync">작업 과정 보기</a>
           </div>
           <div class="c-5 home-sheet__proof">
             <figure class="plate-grid home-pair">
               <img src="assets/soulsync/lobby.jpg" alt="SoulSync 로비, 방 코드와 무기·원소 고르기 버튼" width="1600" height="1000" loading="lazy">
               <img src="assets/soulsync/levelup.jpg" alt="SoulSync 플레이 화면, 체력이 낮아 화면 가장자리가 붉어지고 레벨업 안내가 뜬 장면" width="1600" height="1000" loading="lazy">
-              <figcaption>실제 게임 화면: 방 코드 로비에서 무기·원소 고르기, 전투 중 레벨업 안내</figcaption>
+              <figcaption>실제 게임 화면: 방 코드 로비에서 무기·원소 고르기, 전투 중 레벨업 안내(11월 화면 개편 전 버전)</figcaption>
             </figure>
             <table class="table home-sheet__spec">
               <tbody>
-                <tr><th scope="row">직접 작성</th><td data-label="직접 작성">약 80%</td></tr>
-                <tr><th scope="row">C# 코드</th><td data-label="C# 코드">23,150줄</td></tr>
-                <tr><th scope="row">파일</th><td data-label="파일">119개</td></tr>
-                <tr><th scope="row">커밋</th><td data-label="커밋">77회</td></tr>
+                <tr><th scope="row">직접 작성</th><td data-label="직접 작성">약 60%(10-15 기준), 이후 AI 도구 위주</td></tr>
+                <tr><th scope="row">C# 코드</th><td data-label="C# 코드">53,721줄</td></tr>
+                <tr><th scope="row">파일</th><td data-label="파일">253개, 테스트 570건</td></tr>
+                <tr><th scope="row">커밋</th><td data-label="커밋">193회</td></tr>
               </tbody>
             </table>
           </div>
@@ -625,8 +698,7 @@ html:not(.js) .home-states__ctl .btn { display: none; }
       </div>
 
       <p class="home-work__foot">
-        코드·커밋 수치는 각 게임의 git 저장소 기준입니다(2026-10-15 집계, Digestor만 2026-11-03 집계). 외부 에셋 코드는 뺐습니다. 직접 작성 비율은 AI 도구로 보조한 부분을 뺀 본인 추정치입니다.<br>
-        플레이 영상은 추가할 예정입니다. 컨셉아트로 표시된 이미지는 실제 게임 화면이 아닙니다.
+        코드·커밋 수치는 각 게임의 git 저장소 기준입니다(2026-12-28 집계). 외부 에셋 코드는 뺐습니다. 직접 작성 비율은 AI 도구로 작성한 부분을 뺀 본인 추정치이고, 기여도는 팀 안에서 맡은 몫입니다.
       </p>
     </div>
   </section>
@@ -640,11 +712,11 @@ html:not(.js) .home-states__ctl .btn { display: none; }
           <tr><th scope="col">분야</th><th scope="col">내용</th></tr>
         </thead>
         <tbody>
-          <tr><th scope="row">엔진과 언어</th><td data-label="내용">Unity 6, C#<br>Unreal Engine 5, C++(독학)</td></tr>
+          <tr><th scope="row">엔진과 언어</th><td data-label="내용">Unity 6, C#<br>Unreal Engine 5, C++(독학)<br>Roblox Studio, Luau</td></tr>
           <tr><th scope="row">멀티플레이</th><td data-label="내용">Netcode for GameObjects, Unity Relay<br>서버 권위 구조</td></tr>
           <tr><th scope="row">렌더링과 카메라</th><td data-label="내용">URP, Cinemachine</td></tr>
           <tr><th scope="row">AI 협업 도구</th><td data-label="내용">Claude Code, Codex</td></tr>
-          <tr><th scope="row">다음에 배우려는 것</th><td data-label="내용">셰이더. 지금은 URP와 언리얼 머티리얼로 화면을 다루는 수준이고, 셰이더를 직접 써서 표현의 폭을 넓히려 합니다.</td></tr>
+          <tr><th scope="row">다음에 배우려는 것</th><td data-label="내용">셰이더 직접 작성. 현재는 URP와 언리얼 머티리얼로 화면을 구성합니다.</td></tr>
         </tbody>
       </table>
     </div>
@@ -695,10 +767,6 @@ html:not(.js) .home-states__ctl .btn { display: none; }
           <dt>이메일</dt>
           <dd><a class="contact__big" href="mailto:j03j03j03@naver.com">j03j03j03@naver.com</a></dd>
         </div>
-        <div>
-          <dt>전화</dt>
-          <dd><a class="contact__big" href="tel:01086163731">010-8616-3731</a></dd>
-        </div>
       </dl>
       <div class="actions c-6">
         <a class="btn btn--primary" href="mailto:j03j03j03@naver.com">메일 보내기</a>
@@ -707,8 +775,10 @@ html:not(.js) .home-states__ctl .btn { display: none; }
         <li><a href="resume.pdf" target="_blank" rel="noopener">이력서, 자기소개서 (PDF)</a></li>
         <li><a href="https://store.onstove.com/ko/games/104620" target="_blank" rel="noopener">Rat-errible Climb, Stove Indie</a></li>
         <li><a href="https://store.onstove.com/ko/games/106202" target="_blank" rel="noopener">Digestor, Stove</a></li>
+        <li><a href="https://www.roblox.com/ko/games/114091708860550/Upgrade-Your-Junk" target="_blank" rel="noopener">Upgrade Your Junk, Roblox</a></li>
+        <li><a href="process.html">게임별 작업 과정</a></li>
         <li><a href="digestor.html">Digestor 개발 과정</a></li>
-        <li><a href="soulsync.html">SoulSync 개발 과정</a></li>
+        <li><a href="soulsync.html">SoulSync 소개</a></li>
         <li><a href="game-history.html">게임 플레이 이력</a></li>
       </ul>
     </div>
@@ -717,7 +787,7 @@ html:not(.js) .home-states__ctl .btn { display: none; }
     <p class="colophon__line">
       <span>© 2026 장성웅</span>
       <span>Game Developer, Unity &amp; C#</span>
-      <span>마지막 업데이트: <time datetime="2026-11-03">2026-11-03</time></span>
+      <span>마지막 업데이트: <time datetime="2026-12-28">2026-12-28</time></span>
     </p>
   </div>
 </footer>
